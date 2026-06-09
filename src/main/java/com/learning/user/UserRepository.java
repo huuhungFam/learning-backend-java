@@ -5,6 +5,6 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<String> findEmailById(Long id);
-    Optional<User> findByEmail(String email);
-    boolean existsByEmail(String email);
+    Optional<User> findByEmail(String email); // Tìm User theo email (dùng cho hàm Login)
+    boolean existsByEmail(String email);      // Kiểm tra trùng lặp email khi đăng ký
 }

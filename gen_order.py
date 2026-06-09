@@ -3,12 +3,18 @@ import os
 base_dir = r"c:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order"
 
 files = {
+    # ======= ORDER =======
     "OrderStatus.java": """package com.learning.order;
 
+/**
+ * Trạng thái của một Đơn hàng.
+ */
 public enum OrderStatus {
-    PENDING,
-    PAID,
-    CANCELLED
+    PENDING,    // Chờ xử lý (Vừa đặt xong, chưa thanh toán hoặc chưa xác nhận)
+    PROCESSING, // Đang xử lý (Đã xác nhận, đang đóng gói)
+    SHIPPED,    // Đã giao cho đơn vị vận chuyển
+    DELIVERED,  // Giao hàng thành công
+    CANCELLED   // Đã hủy (Do khách đổi ý hoặc kho hết hàng)
 }
 """,
     "Order.java": """package com.learning.order;
@@ -25,6 +31,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Entity Đơn hàng (Thông tin tổng quát của 1 đơn hàng).
+ */
 @Entity
 @Table(name = "orders")
 @Getter
@@ -36,30 +45,42 @@ public class Order extends BaseAuditEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer;
-
-    @Column(name = "total_amount", nullable = false, precision = 15, scale = 2)
-    private BigDecimal totalAmount = BigDecimal.ZERO;
-
+    // Trạng thái đơn hàng, lưu dưới DB là chuỗi (String) thay vì số (0,1,2) để dễ đọc khi mở DB
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private OrderStatus status = OrderStatus.PENDING;
 
-    @Column(columnDefinition = "TEXT")
-    private String notes;
+    // Tổng tiền của toàn bộ đơn hàng
+    @Column(name = "total_amount", nullable = false)
+    private BigDecimal totalAmount = BigDecimal.ZERO;
 
+    @Column(name = "shipping_address", nullable = false, length = 255)
+    private String shippingAddress;
+
+    // Ghi chú thêm (VD: Giao vào giờ hành chính)
+    @Column(length = 500)
+    private String note;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
+
+    /**
+     * Mối quan hệ 1-N: Một Đơn hàng (Order) chứa nhiều Chi tiết Đơn hàng (OrderDetail).
+     * cascade = CascadeType.ALL: Khi Lưu/Xóa Order, Spring sẽ tự động Lưu/Xóa các OrderDetail bên trong.
+     * orphanRemoval = true: Nếu xóa 1 OrderDetail ra khỏi danh sách này, nó cũng bị xóa luôn dưới DB.
+     */
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<OrderItem> items = new ArrayList<>();
+    private List<OrderDetail> orderDetails = new ArrayList<>();
 
-    public void addItem(OrderItem item) {
-        items.add(item);
-        item.setOrder(this);
+    // Hàm tiện ích để add thêm Detail vào Order một cách an toàn
+    public void addOrderDetail(OrderDetail detail) {
+        orderDetails.add(detail);
+        detail.setOrder(this);
     }
 }
 """,
-    "OrderItem.java": """package com.learning.order;
+    "OrderDetail.java": """package com.learning.order;
 
 import com.learning.product.Product;
 import jakarta.persistence.*;
@@ -70,16 +91,29 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * Entity Chi tiết Đơn hàng.
+ * Nằm trong bảng orders_details. Lưu thông tin "Trong đơn hàng đó có mua sản phẩm gì, số lượng bao nhiêu".
+ */
 @Entity
-@Table(name = "order_items")
+@Table(name = "order_details")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrderItem {
+public class OrderDetail {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // Số lượng mua
+    @Column(nullable = false)
+    private Integer quantity;
+
+    // Giá của sản phẩm TẠI THỜI ĐIỂM MUA. 
+    // (Bắt buộc phải lưu lại giá này, vì sau này Product tăng giá thì Đơn hàng cũ vẫn phải giữ giá cũ).
+    @Column(name = "unit_price", nullable = false)
+    private BigDecimal unitPrice;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", nullable = false)
@@ -88,17 +122,12 @@ public class OrderItem {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
-
-    @Column(nullable = false)
-    private Integer quantity;
-
-    @Column(nullable = false, precision = 15, scale = 2)
-    private BigDecimal price; // Lưu lại giá tại thời điểm mua, đề phòng sản phẩm đổi giá sau này
 }
 """,
     "OrderRequest.java": """package com.learning.order;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -107,25 +136,29 @@ import java.util.List;
 
 @Data
 public class OrderRequest {
-    @NotNull(message = "Customer ID không được để trống")
+    @NotNull(message = "ID khách hàng không được để trống")
     private Long customerId;
 
-    private String notes;
+    @NotBlank(message = "Địa chỉ giao hàng không được để trống")
+    private String shippingAddress;
 
-    @NotEmpty(message = "Đơn hàng phải có ít nhất 1 sản phẩm")
-    @Valid
-    private List<OrderItemRequest> items;
+    private String note;
+
+    // Mảng chứa các mặt hàng cần mua
+    @NotEmpty(message = "Danh sách sản phẩm không được rỗng")
+    @Valid // Yêu cầu Validate luôn cả các item bên trong list
+    private List<OrderDetailRequest> items;
 }
 """,
-    "OrderItemRequest.java": """package com.learning.order;
+    "OrderDetailRequest.java": """package com.learning.order;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
-public class OrderItemRequest {
-    @NotNull(message = "Product ID không được để trống")
+public class OrderDetailRequest {
+    @NotNull(message = "ID sản phẩm không được để trống")
     private Long productId;
 
     @NotNull(message = "Số lượng không được để trống")
@@ -136,7 +169,6 @@ public class OrderItemRequest {
     "OrderResponse.java": """package com.learning.order;
 
 import lombok.Data;
-
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -144,26 +176,56 @@ import java.util.List;
 @Data
 public class OrderResponse {
     private Long id;
+    private OrderStatus status;
+    private BigDecimal totalAmount;
+    private String shippingAddress;
+    private String note;
     private Long customerId;
     private String customerName;
-    private BigDecimal totalAmount;
-    private OrderStatus status;
-    private String notes;
+    private List<OrderDetailResponse> items;
     private LocalDateTime createdAt;
-    private List<OrderItemResponse> items;
+    private LocalDateTime updatedAt;
 }
 """,
-    "OrderItemResponse.java": """package com.learning.order;
+    "OrderDetailResponse.java": """package com.learning.order;
 
 import lombok.Data;
 import java.math.BigDecimal;
 
 @Data
-public class OrderItemResponse {
+public class OrderDetailResponse {
+    private Long id;
     private Long productId;
     private String productName;
     private Integer quantity;
-    private BigDecimal price;
+    private BigDecimal unitPrice;
+    
+    // Tính tổng tiền của dòng này = Giá x Số lượng
+    public BigDecimal getSubTotal() {
+        if (unitPrice != null && quantity != null) {
+            return unitPrice.multiply(BigDecimal.valueOf(quantity));
+        }
+        return BigDecimal.ZERO;
+    }
+}
+""",
+    "OrderMapper.java": """package com.learning.order;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
+
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
+public interface OrderMapper {
+
+    @Mapping(target = "customerId", source = "customer.id")
+    @Mapping(target = "customerName", source = "customer.fullName")
+    @Mapping(target = "items", source = "orderDetails")
+    OrderResponse toResponse(Order entity);
+
+    @Mapping(target = "productId", source = "product.id")
+    @Mapping(target = "productName", source = "product.name")
+    OrderDetailResponse toDetailResponse(OrderDetail entity);
 }
 """,
     "OrderRepository.java": """package com.learning.order;
@@ -171,28 +233,9 @@ public class OrderItemResponse {
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
-    @Query("SELECT o FROM Order o JOIN FETCH o.customer")
-    Page<Order> findAllWithCustomer(Pageable pageable);
-}
-""",
-    "OrderMapper.java": """package com.learning.order;
-
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-
-@Mapper(componentModel = "spring")
-public interface OrderMapper {
-    
-    @Mapping(source = "customer.id", target = "customerId")
-    @Mapping(source = "customer.fullName", target = "customerName")
-    OrderResponse toResponse(Order entity);
-
-    @Mapping(source = "product.id", target = "productId")
-    @Mapping(source = "product.name", target = "productName")
-    OrderItemResponse toItemResponse(OrderItem entity);
+    Page<Order> findByCustomerId(Long customerId, Pageable pageable);
 }
 """,
     "OrderService.java": """package com.learning.order;
@@ -200,7 +243,6 @@ public interface OrderMapper {
 import com.learning.common.dto.PageResponse;
 import com.learning.customer.Customer;
 import com.learning.customer.CustomerRepository;
-import com.learning.exception.BadRequestException;
 import com.learning.exception.BusinessException;
 import com.learning.exception.ResourceNotFoundException;
 import com.learning.product.Product;
@@ -216,102 +258,140 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
+/**
+ * Service phức tạp nhất hệ thống.
+ * Quản lý toàn bộ logic Đặt hàng và Trừ tồn kho.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class OrderService {
+
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final ProductRepository productRepository;
     private final OrderMapper orderMapper;
 
-    @Transactional(readOnly = true)
-    public PageResponse<OrderResponse> getOrders(int page, int size, String sort, String direction) {
-        Sort.Direction dir = direction.equalsIgnoreCase("desc") ? Sort.Direction.DESC : Sort.Direction.ASC;
-        Pageable pageable = PageRequest.of(page - 1, size, Sort.by(dir, sort));
-        
-        Page<Order> orderPage = orderRepository.findAllWithCustomer(pageable);
+    public PageResponse<OrderResponse> getAll(int page, int size, String sortDir, String sortField) {
+        Sort sort = sortDir.equalsIgnoreCase(Sort.Direction.ASC.name()) ? Sort.by(sortField).ascending()
+                : Sort.by(sortField).descending();
+        Pageable pageable = PageRequest.of(page - 1, size, sort);
+        Page<Order> orderPage = orderRepository.findAll(pageable);
         return PageResponse.of(orderPage.map(orderMapper::toResponse));
     }
 
-    @Transactional(readOnly = true)
     public OrderResponse getById(Long id) {
         Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Order với id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng với id: " + id));
         return orderMapper.toResponse(order);
     }
 
-    // Giao dịch (Transaction) rất quan trọng khi tạo Order, để nếu có lỗi xảy ra thì mọi thay đổi đều bị rollback.
+    public PageResponse<OrderResponse> getByCustomer(Long customerId, int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size, Sort.by("createdAt").descending());
+        Page<Order> orderPage = orderRepository.findByCustomerId(customerId, pageable);
+        return PageResponse.of(orderPage.map(orderMapper::toResponse));
+    }
+
+    /**
+     * TẠO ĐƠN HÀNG (Cực kỳ quan trọng)
+     * Bắt buộc phải có @Transactional. 
+     * Vì trong hàm này, ta vừa Cập nhật số lượng sản phẩm (Trừ kho), vừa Lưu Order, vừa Lưu OrderDetail.
+     * Nếu 1 bước bị lỗi (ví dụ Lỗi mạng DB), Spring sẽ quay ngược (Rollback) lại toàn bộ để kho không bị trừ oan.
+     */
     @Transactional
     public OrderResponse create(OrderRequest request) {
-        log.info("Creating order for customer id: {}", request.getCustomerId());
-        
+        log.info("Bắt đầu tạo đơn hàng cho khách hàng id: {}", request.getCustomerId());
+
         Customer customer = customerRepository.findById(request.getCustomerId())
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Customer với id: " + request.getCustomerId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khách hàng với id: " + request.getCustomerId()));
 
         Order order = new Order();
         order.setCustomer(customer);
-        order.setNotes(request.getNotes());
+        order.setShippingAddress(request.getShippingAddress());
+        order.setNote(request.getNote());
         order.setStatus(OrderStatus.PENDING);
 
         BigDecimal totalAmount = BigDecimal.ZERO;
 
-        for (OrderItemRequest itemRequest : request.getItems()) {
-            Product product = productRepository.findById(itemRequest.getProductId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Product với id: " + itemRequest.getProductId()));
+        // Lặp qua từng món hàng khách muốn mua
+        for (OrderDetailRequest itemReq : request.getItems()) {
+            Product product = productRepository.findById(itemReq.getProductId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm với id: " + itemReq.getProductId()));
 
+            // 1. Kiểm tra sản phẩm còn bán không?
             if (!product.isActive()) {
-                throw new BusinessException("Sản phẩm " + product.getName() + " hiện không được bán");
+                throw new BusinessException("Sản phẩm " + product.getName() + " đã ngừng kinh doanh");
             }
 
-            if (product.getStockQuantity() < itemRequest.getQuantity()) {
-                throw new BusinessException("Sản phẩm " + product.getName() + " không đủ số lượng tồn kho (Còn: " + product.getStockQuantity() + ")");
+            // 2. Kiểm tra kho còn đủ hàng không?
+            if (product.getStockQuantity() < itemReq.getQuantity()) {
+                throw new BusinessException("Sản phẩm " + product.getName() + " chỉ còn " + product.getStockQuantity() + " sản phẩm trong kho");
             }
 
-            // Trừ số lượng tồn kho
-            product.setStockQuantity(product.getStockQuantity() - itemRequest.getQuantity());
+            // 3. Trừ tồn kho và lưu lại
+            product.setStockQuantity(product.getStockQuantity() - itemReq.getQuantity());
             productRepository.save(product);
 
-            OrderItem orderItem = new OrderItem();
-            orderItem.setProduct(product);
-            orderItem.setQuantity(itemRequest.getQuantity());
-            orderItem.setPrice(product.getPrice()); // Lưu giá hiện tại
+            // 4. Tạo chi tiết đơn hàng
+            OrderDetail detail = new OrderDetail();
+            detail.setProduct(product);
+            detail.setQuantity(itemReq.getQuantity());
+            // CHÚ Ý: Phải chốt giá ngay tại thời điểm mua
+            detail.setUnitPrice(product.getPrice()); 
             
-            order.addItem(orderItem);
+            // Tính tiền cho món này
+            BigDecimal itemTotal = product.getPrice().multiply(BigDecimal.valueOf(itemReq.getQuantity()));
+            totalAmount = totalAmount.add(itemTotal); // Cộng dồn vào tổng tiền đơn hàng
 
-            // Tính tổng tiền = giá * số lượng
-            BigDecimal itemTotal = product.getPrice().multiply(BigDecimal.valueOf(itemRequest.getQuantity()));
-            totalAmount = totalAmount.add(itemTotal);
+            order.addOrderDetail(detail); // addOrderDetail đã được viết trong class Order để tự động map 2 chiều
         }
 
         order.setTotalAmount(totalAmount);
-        Order savedOrder = orderRepository.save(order);
         
-        log.info("Order created successfully with id: {}", savedOrder.getId());
-        return orderMapper.toResponse(savedOrder);
+        // Nhờ cascade = CascadeType.ALL, khi save(order) nó sẽ save luôn toàn bộ list orderDetails bên trong
+        order = orderRepository.save(order);
+        
+        log.info("Tạo đơn hàng thành công với id: {}", order.getId());
+        return orderMapper.toResponse(order);
     }
 
+    /**
+     * CẬP NHẬT TRẠNG THÁI ĐƠN HÀNG
+     */
     @Transactional
-    public OrderResponse changeStatus(Long id, OrderStatus newStatus) {
+    public OrderResponse updateStatus(Long id, OrderStatus newStatus) {
         Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Order với id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng với id: " + id));
 
-        if (order.getStatus() == OrderStatus.CANCELLED) {
-            throw new BadRequestException("Không thể thay đổi trạng thái của đơn hàng đã hủy");
-        }
-
-        if (newStatus == OrderStatus.CANCELLED) {
-            // Khi hủy đơn, hoàn lại tồn kho cho các sản phẩm
-            for (OrderItem item : order.getItems()) {
-                Product product = item.getProduct();
-                product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
+        // Nếu Hủy đơn hàng -> Phải hoàn trả lại số lượng vào kho (Rollback Kho)
+        if (newStatus == OrderStatus.CANCELLED && order.getStatus() != OrderStatus.CANCELLED) {
+            log.info("Khách hủy đơn hàng id {}. Đang tiến hành hoàn trả hàng vào kho...", id);
+            for (OrderDetail detail : order.getOrderDetails()) {
+                Product product = detail.getProduct();
+                // Cộng lại số lượng hàng đã đặt vào kho
+                product.setStockQuantity(product.getStockQuantity() + detail.getQuantity());
                 productRepository.save(product);
             }
-            log.info("Order {} cancelled, stock restored.", id);
+        }
+        // Nếu Đơn hàng từng bị hủy, nay lại muốn KHÔI PHỤC (Đổi từ Cancel -> Pending)
+        else if (order.getStatus() == OrderStatus.CANCELLED && newStatus != OrderStatus.CANCELLED) {
+            log.info("Khôi phục đơn hàng id {}. Đang kiểm tra lại kho...", id);
+            for (OrderDetail detail : order.getOrderDetails()) {
+                Product product = detail.getProduct();
+                if (product.getStockQuantity() < detail.getQuantity()) {
+                    throw new BusinessException("Không thể khôi phục đơn hàng vì sản phẩm " + product.getName() + " không đủ số lượng trong kho");
+                }
+                // Trừ lại kho
+                product.setStockQuantity(product.getStockQuantity() - detail.getQuantity());
+                productRepository.save(product);
+            }
         }
 
         order.setStatus(newStatus);
-        return orderMapper.toResponse(orderRepository.save(order));
+        order = orderRepository.save(order);
+        
+        log.info("Cập nhật trạng thái đơn hàng {} thành {}", id, newStatus);
+        return orderMapper.toResponse(order);
     }
 }
 """,
@@ -319,10 +399,9 @@ public class OrderService {
 
 import com.learning.common.dto.ApiResponse;
 import com.learning.common.dto.PageResponse;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -330,50 +409,81 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/v1/orders")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyRole('ADMIN', 'STAFF')") // Quyền quản lý đơn hàng
-@Tag(name = "Order API", description = "Quản lý đơn hàng (tạo đơn, trừ tồn kho, cập nhật trạng thái)")
 public class OrderController {
 
     private final OrderService orderService;
 
+    // Yêu cầu quyền STAFF hoặc ADMIN để lấy toàn bộ đơn hàng của cửa hàng
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @GetMapping
-    @Operation(summary = "Lấy danh sách đơn hàng (có phân trang)")
-    public ResponseEntity<ApiResponse<PageResponse<OrderResponse>>> getOrders(
+    public ResponseEntity<ApiResponse<PageResponse<OrderResponse>>> getAll(
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "createdAt") String sort,
-            @RequestParam(defaultValue = "desc") String direction
+            @RequestParam(defaultValue = "createdAt") String sortField,
+            @RequestParam(defaultValue = "desc") String sortDir
     ) {
-        return ResponseEntity.ok(ApiResponse.success(orderService.getOrders(page, size, sort, direction)));
+        return ResponseEntity.ok(ApiResponse.<PageResponse<OrderResponse>>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy danh sách đơn hàng thành công")
+                .data(orderService.getAll(page, size, sortDir, sortField))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @GetMapping("/{id}")
-    @Operation(summary = "Lấy chi tiết đơn hàng theo ID")
     public ResponseEntity<ApiResponse<OrderResponse>> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(orderService.getById(id)));
+        return ResponseEntity.ok(ApiResponse.<OrderResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy đơn hàng thành công")
+                .data(orderService.getById(id))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
+    @GetMapping("/customer/{customerId}")
+    public ResponseEntity<ApiResponse<PageResponse<OrderResponse>>> getByCustomer(
+            @PathVariable Long customerId,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return ResponseEntity.ok(ApiResponse.<PageResponse<OrderResponse>>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy danh sách đơn hàng của khách hàng thành công")
+                .data(orderService.getByCustomer(customerId, page, size))
+                .build());
+    }
+
+    // User bình thường cũng có thể tạo đơn hàng (nếu đang đăng nhập)
     @PostMapping
-    @Operation(summary = "Tạo mới đơn hàng (sẽ trừ số lượng tồn kho)")
     public ResponseEntity<ApiResponse<OrderResponse>> create(@Valid @RequestBody OrderRequest request) {
-        return ResponseEntity.ok(ApiResponse.created(orderService.create(request)));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<OrderResponse>builder()
+                .status(HttpStatus.CREATED.value())
+                .message("Tạo đơn hàng thành công")
+                .data(orderService.create(request))
+                .build());
     }
 
+    // API Cập nhật trạng thái (Dành cho nhân viên kho / vận chuyển)
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PatchMapping("/{id}/status")
-    @Operation(summary = "Thay đổi trạng thái đơn hàng (PENDING, PAID, CANCELLED)")
-    public ResponseEntity<ApiResponse<OrderResponse>> changeStatus(
+    public ResponseEntity<ApiResponse<OrderResponse>> updateStatus(
             @PathVariable Long id,
-            @RequestParam OrderStatus status) {
-        return ResponseEntity.ok(ApiResponse.success(orderService.changeStatus(id, status)));
+            @RequestParam OrderStatus status
+    ) {
+        return ResponseEntity.ok(ApiResponse.<OrderResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Cập nhật trạng thái đơn hàng thành công")
+                .data(orderService.updateStatus(id, status))
+                .build());
     }
 }
 """
 }
 
 for rel_path, content in files.items():
-    abs_path = os.path.join(base_dir, rel_path)
+    abs_path = os.path.join(base_dir, rel_path.replace("/", os.sep))
     os.makedirs(os.path.dirname(abs_path), exist_ok=True)
     with open(abs_path, "w", encoding="utf-8") as f:
         f.write(content)
 
-print("Created order modules.")
+print("Updated order classes with comments.")

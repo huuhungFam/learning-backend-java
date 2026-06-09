@@ -1,10 +1,9 @@
 package com.learning.customer;
 
 import com.learning.common.dto.ApiResponse;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -14,41 +13,57 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/customers")
 @RequiredArgsConstructor
-@PreAuthorize("hasAnyRole('ADMIN', 'STAFF')") // Các API customer yêu cầu quyền STAFF/ADMIN
-@Tag(name = "Customer API", description = "Quản lý khách hàng")
 public class CustomerController {
-    
+
     private final CustomerService customerService;
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @GetMapping
-    @Operation(summary = "Lấy danh sách tất cả Customer")
-    public ResponseEntity<ApiResponse<List<CustomerDto>>> getAll() {
-        return ResponseEntity.ok(ApiResponse.success(customerService.findAll()));
+    public ResponseEntity<ApiResponse<List<CustomerResponse>>> getAll() {
+        return ResponseEntity.ok(ApiResponse.<List<CustomerResponse>>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy danh sách khách hàng thành công")
+                .data(customerService.getAll())
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @GetMapping("/{id}")
-    @Operation(summary = "Lấy Customer theo ID")
-    public ResponseEntity<ApiResponse<CustomerDto>> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(customerService.findById(id)));
+    public ResponseEntity<ApiResponse<CustomerResponse>> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponse.<CustomerResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy thông tin khách hàng thành công")
+                .data(customerService.getById(id))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PostMapping
-    @Operation(summary = "Tạo mới Customer")
-    public ResponseEntity<ApiResponse<CustomerDto>> create(@Valid @RequestBody CustomerDto dto) {
-        return ResponseEntity.ok(ApiResponse.created(customerService.create(dto)));
+    public ResponseEntity<ApiResponse<CustomerResponse>> create(@Valid @RequestBody CustomerRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<CustomerResponse>builder()
+                .status(HttpStatus.CREATED.value())
+                .message("Tạo khách hàng thành công")
+                .data(customerService.create(request))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PutMapping("/{id}")
-    @Operation(summary = "Cập nhật Customer")
-    public ResponseEntity<ApiResponse<CustomerDto>> update(@PathVariable Long id, @Valid @RequestBody CustomerDto dto) {
-        return ResponseEntity.ok(ApiResponse.success(customerService.update(id, dto)));
+    public ResponseEntity<ApiResponse<CustomerResponse>> update(@PathVariable Long id, @Valid @RequestBody CustomerRequest request) {
+        return ResponseEntity.ok(ApiResponse.<CustomerResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Cập nhật thông tin khách hàng thành công")
+                .data(customerService.update(id, request))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Xóa Customer (Yêu cầu ADMIN)")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
         customerService.delete(id);
-        return ResponseEntity.ok(ApiResponse.success(null));
+        return ResponseEntity.ok(ApiResponse.<Void>builder()
+                .status(HttpStatus.OK.value())
+                .message("Xóa khách hàng thành công")
+                .build());
     }
 }

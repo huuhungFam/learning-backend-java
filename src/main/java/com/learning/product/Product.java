@@ -10,6 +10,9 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * Entity Sản phẩm.
+ */
 @Entity
 @Table(name = "products")
 @Getter
@@ -21,21 +24,23 @@ public class Product extends BaseAuditEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id", nullable = false)
-    private Category category;
-
     @Column(nullable = false, length = 200)
     private String name;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 1000)
     private String description;
 
-    @Column(nullable = false, precision = 15, scale = 2)
+    @Column(nullable = false)
     private BigDecimal price;
 
+    // Số lượng tồn kho. (Rất quan trọng trong logic đặt hàng)
     @Column(name = "stock_quantity", nullable = false)
-    private Integer stockQuantity = 0;
+    private Integer stockQuantity;
+
+    // Mối quan hệ N-1 với Category (Nhiều Sản phẩm thuộc 1 Category)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
     @Column(nullable = false)
     private boolean active = true;

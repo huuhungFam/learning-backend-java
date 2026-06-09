@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-08T19:24:46+0700",
+    date = "2026-06-10T03:38:33+0700",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.1 (Oracle Corporation)"
 )
 @Component
@@ -25,30 +25,33 @@ public class OrderMapperImpl implements OrderMapper {
 
         orderResponse.setCustomerId( entityCustomerId( entity ) );
         orderResponse.setCustomerName( entityCustomerFullName( entity ) );
+        orderResponse.setItems( orderDetailListToOrderDetailResponseList( entity.getOrderDetails() ) );
         orderResponse.setId( entity.getId() );
-        orderResponse.setTotalAmount( entity.getTotalAmount() );
         orderResponse.setStatus( entity.getStatus() );
-        orderResponse.setNotes( entity.getNotes() );
+        orderResponse.setTotalAmount( entity.getTotalAmount() );
+        orderResponse.setShippingAddress( entity.getShippingAddress() );
+        orderResponse.setNote( entity.getNote() );
         orderResponse.setCreatedAt( entity.getCreatedAt() );
-        orderResponse.setItems( orderItemListToOrderItemResponseList( entity.getItems() ) );
+        orderResponse.setUpdatedAt( entity.getUpdatedAt() );
 
         return orderResponse;
     }
 
     @Override
-    public OrderItemResponse toItemResponse(OrderItem entity) {
+    public OrderDetailResponse toDetailResponse(OrderDetail entity) {
         if ( entity == null ) {
             return null;
         }
 
-        OrderItemResponse orderItemResponse = new OrderItemResponse();
+        OrderDetailResponse orderDetailResponse = new OrderDetailResponse();
 
-        orderItemResponse.setProductId( entityProductId( entity ) );
-        orderItemResponse.setProductName( entityProductName( entity ) );
-        orderItemResponse.setQuantity( entity.getQuantity() );
-        orderItemResponse.setPrice( entity.getPrice() );
+        orderDetailResponse.setProductId( entityProductId( entity ) );
+        orderDetailResponse.setProductName( entityProductName( entity ) );
+        orderDetailResponse.setId( entity.getId() );
+        orderDetailResponse.setQuantity( entity.getQuantity() );
+        orderDetailResponse.setUnitPrice( entity.getUnitPrice() );
 
-        return orderItemResponse;
+        return orderDetailResponse;
     }
 
     private Long entityCustomerId(Order order) {
@@ -81,24 +84,24 @@ public class OrderMapperImpl implements OrderMapper {
         return fullName;
     }
 
-    protected List<OrderItemResponse> orderItemListToOrderItemResponseList(List<OrderItem> list) {
+    protected List<OrderDetailResponse> orderDetailListToOrderDetailResponseList(List<OrderDetail> list) {
         if ( list == null ) {
             return null;
         }
 
-        List<OrderItemResponse> list1 = new ArrayList<OrderItemResponse>( list.size() );
-        for ( OrderItem orderItem : list ) {
-            list1.add( toItemResponse( orderItem ) );
+        List<OrderDetailResponse> list1 = new ArrayList<OrderDetailResponse>( list.size() );
+        for ( OrderDetail orderDetail : list ) {
+            list1.add( toDetailResponse( orderDetail ) );
         }
 
         return list1;
     }
 
-    private Long entityProductId(OrderItem orderItem) {
-        if ( orderItem == null ) {
+    private Long entityProductId(OrderDetail orderDetail) {
+        if ( orderDetail == null ) {
             return null;
         }
-        Product product = orderItem.getProduct();
+        Product product = orderDetail.getProduct();
         if ( product == null ) {
             return null;
         }
@@ -109,11 +112,11 @@ public class OrderMapperImpl implements OrderMapper {
         return id;
     }
 
-    private String entityProductName(OrderItem orderItem) {
-        if ( orderItem == null ) {
+    private String entityProductName(OrderDetail orderDetail) {
+        if ( orderDetail == null ) {
             return null;
         }
-        Product product = orderItem.getProduct();
+        Product product = orderDetail.getProduct();
         if ( product == null ) {
             return null;
         }

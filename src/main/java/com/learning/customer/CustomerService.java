@@ -1,8 +1,10 @@
 package com.learning.customer;
 
-import com.learning.exception.BadRequestException;
 import com.learning.exception.ResourceNotFoundException;
+import com.learning.user.User;
+import com.learning.user.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -11,50 +13,63 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class CustomerService {
+
     private final CustomerRepository customerRepository;
+    private final UserRepository userRepository;
     private final CustomerMapper customerMapper;
 
-    @Transactional(readOnly = true)
-    public List<CustomerDto> findAll() {
+    public List<CustomerResponse> getAll() {
         return customerRepository.findAll().stream()
-                .map(customerMapper::toDto)
+                .map(customerMapper::toResponse)
                 .collect(Collectors.toList());
     }
 
-    @Transactional(readOnly = true)
-    public CustomerDto findById(Long id) {
-        return customerRepository.findById(id)
-                .map(customerMapper::toDto)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Customer với id: " + id));
-    }
-
-    @Transactional
-    public CustomerDto create(CustomerDto dto) {
-        if (customerRepository.existsByEmail(dto.getEmail())) {
-            throw new BadRequestException("Email khách hàng đã tồn tại");
-        }
-        Customer customer = customerMapper.toEntity(dto);
-        return customerMapper.toDto(customerRepository.save(customer));
-    }
-
-    @Transactional
-    public CustomerDto update(Long id, CustomerDto dto) {
+    public CustomerResponse getById(Long id) {
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Customer với id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khách hàng với id: " + id));
+        return customerMapper.toResponse(customer);
+    }
 
-        if (!customer.getEmail().equals(dto.getEmail()) && customerRepository.existsByEmail(dto.getEmail())) {
-            throw new BadRequestException("Email khách hàng đã tồn tại");
+    @Transactional
+    public CustomerResponse create(CustomerRequest request) {
+        log.info("Tạo khách hàng mới: {}", request.getFullName());
+        Customer customer = customerMapper.toEntity(request);
+
+        if (request.getUserId() != null) {
+            User user = userRepository.findById(request.getUserId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy user với id: " + request.getUserId()));
+            customer.setUser(user);
         }
 
-        customerMapper.updateEntityFromDto(dto, customer);
-        return customerMapper.toDto(customerRepository.save(customer));
+        customer = customerRepository.save(customer);
+        return customerMapper.toResponse(customer);
+    }
+
+    @Transactional
+    public CustomerResponse update(Long id, CustomerRequest request) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khách hàng với id: " + id));
+
+        customerMapper.updateEntity(customer, request);
+        
+        if (request.getUserId() != null) {
+            User user = userRepository.findById(request.getUserId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy user với id: " + request.getUserId()));
+            customer.setUser(user);
+        } else {
+            customer.setUser(null);
+        }
+
+        customer = customerRepository.save(customer);
+        return customerMapper.toResponse(customer);
     }
 
     @Transactional
     public void delete(Long id) {
         if (!customerRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Không tìm thấy Customer với id: " + id);
+            throw new ResourceNotFoundException("Không tìm thấy khách hàng với id: " + id);
         }
         customerRepository.deleteById(id);
     }

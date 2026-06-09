@@ -9,6 +9,11 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
+/**
+ * Entity lưu trữ Refresh Token của người dùng.
+ * Refresh Token dùng để đổi lấy Access Token mới khi Access Token hết hạn, 
+ * giúp user không phải nhập mật khẩu liên tục.
+ */
 @Entity
 @Table(name = "refresh_tokens")
 @Getter
@@ -30,6 +35,7 @@ public class RefreshToken {
     @Column(name = "expiry_date", nullable = false)
     private LocalDateTime expiryDate;
 
+    // Cờ đánh dấu token bị vô hiệu hóa (Khi user đăng xuất hoặc đổi pass)
     @Column(nullable = false)
     private boolean revoked = false;
 }

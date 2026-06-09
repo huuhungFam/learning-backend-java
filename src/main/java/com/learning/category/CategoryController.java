@@ -1,54 +1,72 @@
 package com.learning.category;
 
 import com.learning.common.dto.ApiResponse;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller cho Category. Cổng vào API.
+ */
 @RestController
 @RequestMapping("/api/v1/categories")
 @RequiredArgsConstructor
-@Tag(name = "Category API", description = "Quản lý danh mục sản phẩm")
 public class CategoryController {
+
     private final CategoryService categoryService;
 
+    // Lấy tất cả danh mục (Ai cũng xem được, miễn là có thẻ bài JWT)
     @GetMapping
-    @Operation(summary = "Lấy danh sách tất cả Category")
-    public ResponseEntity<ApiResponse<List<CategoryDto>>> getAll() {
-        return ResponseEntity.ok(ApiResponse.success(categoryService.findAll()));
+    public ResponseEntity<ApiResponse<List<CategoryResponse>>> getAll() {
+        return ResponseEntity.ok(ApiResponse.<List<CategoryResponse>>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy danh sách danh mục thành công")
+                .data(categoryService.getAll())
+                .build());
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Lấy Category theo ID")
-    public ResponseEntity<ApiResponse<CategoryDto>> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(categoryService.findById(id)));
+    public ResponseEntity<ApiResponse<CategoryResponse>> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponse.<CategoryResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Lấy danh mục thành công")
+                .data(categoryService.getById(id))
+                .build());
     }
 
+    // Chỉ có ADMIN hoặc STAFF mới được Tạo, Sửa, Xóa danh mục
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')") // Lá chắn gác cửa dựa vào Role
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    @Operation(summary = "Tạo mới Category (Yêu cầu ADMIN/STAFF)")
-    public ResponseEntity<ApiResponse<CategoryDto>> create(@Valid @RequestBody CategoryDto dto) {
-        return ResponseEntity.ok(ApiResponse.created(categoryService.create(dto)));
+    public ResponseEntity<ApiResponse<CategoryResponse>> create(@Valid @RequestBody CategoryRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<CategoryResponse>builder()
+                .status(HttpStatus.CREATED.value())
+                .message("Tạo danh mục thành công")
+                .data(categoryService.create(request))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    @Operation(summary = "Cập nhật Category (Yêu cầu ADMIN/STAFF)")
-    public ResponseEntity<ApiResponse<CategoryDto>> update(@PathVariable Long id, @Valid @RequestBody CategoryDto dto) {
-        return ResponseEntity.ok(ApiResponse.success(categoryService.update(id, dto)));
+    public ResponseEntity<ApiResponse<CategoryResponse>> update(@PathVariable Long id, @Valid @RequestBody CategoryRequest request) {
+        return ResponseEntity.ok(ApiResponse.<CategoryResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Cập nhật danh mục thành công")
+                .data(categoryService.update(id, request))
+                .build());
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Xóa Category (Yêu cầu ADMIN)")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
         categoryService.delete(id);
-        return ResponseEntity.ok(ApiResponse.success(null));
+        return ResponseEntity.ok(ApiResponse.<Void>builder()
+                .status(HttpStatus.OK.value())
+                .message("Xóa danh mục thành công")
+                .build());
     }
 }

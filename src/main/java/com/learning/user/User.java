@@ -10,6 +10,9 @@ import lombok.Setter;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Entity lưu thông tin người dùng trong hệ thống (Tài khoản đăng nhập).
+ */
 @Entity
 @Table(name = "users")
 @Getter
@@ -30,10 +33,15 @@ public class User extends BaseAuditEntity {
     @Column(name = "full_name", nullable = false, length = 100)
     private String fullName;
 
+    // Trạng thái tài khoản (true = hoạt động, false = bị khóa)
     @Column(nullable = false)
     private boolean active = true;
 
-    // ManyToMany với Role. Eager fetch để load ngay Role khi load User cho phần Security
+    /**
+     * Mối quan hệ Many-to-Many giữa User và Role. (Một User có thể có nhiều Role).
+     * fetch = FetchType.EAGER: Vì Spring Security cần load toàn bộ Role mỗi khi xác thực user, 
+     * nên ta để EAGER để load Role lên cùng với User ngay lập tức để tránh lỗi LazyInitializationException.
+     */
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "users_roles",

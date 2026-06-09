@@ -8,20 +8,26 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.util.Optional;
 
+/**
+ * Cấu hình hệ thống Kiểm toán (Auditing) của JPA.
+ * Tính năng này giúp tự động điền các cột created_by, updated_by mỗi khi lưu Entity.
+ */
 @Configuration
 public class AuditConfig {
 
-    // Bean này cho phép JPA tự động lấy ra user đang đăng nhập để điền vào các trường @CreatedBy, @LastModifiedBy
     @Bean
     public AuditorAware<String> auditorProvider() {
         return () -> {
+            // Lấy thông tin user đang đăng nhập từ Spring Security Context
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
+            // Nếu user chưa đăng nhập hoặc là khách (anonymous), mặc định ghi là SYSTEM
             if (authentication == null || !authentication.isAuthenticated() || authentication.getPrincipal().equals("anonymousUser")) {
-                return Optional.of("SYSTEM"); // Hoặc Optional.empty()
+                return Optional.of("SYSTEM"); 
             }
 
-            return Optional.of(authentication.getName()); // Thường là email của User
+            // Trả về tên (email) của User đang đăng nhập. JPA sẽ tự lấy tên này lưu vào cột created_by / updated_by
+            return Optional.of(authentication.getName()); 
         };
     }
 }

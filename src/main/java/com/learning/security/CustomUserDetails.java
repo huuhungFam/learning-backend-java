@@ -10,6 +10,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.stream.Collectors;
 
+/**
+ * Lớp này là đại diện của người dùng (User) nhưng được gói lại theo chuẩn của Spring Security (UserDetails).
+ * Spring Security chỉ làm việc với UserDetails chứ không biết User entity của chúng ta là gì.
+ */
 @Getter
 @AllArgsConstructor
 public class CustomUserDetails implements UserDetails {
@@ -20,8 +24,10 @@ public class CustomUserDetails implements UserDetails {
     private final boolean active;
     private final Collection<? extends GrantedAuthority> authorities;
 
+    // Hàm chuyển đổi từ Entity User -> CustomUserDetails
     public static CustomUserDetails create(User user) {
-        // Chuyển danh sách các Role của User thành danh sách GrantedAuthority của Spring Security
+        // Chuyển danh sách các Role (Entity) thành danh sách GrantedAuthority của Spring Security
+        // Lưu ý: Spring Security quy định Role phải có tiền tố "ROLE_"
         Collection<GrantedAuthority> authorities = user.getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName()))
                 .collect(Collectors.toList());
@@ -35,6 +41,7 @@ public class CustomUserDetails implements UserDetails {
         );
     }
 
+    // Các hàm bắt buộc của interface UserDetails
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
@@ -47,26 +54,18 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public String getUsername() {
-        return email; // Sử dụng email làm username trong hệ thống
+        return email; // Sử dụng email làm định danh (username) trong hệ thống
     }
 
     @Override
-    public boolean isAccountNonExpired() {
-        return true;
-    }
+    public boolean isAccountNonExpired() { return true; }
 
     @Override
-    public boolean isAccountNonLocked() {
-        return true;
-    }
+    public boolean isAccountNonLocked() { return true; }
 
     @Override
-    public boolean isCredentialsNonExpired() {
-        return true;
-    }
+    public boolean isCredentialsNonExpired() { return true; }
 
     @Override
-    public boolean isEnabled() {
-        return active;
-    }
+    public boolean isEnabled() { return active; } // Nếu active = false, Spring sẽ cấm đăng nhập
 }

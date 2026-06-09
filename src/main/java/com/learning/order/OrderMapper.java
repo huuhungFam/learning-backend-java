@@ -2,15 +2,17 @@ package com.learning.order;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface OrderMapper {
-    
-    @Mapping(source = "customer.id", target = "customerId")
-    @Mapping(source = "customer.fullName", target = "customerName")
+
+    @Mapping(target = "customerId", source = "customer.id")
+    @Mapping(target = "customerName", source = "customer.fullName")
+    @Mapping(target = "items", source = "orderDetails")
     OrderResponse toResponse(Order entity);
 
-    @Mapping(source = "product.id", target = "productId")
-    @Mapping(source = "product.name", target = "productName")
-    OrderItemResponse toItemResponse(OrderItem entity);
+    @Mapping(target = "productId", source = "product.id")
+    @Mapping(target = "productName", source = "product.name")
+    OrderDetailResponse toDetailResponse(OrderDetail entity);
 }

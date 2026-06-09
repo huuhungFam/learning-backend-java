@@ -3,7 +3,6 @@ package com.learning.order;
 import com.learning.common.dto.PageResponse;
 import com.learning.customer.Customer;
 import com.learning.customer.CustomerRepository;
-import com.learning.exception.BadRequestException;
 import com.learning.exception.BusinessException;
 import com.learning.exception.ResourceNotFoundException;
 import com.learning.product.Product;
@@ -19,101 +18,139 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
+/**
+ * Service phức tạp nhất hệ thống.
+ * Quản lý toàn bộ logic Đặt hàng và Trừ tồn kho.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
 public class OrderService {
+
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final ProductRepository productRepository;
     private final OrderMapper orderMapper;
 
-    @Transactional(readOnly = true)
-    public PageResponse<OrderResponse> getOrders(int page, int size, String sort, String direction) {
-        Sort.Direction dir = direction.equalsIgnoreCase("desc") ? Sort.Direction.DESC : Sort.Direction.ASC;
-        Pageable pageable = PageRequest.of(page - 1, size, Sort.by(dir, sort));
-        
-        Page<Order> orderPage = orderRepository.findAllWithCustomer(pageable);
+    public PageResponse<OrderResponse> getAll(int page, int size, String sortDir, String sortField) {
+        Sort sort = sortDir.equalsIgnoreCase(Sort.Direction.ASC.name()) ? Sort.by(sortField).ascending()
+                : Sort.by(sortField).descending();
+        Pageable pageable = PageRequest.of(page - 1, size, sort);
+        Page<Order> orderPage = orderRepository.findAll(pageable);
         return PageResponse.of(orderPage.map(orderMapper::toResponse));
     }
 
-    @Transactional(readOnly = true)
     public OrderResponse getById(Long id) {
         Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Order với id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng với id: " + id));
         return orderMapper.toResponse(order);
     }
 
-    // Giao dịch (Transaction) rất quan trọng khi tạo Order, để nếu có lỗi xảy ra thì mọi thay đổi đều bị rollback.
+    public PageResponse<OrderResponse> getByCustomer(Long customerId, int page, int size) {
+        Pageable pageable = PageRequest.of(page - 1, size, Sort.by("createdAt").descending());
+        Page<Order> orderPage = orderRepository.findByCustomerId(customerId, pageable);
+        return PageResponse.of(orderPage.map(orderMapper::toResponse));
+    }
+
+    /**
+     * TẠO ĐƠN HÀNG (Cực kỳ quan trọng)
+     * Bắt buộc phải có @Transactional. 
+     * Vì trong hàm này, ta vừa Cập nhật số lượng sản phẩm (Trừ kho), vừa Lưu Order, vừa Lưu OrderDetail.
+     * Nếu 1 bước bị lỗi (ví dụ Lỗi mạng DB), Spring sẽ quay ngược (Rollback) lại toàn bộ để kho không bị trừ oan.
+     */
     @Transactional
     public OrderResponse create(OrderRequest request) {
-        log.info("Creating order for customer id: {}", request.getCustomerId());
-        
+        log.info("Bắt đầu tạo đơn hàng cho khách hàng id: {}", request.getCustomerId());
+
         Customer customer = customerRepository.findById(request.getCustomerId())
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Customer với id: " + request.getCustomerId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khách hàng với id: " + request.getCustomerId()));
 
         Order order = new Order();
         order.setCustomer(customer);
-        order.setNotes(request.getNotes());
+        order.setShippingAddress(request.getShippingAddress());
+        order.setNote(request.getNote());
         order.setStatus(OrderStatus.PENDING);
 
         BigDecimal totalAmount = BigDecimal.ZERO;
 
-        for (OrderItemRequest itemRequest : request.getItems()) {
-            Product product = productRepository.findById(itemRequest.getProductId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Product với id: " + itemRequest.getProductId()));
+        // Lặp qua từng món hàng khách muốn mua
+        for (OrderDetailRequest itemReq : request.getItems()) {
+            Product product = productRepository.findById(itemReq.getProductId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm với id: " + itemReq.getProductId()));
 
+            // 1. Kiểm tra sản phẩm còn bán không?
             if (!product.isActive()) {
-                throw new BusinessException("Sản phẩm " + product.getName() + " hiện không được bán");
+                throw new BusinessException("Sản phẩm " + product.getName() + " đã ngừng kinh doanh");
             }
 
-            if (product.getStockQuantity() < itemRequest.getQuantity()) {
-                throw new BusinessException("Sản phẩm " + product.getName() + " không đủ số lượng tồn kho (Còn: " + product.getStockQuantity() + ")");
+            // 2. Kiểm tra kho còn đủ hàng không?
+            if (product.getStockQuantity() < itemReq.getQuantity()) {
+                throw new BusinessException("Sản phẩm " + product.getName() + " chỉ còn " + product.getStockQuantity() + " sản phẩm trong kho");
             }
 
-            // Trừ số lượng tồn kho
-            product.setStockQuantity(product.getStockQuantity() - itemRequest.getQuantity());
+            // 3. Trừ tồn kho và lưu lại
+            product.setStockQuantity(product.getStockQuantity() - itemReq.getQuantity());
             productRepository.save(product);
 
-            OrderItem orderItem = new OrderItem();
-            orderItem.setProduct(product);
-            orderItem.setQuantity(itemRequest.getQuantity());
-            orderItem.setPrice(product.getPrice()); // Lưu giá hiện tại
+            // 4. Tạo chi tiết đơn hàng
+            OrderDetail detail = new OrderDetail();
+            detail.setProduct(product);
+            detail.setQuantity(itemReq.getQuantity());
+            // CHÚ Ý: Phải chốt giá ngay tại thời điểm mua
+            detail.setUnitPrice(product.getPrice()); 
             
-            order.addItem(orderItem);
+            // Tính tiền cho món này
+            BigDecimal itemTotal = product.getPrice().multiply(BigDecimal.valueOf(itemReq.getQuantity()));
+            totalAmount = totalAmount.add(itemTotal); // Cộng dồn vào tổng tiền đơn hàng
 
-            // Tính tổng tiền = giá * số lượng
-            BigDecimal itemTotal = product.getPrice().multiply(BigDecimal.valueOf(itemRequest.getQuantity()));
-            totalAmount = totalAmount.add(itemTotal);
+            order.addOrderDetail(detail); // addOrderDetail đã được viết trong class Order để tự động map 2 chiều
         }
 
         order.setTotalAmount(totalAmount);
-        Order savedOrder = orderRepository.save(order);
         
-        log.info("Order created successfully with id: {}", savedOrder.getId());
-        return orderMapper.toResponse(savedOrder);
+        // Nhờ cascade = CascadeType.ALL, khi save(order) nó sẽ save luôn toàn bộ list orderDetails bên trong
+        order = orderRepository.save(order);
+        
+        log.info("Tạo đơn hàng thành công với id: {}", order.getId());
+        return orderMapper.toResponse(order);
     }
 
+    /**
+     * CẬP NHẬT TRẠNG THÁI ĐƠN HÀNG
+     */
     @Transactional
-    public OrderResponse changeStatus(Long id, OrderStatus newStatus) {
+    public OrderResponse updateStatus(Long id, OrderStatus newStatus) {
         Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Order với id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng với id: " + id));
 
-        if (order.getStatus() == OrderStatus.CANCELLED) {
-            throw new BadRequestException("Không thể thay đổi trạng thái của đơn hàng đã hủy");
-        }
-
-        if (newStatus == OrderStatus.CANCELLED) {
-            // Khi hủy đơn, hoàn lại tồn kho cho các sản phẩm
-            for (OrderItem item : order.getItems()) {
-                Product product = item.getProduct();
-                product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
+        // Nếu Hủy đơn hàng -> Phải hoàn trả lại số lượng vào kho (Rollback Kho)
+        if (newStatus == OrderStatus.CANCELLED && order.getStatus() != OrderStatus.CANCELLED) {
+            log.info("Khách hủy đơn hàng id {}. Đang tiến hành hoàn trả hàng vào kho...", id);
+            for (OrderDetail detail : order.getOrderDetails()) {
+                Product product = detail.getProduct();
+                // Cộng lại số lượng hàng đã đặt vào kho
+                product.setStockQuantity(product.getStockQuantity() + detail.getQuantity());
                 productRepository.save(product);
             }
-            log.info("Order {} cancelled, stock restored.", id);
+        }
+        // Nếu Đơn hàng từng bị hủy, nay lại muốn KHÔI PHỤC (Đổi từ Cancel -> Pending)
+        else if (order.getStatus() == OrderStatus.CANCELLED && newStatus != OrderStatus.CANCELLED) {
+            log.info("Khôi phục đơn hàng id {}. Đang kiểm tra lại kho...", id);
+            for (OrderDetail detail : order.getOrderDetails()) {
+                Product product = detail.getProduct();
+                if (product.getStockQuantity() < detail.getQuantity()) {
+                    throw new BusinessException("Không thể khôi phục đơn hàng vì sản phẩm " + product.getName() + " không đủ số lượng trong kho");
+                }
+                // Trừ lại kho
+                product.setStockQuantity(product.getStockQuantity() - detail.getQuantity());
+                productRepository.save(product);
+            }
         }
 
         order.setStatus(newStatus);
-        return orderMapper.toResponse(orderRepository.save(order));
+        order = orderRepository.save(order);
+        
+        log.info("Cập nhật trạng thái đơn hàng {} thành {}", id, newStatus);
+        return orderMapper.toResponse(order);
     }
 }

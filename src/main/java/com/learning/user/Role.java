@@ -6,6 +6,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Entity lưu danh sách các chức danh/quyền hạn (Role).
+ * Ví dụ: ADMIN, STAFF, USER
+ */
 @Entity
 @Table(name = "roles")
 @Getter

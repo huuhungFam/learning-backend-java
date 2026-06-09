@@ -11,7 +11,11 @@ import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import java.io.IOException;
 
-// Bắt lỗi khi người dùng chưa đăng nhập nhưng cố truy cập API cần xác thực (lỗi 401)
+/**
+ * Lớp này giống như người bảo vệ cửa.
+ * Nếu một người khách (Client) vãng lai chưa đăng nhập mà dám gọi API yêu cầu thẻ bài (Token),
+ * Spring Security sẽ quăng AuthenticationException và lớp này sẽ chặn lại, không cho văng lỗi tùm lum.
+ */
 @Component
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
@@ -24,7 +28,7 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException)
             throws IOException, ServletException {
-        // Chuyển exception cho GlobalExceptionHandler xử lý
+        // Gom luôn lỗi này ném thẳng sang GlobalExceptionHandler để nó dịch lỗi ra JSON đẹp đẽ (trả về 401)
         resolver.resolveException(request, response, null, authException);
     }
 }

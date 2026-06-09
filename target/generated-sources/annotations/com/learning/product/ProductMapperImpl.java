@@ -6,11 +6,28 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-08T19:24:46+0700",
+    date = "2026-06-10T03:38:33+0700",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.1 (Oracle Corporation)"
 )
 @Component
 public class ProductMapperImpl implements ProductMapper {
+
+    @Override
+    public Product toEntity(ProductRequest request) {
+        if ( request == null ) {
+            return null;
+        }
+
+        Product product = new Product();
+
+        product.setCategory( productRequestToCategory( request ) );
+        product.setName( request.getName() );
+        product.setDescription( request.getDescription() );
+        product.setPrice( request.getPrice() );
+        product.setStockQuantity( request.getStockQuantity() );
+
+        return product;
+    }
 
     @Override
     public ProductResponse toResponse(Product entity) {
@@ -28,38 +45,38 @@ public class ProductMapperImpl implements ProductMapper {
         productResponse.setPrice( entity.getPrice() );
         productResponse.setStockQuantity( entity.getStockQuantity() );
         productResponse.setActive( entity.isActive() );
+        productResponse.setCreatedAt( entity.getCreatedAt() );
+        productResponse.setUpdatedAt( entity.getUpdatedAt() );
 
         return productResponse;
     }
 
     @Override
-    public Product toEntity(ProductRequest dto) {
-        if ( dto == null ) {
-            return null;
-        }
-
-        Product product = new Product();
-
-        product.setName( dto.getName() );
-        product.setDescription( dto.getDescription() );
-        product.setPrice( dto.getPrice() );
-        product.setStockQuantity( dto.getStockQuantity() );
-        product.setActive( dto.isActive() );
-
-        return product;
-    }
-
-    @Override
-    public void updateEntityFromRequest(ProductRequest dto, Product entity) {
-        if ( dto == null ) {
+    public void updateEntity(Product entity, ProductRequest request) {
+        if ( request == null ) {
             return;
         }
 
-        entity.setName( dto.getName() );
-        entity.setDescription( dto.getDescription() );
-        entity.setPrice( dto.getPrice() );
-        entity.setStockQuantity( dto.getStockQuantity() );
-        entity.setActive( dto.isActive() );
+        if ( entity.getCategory() == null ) {
+            entity.setCategory( new Category() );
+        }
+        productRequestToCategory1( request, entity.getCategory() );
+        entity.setName( request.getName() );
+        entity.setDescription( request.getDescription() );
+        entity.setPrice( request.getPrice() );
+        entity.setStockQuantity( request.getStockQuantity() );
+    }
+
+    protected Category productRequestToCategory(ProductRequest productRequest) {
+        if ( productRequest == null ) {
+            return null;
+        }
+
+        Category category = new Category();
+
+        category.setId( productRequest.getCategoryId() );
+
+        return category;
     }
 
     private Long entityCategoryId(Product product) {
@@ -90,5 +107,13 @@ public class ProductMapperImpl implements ProductMapper {
             return null;
         }
         return name;
+    }
+
+    protected void productRequestToCategory1(ProductRequest productRequest, Category mappingTarget) {
+        if ( productRequest == null ) {
+            return;
+        }
+
+        mappingTarget.setId( productRequest.getCategoryId() );
     }
 }

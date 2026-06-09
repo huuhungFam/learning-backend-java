@@ -16,7 +16,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
-// Filter này sẽ chạy trước khi request vào Controller, dùng để check JWT token
+/**
+ * Tấm lá chắn (Filter) chặn mọi request gửi tới Server.
+ * Nhiệm vụ: Đọc JWT Token trong Header, nếu token xịn thì cho đi tiếp và ghi nhận danh tính user vào Spring.
+ */
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -29,35 +32,39 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         try {
-            // Lấy token từ header
+            // Bước 1: Lấy chuỗi JWT từ header
             String jwt = getJwtFromRequest(request);
 
+            // Bước 2: Nếu có chuỗi JWT và chuỗi đó hợp lệ (do hàm validateToken kiểm tra)
             if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-                // Lấy user id từ token
+                
+                // Bước 3: Lấy ID người dùng ra từ JWT
                 Long userId = tokenProvider.getUserIdFromJWT(jwt);
 
-                // Load user từ database
+                // Bước 4: Lấy đầy đủ thông tin User từ Database để biết họ có quyền (Role) gì
                 UserDetails userDetails = customUserDetailsService.loadUserById(userId);
 
-                // Gắn user vào SecurityContext của Spring
+                // Bước 5: Cấp the bài (Authentication) cho người dùng này trong hệ thống Spring
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                         userDetails, null, userDetails.getAuthorities());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
+                // Lưu thẻ bài vào SecurityContextHolder để các Controller có thể biết "Ai đang gọi API"
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         } catch (Exception ex) {
-            log.error("Could not set user authentication in security context", ex);
+            log.error("Lỗi khi xác thực token ở Filter", ex);
         }
 
-        // Đi tiếp các filter khác
+        // Bước 6: Cho phép request đi tiếp tới Controller hoặc Filter tiếp theo
         filterChain.doFilter(request, response);
     }
 
+    // Hàm tiện ích lấy Token từ Authorization Header chuẩn "Bearer <token>"
     private String getJwtFromRequest(HttpServletRequest request) {
         String bearerToken = request.getHeader("Authorization");
         if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
-            return bearerToken.substring(7); // Bỏ chữ "Bearer " để lấy đúng token
+            return bearerToken.substring(7); // Cắt bỏ 7 ký tự "Bearer " để lấy đúng chuỗi JWT
         }
         return null;
     }

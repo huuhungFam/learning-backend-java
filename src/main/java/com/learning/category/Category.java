@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Entity Thể loại sản phẩm (VD: Điện thoại, Laptop)
+ */
 @Entity
 @Table(name = "categories")
 @Getter
@@ -21,6 +24,9 @@ public class Category extends BaseAuditEntity {
     @Column(nullable = false, unique = true, length = 100)
     private String name;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(length = 500)
     private String description;
+
+    @Column(nullable = false)
+    private boolean active = true;
 }

@@ -2,49 +2,76 @@ package com.learning.auth;
 
 import com.learning.common.dto.ApiResponse;
 import com.learning.security.CustomUserDetails;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Controller phụ trách mặt trận Xác thực: Đăng ký, Đăng nhập, Xin Token Mới.
+ * Cổng này thả rông (permitAll), ai cũng vào được.
+ */
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
-@Tag(name = "Auth API", description = "Đăng ký, đăng nhập, refresh token, logout")
 public class AuthController {
 
     private final AuthService authService;
 
-    @PostMapping("/login")
-    @Operation(summary = "Đăng nhập")
-    public ResponseEntity<ApiResponse<TokenResponse>> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
-        TokenResponse tokenResponse = authService.login(loginRequest);
-        return ResponseEntity.ok(ApiResponse.success(tokenResponse));
-    }
-
+    // API Đăng ký tài khoản
     @PostMapping("/register")
-    @Operation(summary = "Đăng ký tài khoản (mặc định Role USER)")
-    public ResponseEntity<ApiResponse<Void>> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
-        authService.register(registerRequest);
-        return ResponseEntity.ok(ApiResponse.created(null));
+    public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequest request) {
+        authService.register(request); // Gọi não bộ xử lý
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                ApiResponse.<Void>builder()
+                        .status(HttpStatus.CREATED.value())
+                        .message("Đăng ký tài khoản thành công")
+                        .build()
+        );
     }
 
-    @PostMapping("/refresh")
-    @Operation(summary = "Refresh lại access token")
+    // API Đăng nhập
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<TokenResponse>> login(@Valid @RequestBody LoginRequest request) {
+        TokenResponse tokenResponse = authService.login(request);
+
+        return ResponseEntity.ok(
+                ApiResponse.<TokenResponse>builder()
+                        .status(HttpStatus.OK.value())
+                        .message("Đăng nhập thành công")
+                        .data(tokenResponse)
+                        .build()
+        );
+    }
+
+    // API Xin thẻ bài mới
+    @PostMapping("/refresh-token")
     public ResponseEntity<ApiResponse<TokenResponse>> refreshToken(@Valid @RequestBody TokenRefreshRequest request) {
         TokenResponse tokenResponse = authService.refreshToken(request);
-        return ResponseEntity.ok(ApiResponse.success(tokenResponse));
+
+        return ResponseEntity.ok(
+                ApiResponse.<TokenResponse>builder()
+                        .status(HttpStatus.OK.value())
+                        .message("Refresh token thành công")
+                        .data(tokenResponse)
+                        .build()
+        );
     }
 
+    // API Đăng xuất (Yêu cầu phải gửi kèm Token cũ lên để biết là ai đang muốn thoát)
     @PostMapping("/logout")
-    @Operation(summary = "Đăng xuất (Revoke refresh token)")
-    public ResponseEntity<ApiResponse<Void>> logoutUser(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        if (userDetails != null) {
-            authService.logout(userDetails);
-        }
-        return ResponseEntity.ok(ApiResponse.success(null));
+    public ResponseEntity<ApiResponse<Void>> logout(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        // @AuthenticationPrincipal giúp ta lấy trực tiếp ID của User đang đăng nhập từ SecurityContext
+        authService.logout(userDetails.getId());
+
+        return ResponseEntity.ok(
+                ApiResponse.<Void>builder()
+                        .status(HttpStatus.OK.value())
+                        .message("Đăng xuất thành công")
+                        .build()
+        );
     }
 }

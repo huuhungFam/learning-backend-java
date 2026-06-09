@@ -8,8 +8,9 @@ import org.springframework.data.repository.query.Param;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
     
-    @Query("SELECT p FROM Product p JOIN FETCH p.category WHERE p.name ILIKE %:keyword%")
+    // Câu truy vấn tìm kiếm sản phẩm theo tên (Có phân trang)
+    @Query("SELECT p FROM Product p WHERE LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     Page<Product> searchByName(@Param("keyword") String keyword, Pageable pageable);
     
-    Page<Product> findAllBy(Pageable pageable);
+    Page<Product> findByCategoryId(Long categoryId, Pageable pageable);
 }

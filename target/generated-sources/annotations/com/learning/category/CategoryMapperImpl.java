@@ -5,50 +5,51 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-06-08T19:24:46+0700",
+    date = "2026-06-10T03:38:33+0700",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 21.0.1 (Oracle Corporation)"
 )
 @Component
 public class CategoryMapperImpl implements CategoryMapper {
 
     @Override
-    public CategoryDto toDto(Category entity) {
-        if ( entity == null ) {
-            return null;
-        }
-
-        CategoryDto categoryDto = new CategoryDto();
-
-        categoryDto.setId( entity.getId() );
-        categoryDto.setName( entity.getName() );
-        categoryDto.setDescription( entity.getDescription() );
-
-        return categoryDto;
-    }
-
-    @Override
-    public Category toEntity(CategoryDto dto) {
-        if ( dto == null ) {
+    public Category toEntity(CategoryRequest request) {
+        if ( request == null ) {
             return null;
         }
 
         Category category = new Category();
 
-        category.setId( dto.getId() );
-        category.setName( dto.getName() );
-        category.setDescription( dto.getDescription() );
+        category.setName( request.getName() );
+        category.setDescription( request.getDescription() );
 
         return category;
     }
 
     @Override
-    public void updateEntityFromDto(CategoryDto dto, Category entity) {
-        if ( dto == null ) {
+    public CategoryResponse toResponse(Category entity) {
+        if ( entity == null ) {
+            return null;
+        }
+
+        CategoryResponse categoryResponse = new CategoryResponse();
+
+        categoryResponse.setId( entity.getId() );
+        categoryResponse.setName( entity.getName() );
+        categoryResponse.setDescription( entity.getDescription() );
+        categoryResponse.setActive( entity.isActive() );
+        categoryResponse.setCreatedAt( entity.getCreatedAt() );
+        categoryResponse.setUpdatedAt( entity.getUpdatedAt() );
+
+        return categoryResponse;
+    }
+
+    @Override
+    public void updateEntity(Category entity, CategoryRequest request) {
+        if ( request == null ) {
             return;
         }
 
-        entity.setId( dto.getId() );
-        entity.setName( dto.getName() );
-        entity.setDescription( dto.getDescription() );
+        entity.setName( request.getName() );
+        entity.setDescription( request.getDescription() );
     }
 }

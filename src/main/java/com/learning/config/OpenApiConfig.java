@@ -9,6 +9,10 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * Cấu hình Swagger/OpenAPI để tạo giao diện test API trực quan.
+ * Hỗ trợ hiển thị nút "Authorize" nhập JWT token.
+ */
 @Configuration
 @OpenAPIDefinition(
         info = @Info(
@@ -18,6 +22,7 @@ import org.springframework.context.annotation.Configuration;
                 contact = @Contact(name = "Backend Learner")
         ),
         security = {
+                // Đòi hỏi truyền Bearer Token cho mọi API
                 @SecurityRequirement(name = "bearerAuth")
         }
 )
@@ -27,7 +32,7 @@ import org.springframework.context.annotation.Configuration;
         scheme = "bearer",
         type = SecuritySchemeType.HTTP,
         bearerFormat = "JWT",
-        in = SecuritySchemeIn.HEADER
+        in = SecuritySchemeIn.HEADER // Đọc token từ HTTP Header
 )
 public class OpenApiConfig {
 }

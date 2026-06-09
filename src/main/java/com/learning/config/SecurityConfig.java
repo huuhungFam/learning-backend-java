@@ -17,39 +17,48 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+/**
+ * Trung tâm đầu não cấu hình Bảo mật toàn hệ thống.
+ */
 @Configuration
-@EnableWebSecurity
-@EnableMethodSecurity // Kích hoạt @PreAuthorize("hasRole('ADMIN')")
+@EnableWebSecurity // Bật tính năng bảo mật Web
+@EnableMethodSecurity // Bật tính năng chặn quyền ở từng method (dùng @PreAuthorize("hasRole('ADMIN')"))
 @RequiredArgsConstructor
 public class SecurityConfig {
 
     private final JwtAuthenticationEntryPoint unauthorizedHandler;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
+    // Cung cấp công cụ mã hóa mật khẩu (BCrypt) cho Spring dùng
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Công cụ làm nhiệm vụ so sánh mật khẩu lúc User đăng nhập
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
+    // Cấu hình các luật lệ giao thông (Luật chặn API)
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable) // Tắt CSRF vì đang dùng JWT
-                .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler)) // Xử lý lỗi 401
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Không dùng session
+                .csrf(AbstractHttpConfigurer::disable) // Tắt CSRF vì ứng dụng REST API dùng JWT không bị lỗi này
+                .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler)) // Lỗi 401 nhảy vào đây
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Tắt Session (Cookie) vì ta dùng Token
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/auth/**").permitAll() // Cho phép truy cập auth ko cần token
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll() // Mở Swagger
-                        .requestMatchers("/error").permitAll()
-                        .anyRequest().authenticated() // Còn lại phải có token
+                        // Các API được thả rông (permitAll), ai cũng gọi được
+                        .requestMatchers("/api/v1/auth/**").permitAll() 
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll() // Thả rông Swagger
+                        .requestMatchers("/error").permitAll() // Thả rông đường dẫn lỗi nội bộ
+                        // Toàn bộ các API khác BẮT BUỘC phải mang theo Token
+                        .anyRequest().authenticated() 
                 );
 
-        // Thêm JWT filter vào trước filter xác thực password mặc định của Spring
+        // Đặt tấm lá chắn JwtAuthenticationFilter đứng ngay trước cánh cửa chính của Spring Security
+        // Để nó kiểm tra Token trước khi đưa vào hệ thống
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

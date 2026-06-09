@@ -3,17 +3,20 @@ package com.learning.product;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface ProductMapper {
-    
-    @Mapping(source = "category.id", target = "categoryId")
-    @Mapping(source = "category.name", target = "categoryName")
+
+    // Ánh xạ từ ID của Category trong Request sang đối tượng Category trong Entity
+    @Mapping(target = "category.id", source = "categoryId")
+    Product toEntity(ProductRequest request);
+
+    // Lấy ID và Tên của Category trong Entity nhét vào Response
+    @Mapping(target = "categoryId", source = "category.id")
+    @Mapping(target = "categoryName", source = "category.name")
     ProductResponse toResponse(Product entity);
 
-    @Mapping(target = "category", ignore = true)
-    Product toEntity(ProductRequest dto);
-
-    @Mapping(target = "category", ignore = true)
-    void updateEntityFromRequest(ProductRequest dto, @MappingTarget Product entity);
+    @Mapping(target = "category.id", source = "categoryId")
+    void updateEntity(@MappingTarget Product entity, ProductRequest request);
 }
