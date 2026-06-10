@@ -10,7 +10,6 @@ com\learning\customer\CustomerRepository.class
 com\learning\category\CategoryMapper.class
 com\learning\category\CategoryMapperImpl.class
 com\learning\customer\CustomerRequest.class
-com\learning\exception\UnauthorizedException.class
 com\learning\customer\Customer.class
 com\learning\order\OrderRepository.class
 com\learning\product\ProductRepository.class
@@ -31,19 +30,18 @@ com\learning\security\CustomUserDetailsService.class
 com\learning\category\Category.class
 com\learning\security\JwtAuthenticationFilter.class
 com\learning\category\CategoryResponse.class
-com\learning\exception\BusinessException.class
 com\learning\order\OrderDetailResponse.class
 com\learning\auth\TokenResponse$TokenResponseBuilder.class
 com\learning\auth\AuthController.class
 com\learning\product\ProductResponse.class
 com\learning\product\ProductMapper.class
-com\learning\exception\ResourceNotFoundException.class
 com\learning\category\CategoryController.class
 com\learning\order\OrderRequest.class
 com\learning\MiniOrderManagementApplication.class
 com\learning\category\CategoryRepository.class
 com\learning\customer\CustomerMapperImpl.class
 com\learning\order\OrderItemRequest.class
+com\learning\exception\ErrorCode.class
 com\learning\user\Role.class
 com\learning\common\dto\PageResponse$PageResponseBuilder.class
 com\learning\auth\TokenRefreshRequest.class
@@ -53,10 +51,10 @@ com\learning\config\AuditConfig.class
 com\learning\customer\CustomerMapper.class
 com\learning\config\OpenApiConfig.class
 com\learning\customer\CustomerResponse.class
+com\learning\exception\AppException.class
 com\learning\order\OrderItemResponse.class
 com\learning\product\ProductRequest.class
 com\learning\order\OrderDetailRequest.class
-com\learning\exception\BadRequestException.class
 com\learning\order\OrderMapperImpl.class
 com\learning\product\ProductMapperImpl.class
 com\learning\user\User.class
@@ -69,6 +67,5 @@ com\learning\user\RoleRepository.class
 com\learning\auth\LoginRequest.class
 com\learning\token\RefreshTokenRepository.class
 com\learning\order\OrderStatus.class
-com\learning\exception\ForbiddenException.class
 com\learning\exception\GlobalExceptionHandler.class
 com\learning\order\OrderService.class

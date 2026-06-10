@@ -1,8 +1,7 @@
 package com.learning.auth;
 
-import com.learning.exception.BadRequestException;
-import com.learning.exception.ResourceNotFoundException;
-import com.learning.exception.UnauthorizedException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import com.learning.security.CustomUserDetails;
 import com.learning.security.JwtTokenProvider;
 import com.learning.token.RefreshToken;
@@ -45,7 +44,7 @@ public class AuthService {
     public void register(RegisterRequest request) {
         // Kiểm tra xem email đã có ai dùng chưa
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new BadRequestException("Email đã được sử dụng!");
+            throw new AppException(ErrorCode.EMAIL_ALREADY_EXISTS);
         }
 
         User user = new User();
@@ -56,7 +55,7 @@ public class AuthService {
 
         // Lấy quyền mặc định là USER gán cho tài khoản mới
         Role userRole = roleRepository.findByName("USER")
-                .orElseThrow(() -> new ResourceNotFoundException("Role USER không tồn tại trong DB"));
+                .orElseThrow(() -> new AppException(ErrorCode.ROLE_NOT_FOUND));
         user.getRoles().add(userRole);
 
         userRepository.save(user); // Lưu xuống DB
@@ -75,7 +74,7 @@ public class AuthService {
 
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         User user = userRepository.findById(userDetails.getId())
-                .orElseThrow(() -> new ResourceNotFoundException("User không tồn tại"));
+                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 
         // Trước khi tạo Refresh Token mới, xóa hết các phiên bản cũ của user này để tránh rác DB
         refreshTokenRepository.revokeAllUserTokens(user);
@@ -107,17 +106,17 @@ public class AuthService {
 
         // Kiểm tra mã refresh token gửi lên có tồn tại trong DB không
         RefreshToken token = refreshTokenRepository.findByToken(requestRefreshToken)
-                .orElseThrow(() -> new UnauthorizedException("Refresh token không tồn tại trong hệ thống!"));
+                .orElseThrow(() -> new AppException(ErrorCode.REFRESH_TOKEN_NOT_FOUND));
 
         // Kiểm tra xem thẻ gia hạn này đã bị cấm chưa (Bị cấm khi user đăng xuất)
         if (token.isRevoked()) {
-            throw new UnauthorizedException("Refresh token đã bị thu hồi. Vui lòng đăng nhập lại.");
+            throw new AppException(ErrorCode.REFRESH_TOKEN_REVOKED);
         }
 
         // Kiểm tra xem thẻ gia hạn đã hết hạn chưa
         if (token.getExpiryDate().compareTo(LocalDateTime.now()) < 0) {
             refreshTokenRepository.delete(token); // Xóa ngay thẻ rác này đi
-            throw new UnauthorizedException("Refresh token đã hết hạn. Vui lòng đăng nhập lại");
+            throw new AppException(ErrorCode.REFRESH_TOKEN_EXPIRED);
         }
 
         // Vượt qua hết chướng ngại vật -> Tạo Access Token mới tinh
@@ -137,7 +136,7 @@ public class AuthService {
     @Transactional
     public void logout(Long userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User không tồn tại"));
+                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         // Rút phích: Vô hiệu hóa (revoke) mọi Refresh Token của người này. 
         // Lần tới họ gửi Refresh token lên hệ thống sẽ báo lỗi.
         refreshTokenRepository.revokeAllUserTokens(user);

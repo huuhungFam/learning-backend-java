@@ -2,7 +2,8 @@ package com.learning.product;
 
 import com.learning.category.Category;
 import com.learning.category.CategoryRepository;
-import com.learning.exception.ResourceNotFoundException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -35,8 +36,18 @@ class ProductServiceTest {
         request.setPrice(BigDecimal.TEN);
         request.setStockQuantity(100);
 
-        Category category = new Category(1L, "Test Category", "Desc");
-        Product product = new Product(1L, category, "Test Product", null, BigDecimal.TEN, 100, true);
+        Category category = new Category();
+        category.setId(1L);
+        category.setName("Test Category");
+        
+        Product product = new Product();
+        product.setId(1L);
+        product.setCategory(category);
+        product.setName("Test Product");
+        product.setPrice(BigDecimal.TEN);
+        product.setStockQuantity(100);
+        product.setActive(true);
+        
         ProductResponse response = new ProductResponse();
         response.setName("Test Product");
 
@@ -55,7 +66,7 @@ class ProductServiceTest {
     }
 
     @Test
-    void create_CategoryNotFound_ThrowsResourceNotFoundException() {
+    void create_CategoryNotFound_ThrowsAppException() {
         // Arrange
         ProductRequest request = new ProductRequest();
         request.setCategoryId(99L);
@@ -63,6 +74,7 @@ class ProductServiceTest {
         when(categoryRepository.findById(99L)).thenReturn(Optional.empty());
 
         // Act & Assert
-        assertThrows(ResourceNotFoundException.class, () -> productService.create(request));
+        AppException exception = assertThrows(AppException.class, () -> productService.create(request));
+        assertEquals(ErrorCode.CATEGORY_NOT_FOUND, exception.getErrorCode());
     }
 }

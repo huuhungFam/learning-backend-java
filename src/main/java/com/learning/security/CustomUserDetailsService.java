@@ -1,6 +1,7 @@
 package com.learning.security;
 
-import com.learning.exception.ResourceNotFoundException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import com.learning.user.User;
 import com.learning.user.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -30,7 +31,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     // Hàm này tự viết thêm để lấy User theo ID, dùng trong việc xác thực JWT token (ở Filter)
     public UserDetails loadUserById(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy user với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND, "Không tìm thấy user với id: " + id));
 
         return CustomUserDetails.create(user);
     }

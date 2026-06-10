@@ -1,7 +1,7 @@
 package com.learning.auth;
 
-import com.learning.exception.BadRequestException;
-import com.learning.exception.ResourceNotFoundException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import com.learning.security.CustomUserDetails;
 import com.learning.security.JwtTokenProvider;
 import com.learning.token.RefreshTokenRepository;
@@ -68,7 +68,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void register_EmailExists_ThrowsBadRequestException() {
+    void register_EmailExists_ThrowsAppException() {
         // Arrange
         RegisterRequest request = new RegisterRequest();
         request.setEmail("test@test.com");
@@ -76,6 +76,7 @@ class AuthServiceTest {
         when(userRepository.existsByEmail(anyString())).thenReturn(true);
 
         // Act & Assert
-        assertThrows(BadRequestException.class, () -> authService.register(request));
+        AppException exception = assertThrows(AppException.class, () -> authService.register(request));
+        assertEquals(ErrorCode.EMAIL_ALREADY_EXISTS, exception.getErrorCode());
     }
 }

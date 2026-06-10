@@ -1,7 +1,7 @@
 package com.learning.category;
 
-import com.learning.exception.BadRequestException;
-import com.learning.exception.ResourceNotFoundException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -29,7 +29,7 @@ public class CategoryService {
 
     public CategoryResponse getById(Long id) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy danh mục với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
         return categoryMapper.toResponse(category);
     }
 
@@ -38,7 +38,7 @@ public class CategoryService {
         log.info("Bắt đầu tạo danh mục mới: {}", request.getName());
 
         if (categoryRepository.existsByName(request.getName())) {
-            throw new BadRequestException("Tên danh mục đã tồn tại");
+            throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS);
         }
 
         Category category = categoryMapper.toEntity(request);
@@ -51,11 +51,11 @@ public class CategoryService {
     @Transactional
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy danh mục với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
 
         // Nếu user đổi tên danh mục, cần check xem tên mới có trùng với đứa khác không
         if (!category.getName().equals(request.getName()) && categoryRepository.existsByName(request.getName())) {
-            throw new BadRequestException("Tên danh mục đã tồn tại");
+            throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS);
         }
 
         categoryMapper.updateEntity(category, request); // Cập nhật đè dữ liệu mới vào
@@ -66,7 +66,7 @@ public class CategoryService {
     @Transactional
     public void delete(Long id) {
         Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy danh mục với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
         
         // Thay vì xóa cứng (DELETE) khỏi DB, ta dùng Xóa Mềm (Soft Delete) bằng cách set active = false.
         // Điều này giúp giữ lại lịch sử các Đơn hàng đã lỡ mua sản phẩm thuộc danh mục này.

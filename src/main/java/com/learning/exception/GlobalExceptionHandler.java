@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,86 +16,45 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @RestControllerAdvice biến class này thành một "Chiếc phễu" hứng toàn bộ Exception trong toàn hệ thống.
- * Bất cứ Controller nào bị lỗi, thay vì văng trang trắng, lỗi sẽ chui vào đây để được định dạng lại thành JSON chuẩn.
+ * Phễu hứng toàn bộ Exception trong toàn hệ thống.
+ * Sau khi Refactor sang Enum, file này trở nên cực kỳ ngắn gọn vì chỉ cần bắt duy nhất 1 class AppException!
  */
-@Slf4j // Khai báo Logger để ghi log lỗi
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Bắt lỗi 404 Not Found
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ApiResponse<Void>> handleResourceNotFoundException(ResourceNotFoundException ex, HttpServletRequest request) {
+    /**
+     * Bắt TẤT CẢ các lỗi Logic Nghiệp vụ (được Developer chủ động ném ra thông qua AppException)
+     */
+    @ExceptionHandler(AppException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAppException(AppException ex, HttpServletRequest request) {
+        ErrorCode errorCode = ex.getErrorCode();
+        
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .timestamp(LocalDateTime.now())
-                .status(HttpStatus.NOT_FOUND.value())
-                .error(HttpStatus.NOT_FOUND.getReasonPhrase())
-                .message(ex.getMessage()) // Trả về câu thông báo lỗi
+                .status(errorCode.getStatusCode())
+                .code(errorCode.getCode()) // Chứa Mã Lỗi Nội Bộ (VD: AUTH_1002) - Cực kỳ quan trọng
+                .error(HttpStatus.valueOf(errorCode.getStatusCode()).getReasonPhrase())
+                // Ưu tiên dùng dynamicMessage (nếu có truyền vào lúc throw), nếu không thì lấy message mặc định của Enum
+                .message(ex.getDynamicMessage() != null ? ex.getDynamicMessage() : errorCode.getMessage())
                 .path(request.getRequestURI())
                 .build();
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+        return ResponseEntity.status(errorCode.getStatusCode()).body(response);
     }
 
-    // Bắt lỗi 400 Bad Request
-    @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ApiResponse<Void>> handleBadRequestException(BadRequestException ex, HttpServletRequest request) {
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .timestamp(LocalDateTime.now())
-                .status(HttpStatus.BAD_REQUEST.value())
-                .error(HttpStatus.BAD_REQUEST.getReasonPhrase())
-                .message(ex.getMessage())
-                .path(request.getRequestURI())
-                .build();
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
-    }
-
-    // Bắt lỗi 409 Conflict (Lỗi nghiệp vụ, VD: Hết hàng)
-    @ExceptionHandler(BusinessException.class)
-    public ResponseEntity<ApiResponse<Void>> handleBusinessException(BusinessException ex, HttpServletRequest request) {
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .timestamp(LocalDateTime.now())
-                .status(HttpStatus.CONFLICT.value()) 
-                .error(HttpStatus.CONFLICT.getReasonPhrase())
-                .message(ex.getMessage())
-                .path(request.getRequestURI())
-                .build();
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
-    }
-
-    // Bắt lỗi 401 Unauthorized
-    @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<ApiResponse<Void>> handleUnauthorizedException(UnauthorizedException ex, HttpServletRequest request) {
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .timestamp(LocalDateTime.now())
-                .status(HttpStatus.UNAUTHORIZED.value())
-                .error(HttpStatus.UNAUTHORIZED.getReasonPhrase())
-                .message(ex.getMessage())
-                .path(request.getRequestURI())
-                .build();
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
-    }
-
-    // Bắt lỗi 403 Forbidden
-    @ExceptionHandler(ForbiddenException.class)
-    public ResponseEntity<ApiResponse<Void>> handleForbiddenException(ForbiddenException ex, HttpServletRequest request) {
-        ApiResponse<Void> response = ApiResponse.<Void>builder()
-                .timestamp(LocalDateTime.now())
-                .status(HttpStatus.FORBIDDEN.value())
-                .error(HttpStatus.FORBIDDEN.getReasonPhrase())
-                .message(ex.getMessage())
-                .path(request.getRequestURI())
-                .build();
-        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
-    }
-
-    // Bắt lỗi 401 do Spring Security ném ra khi không có Token hoặc Token sai
-    @ExceptionHandler(org.springframework.security.core.AuthenticationException.class)
+    /**
+     * Bắt lỗi 401 do Spring Security ném ra khi không có Token hoặc Token sai cấu trúc
+     */
+    @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ApiResponse<Void>> handleAuthenticationException(Exception ex, HttpServletRequest request) {
+        ErrorCode errorCode = ErrorCode.INVALID_TOKEN;
+        
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .timestamp(LocalDateTime.now())
-                .status(HttpStatus.UNAUTHORIZED.value())
+                .status(errorCode.getStatusCode())
+                .code(errorCode.getCode())
                 .error(HttpStatus.UNAUTHORIZED.getReasonPhrase())
-                .message("Xác thực thất bại. Vui lòng kiểm tra lại token.")
+                .message(errorCode.getMessage())
                 .path(request.getRequestURI())
                 .build();
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
@@ -102,45 +62,46 @@ public class GlobalExceptionHandler {
 
     /**
      * Bắt lỗi Validation (Khi DTO gắn @Valid nhưng dữ liệu truyền lên không thỏa mãn).
-     * Sẽ gom tất cả các lỗi của từng trường (field) và trả về trong một Map (fieldErrors).
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Void>> handleValidationExceptions(MethodArgumentNotValidException ex, HttpServletRequest request) {
         Map<String, String> errors = new HashMap<>();
-        // Lặp qua danh sách các lỗi và đưa vào Map
         ex.getBindingResult().getAllErrors().forEach((error) -> {
             String fieldName = ((FieldError) error).getField();
             String errorMessage = error.getDefaultMessage();
             errors.put(fieldName, errorMessage);
         });
 
+        ErrorCode errorCode = ErrorCode.INVALID_INPUT;
+
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .timestamp(LocalDateTime.now())
-                .status(HttpStatus.BAD_REQUEST.value())
+                .status(errorCode.getStatusCode())
+                .code(errorCode.getCode())
                 .error("Validation Failed")
-                .message("Dữ liệu đầu vào không hợp lệ")
+                .message(errorCode.getMessage())
                 .path(request.getRequestURI())
-                .fieldErrors(errors) // Đưa danh sách lỗi chi tiết vào response
+                .fieldErrors(errors)
                 .build();
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        return ResponseEntity.status(errorCode.getStatusCode()).body(response);
     }
 
     /**
-     * LƯỚI CUỐI CÙNG: Bắt toàn bộ các lỗi Exception chưa được dự trù (VD: NullPointerException, Rớt mạng DB).
-     * Cực kỳ quan trọng để ngăn không cho rò rỉ mã nguồn (Stack Trace) ra ngoài trình duyệt.
+     * LƯỚI CUỐI CÙNG: Bắt toàn bộ các lỗi Exception chưa được dự trù (VD: NullPointerException).
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGlobalException(Exception ex, HttpServletRequest request) {
-        // Ghi Log lỗi để Dev mở server lên đọc và sửa
         log.error("Lỗi hệ thống không lường trước tại URL {}: ", request.getRequestURI(), ex);
         
+        ErrorCode errorCode = ErrorCode.UNCATEGORIZED_EXCEPTION;
+
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .timestamp(LocalDateTime.now())
-                .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
+                .status(errorCode.getStatusCode())
+                .code(errorCode.getCode())
                 .error(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase())
-                // Chỉ báo cho User một câu chung chung để họ không hoang mang
-                .message("Lỗi máy chủ nội bộ. Vui lòng thử lại sau.")
+                .message(errorCode.getMessage())
                 .path(request.getRequestURI())
                 .build();
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);

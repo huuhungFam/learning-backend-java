@@ -2,7 +2,8 @@ package com.learning.order;
 
 import com.learning.customer.Customer;
 import com.learning.customer.CustomerRepository;
-import com.learning.exception.BusinessException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import com.learning.product.Product;
 import com.learning.product.ProductRepository;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,7 @@ class OrderServiceTest {
     @Test
     void create_Success() {
         // Arrange
-        OrderItemRequest itemRequest = new OrderItemRequest();
+        OrderDetailRequest itemRequest = new OrderDetailRequest();
         itemRequest.setProductId(1L);
         itemRequest.setQuantity(2);
 
@@ -41,8 +42,13 @@ class OrderServiceTest {
         request.setCustomerId(1L);
         request.setItems(List.of(itemRequest));
 
-        Customer customer = new Customer(1L, "John Doe", "john@test.com", "0123", "Address");
-        Product product = new Product(1L, null, "Product 1", "Desc", BigDecimal.valueOf(100), 10, true);
+        Customer customer = new Customer();
+        customer.setId(1L);
+        Product product = new Product();
+        product.setId(1L);
+        product.setPrice(BigDecimal.valueOf(100));
+        product.setStockQuantity(10);
+        product.setActive(true);
 
         when(customerRepository.findById(1L)).thenReturn(Optional.of(customer));
         when(productRepository.findById(1L)).thenReturn(Optional.of(product));
@@ -62,9 +68,9 @@ class OrderServiceTest {
     }
 
     @Test
-    void create_NotEnoughStock_ThrowsBusinessException() {
+    void create_NotEnoughStock_ThrowsAppException() {
         // Arrange
-        OrderItemRequest itemRequest = new OrderItemRequest();
+        OrderDetailRequest itemRequest = new OrderDetailRequest();
         itemRequest.setProductId(1L);
         itemRequest.setQuantity(20); // Mua 20 nhưng tồn kho chỉ 10
 
@@ -72,15 +78,21 @@ class OrderServiceTest {
         request.setCustomerId(1L);
         request.setItems(List.of(itemRequest));
 
-        Customer customer = new Customer(1L, "John Doe", "john@test.com", "0123", "Address");
-        Product product = new Product(1L, null, "Product 1", "Desc", BigDecimal.valueOf(100), 10, true);
+        Customer customer = new Customer();
+        customer.setId(1L);
+        Product product = new Product();
+        product.setId(1L);
+        product.setName("Product 1");
+        product.setPrice(BigDecimal.valueOf(100));
+        product.setStockQuantity(10);
+        product.setActive(true);
 
         when(customerRepository.findById(1L)).thenReturn(Optional.of(customer));
         when(productRepository.findById(1L)).thenReturn(Optional.of(product));
 
         // Act & Assert
-        Exception exception = assertThrows(BusinessException.class, () -> orderService.create(request));
-        assertTrue(exception.getMessage().contains("không đủ số lượng tồn kho"));
+        AppException exception = assertThrows(AppException.class, () -> orderService.create(request));
+        assertEquals(ErrorCode.OUT_OF_STOCK, exception.getErrorCode());
         
         verify(orderRepository, never()).save(any(Order.class)); // Không tạo đơn
     }

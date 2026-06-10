@@ -3,8 +3,8 @@ package com.learning.order;
 import com.learning.common.dto.PageResponse;
 import com.learning.customer.Customer;
 import com.learning.customer.CustomerRepository;
-import com.learning.exception.BusinessException;
-import com.learning.exception.ResourceNotFoundException;
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import com.learning.product.Product;
 import com.learning.product.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -42,7 +42,7 @@ public class OrderService {
 
     public OrderResponse getById(Long id) {
         Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.ORDER_NOT_FOUND));
         return orderMapper.toResponse(order);
     }
 
@@ -63,7 +63,7 @@ public class OrderService {
         log.info("Bắt đầu tạo đơn hàng cho khách hàng id: {}", request.getCustomerId());
 
         Customer customer = customerRepository.findById(request.getCustomerId())
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy khách hàng với id: " + request.getCustomerId()));
+                .orElseThrow(() -> new AppException(ErrorCode.CUSTOMER_NOT_FOUND, "Không tìm thấy khách hàng với id: " + request.getCustomerId()));
 
         Order order = new Order();
         order.setCustomer(customer);
@@ -76,16 +76,16 @@ public class OrderService {
         // Lặp qua từng món hàng khách muốn mua
         for (OrderDetailRequest itemReq : request.getItems()) {
             Product product = productRepository.findById(itemReq.getProductId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sản phẩm với id: " + itemReq.getProductId()));
+                    .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND, "Không tìm thấy sản phẩm với id: " + itemReq.getProductId()));
 
             // 1. Kiểm tra sản phẩm còn bán không?
             if (!product.isActive()) {
-                throw new BusinessException("Sản phẩm " + product.getName() + " đã ngừng kinh doanh");
+                throw new AppException(ErrorCode.PRODUCT_INACTIVE, "Sản phẩm " + product.getName() + " đã ngừng kinh doanh");
             }
 
             // 2. Kiểm tra kho còn đủ hàng không?
             if (product.getStockQuantity() < itemReq.getQuantity()) {
-                throw new BusinessException("Sản phẩm " + product.getName() + " chỉ còn " + product.getStockQuantity() + " sản phẩm trong kho");
+                throw new AppException(ErrorCode.OUT_OF_STOCK, "Sản phẩm " + product.getName() + " chỉ còn " + product.getStockQuantity() + " sản phẩm trong kho");
             }
 
             // 3. Trừ tồn kho và lưu lại
@@ -121,7 +121,7 @@ public class OrderService {
     @Transactional
     public OrderResponse updateStatus(Long id, OrderStatus newStatus) {
         Order order = orderRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy đơn hàng với id: " + id));
+                .orElseThrow(() -> new AppException(ErrorCode.ORDER_NOT_FOUND));
 
         // Nếu Hủy đơn hàng -> Phải hoàn trả lại số lượng vào kho (Rollback Kho)
         if (newStatus == OrderStatus.CANCELLED && order.getStatus() != OrderStatus.CANCELLED) {
@@ -139,7 +139,7 @@ public class OrderService {
             for (OrderDetail detail : order.getOrderDetails()) {
                 Product product = detail.getProduct();
                 if (product.getStockQuantity() < detail.getQuantity()) {
-                    throw new BusinessException("Không thể khôi phục đơn hàng vì sản phẩm " + product.getName() + " không đủ số lượng trong kho");
+                    throw new AppException(ErrorCode.CANNOT_RESTORE_ORDER, "Không thể khôi phục đơn hàng vì sản phẩm " + product.getName() + " không đủ số lượng trong kho");
                 }
                 // Trừ lại kho
                 product.setStockQuantity(product.getStockQuantity() - detail.getQuantity());

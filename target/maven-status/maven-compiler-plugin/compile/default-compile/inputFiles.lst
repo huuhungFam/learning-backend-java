@@ -26,12 +26,9 @@ C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\Cust
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerRequest.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerResponse.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerService.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\BadRequestException.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\BusinessException.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\ForbiddenException.java
+C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\AppException.java
+C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\ErrorCode.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\GlobalExceptionHandler.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\ResourceNotFoundException.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\exception\UnauthorizedException.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\MiniOrderManagementApplication.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\Order.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderController.java
