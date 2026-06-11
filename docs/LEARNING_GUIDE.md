@@ -10,7 +10,10 @@ Tài liệu này được thiết kế để bạn đọc song song với mã ng
   - `exception`: Bắt toàn bộ lỗi (Exception) và trả về format chuẩn.
   - `common/dto`: Các class dùng chung như `ApiResponse`, `PageResponse`.
   - Các module `auth`, `category`, `product`, `customer`, `order`: Chứa nghiệp vụ cụ thể. Mỗi module có cấu trúc: Controller -> Service -> Repository -> Entity/DTO.
-- **Câu hỏi**: Tại sao lại chia theo module (feature) thay vì chia theo layer (controller, service... ở các package riêng biệt)? (Gợi ý: Dễ quản lý khi dự án lớn).
+- **Trả lời câu hỏi**: Tại sao lại chia theo module (feature) thay vì chia theo layer?
+  - **Lý do 1:** Đóng gói tốt (Encapsulation). Có thể để Repository ở mức package-private, các tính năng khác không thể tự ý chọc vào DB của tính năng này.
+  - **Lý do 2:** Dễ điều hướng. Khi cần sửa tính năng Product, Dev chỉ cần mở đúng thư mục `product` là thấy toàn bộ vòng đời thay vì nhảy cóc qua 5 thư mục khác nhau.
+  - **Lý do 3:** Dễ cắt ra thành Microservices sau này.
 
 ## Chương 2: Luồng request đi qua Controller -> Service -> Repository
 - **Mục tiêu**: Hiểu đường đi của 1 API.
@@ -20,7 +23,17 @@ Tài liệu này được thiết kế để bạn đọc song song với mã ng
   - Controller gọi `categoryService.findAll()`.
   - Service gọi `categoryRepository.findAll()` để lấy data từ Database.
   - Service dùng `CategoryMapper` để biến Entity thành DTO và trả về cho Controller.
-- **Bài tập**: Thử thêm 1 log ở `CategoryController` in ra màn hình khi có request tới.
+- **Giải bài tập**: Thêm log ở `CategoryController`.
+  ```java
+  // Trong CategoryController.java
+  @GetMapping
+  public ResponseEntity<ApiResponse<List<CategoryResponse>>> getAll() {
+      log.info("Có request gọi vào API lấy danh sách danh mục"); // Code thêm vào
+      return ResponseEntity.ok(...);
+  }
+  ```
+  **Kết quả hiển thị trên Console:**
+  `2023-10-27 10:00:00 INFO  com.learning.category.CategoryController - Có request gọi vào API lấy danh sách danh mục`
 
 ## Chương 3: Vì sao không dùng Entity làm request/response
 - **Mục tiêu**: Hiểu sự cần thiết của DTO.
@@ -42,7 +55,17 @@ Tài liệu này được thiết kế để bạn đọc song song với mã ng
 - **Giải thích**:
   - Thay vì mỗi Controller try-catch, `@RestControllerAdvice` bắt tất cả lỗi.
   - Khi `MethodArgumentNotValidException` xảy ra, nó sẽ nhóm các lỗi lại và trả về fieldErrors.
-- **Câu hỏi**: Thử ném ra `ResourceNotFoundException` ở một API xem kết quả JSON trả về ra sao.
+- **Giải câu hỏi**: Thử ném ra `AppException(ErrorCode.CATEGORY_NOT_FOUND)` ở một API.
+  ```json
+  {
+      "timestamp": "2023-10-27T10:05:00",
+      "status": 404,
+      "code": "CAT_2001",
+      "error": "Not Found",
+      "message": "Không tìm thấy danh mục",
+      "path": "/api/v1/categories/999"
+  }
+  ```
 
 ## Chương 6: Spring Security + JWT
 - **Mục tiêu**: Bảo mật API.

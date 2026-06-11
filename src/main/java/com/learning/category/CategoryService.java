@@ -11,16 +11,21 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Service xử lý logic nghiệp vụ liên quan đến Danh mục.
+ * CATEGORY SERVICE - QUẢN LÝ DANH MỤC SẢN PHẨM
+ * Nơi xử lý các Thể loại/Ngành hàng (Ví dụ: Đồ điện tử, Quần áo, Sách).
  */
 @Service
 @RequiredArgsConstructor
-@Slf4j // Tự động tạo Logger
+@Slf4j 
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
 
+    /**
+     * Lấy toàn bộ danh mục không cần phân trang.
+     * Vì số lượng danh mục thường rất ít (chỉ khoảng vài chục cái), ta có thể lấy ra toàn bộ List.
+     */
     public List<CategoryResponse> getAll() {
         return categoryRepository.findAll().stream()
                 .map(categoryMapper::toResponse)
@@ -33,10 +38,16 @@ public class CategoryService {
         return categoryMapper.toResponse(category);
     }
 
-    @Transactional // Nếu Insert bị lỗi sẽ tự động Rollback lại
+    /**
+     * TẠO MỚI DANH MỤC
+     * @Transactional: Nếu trong quá trình tạo xảy ra lỗi kết nối DB, mọi thay đổi sẽ bị vứt bỏ.
+     */
+    @Transactional 
     public CategoryResponse create(CategoryRequest request) {
-        log.info("Bắt đầu tạo danh mục mới: {}", request.getName());
+        log.info("Admin đang tạo danh mục mới: {}", request.getName());
 
+        // LOGIC CHỐNG TRÙNG LẶP: Không cho phép tạo 2 danh mục trùng tên
+        // Bạn không thể có 2 cái danh mục đều tên là "Đồ Điện Tử", sẽ gây nhầm lẫn cho người mua.
         if (categoryRepository.existsByName(request.getName())) {
             throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS);
         }
@@ -44,32 +55,41 @@ public class CategoryService {
         Category category = categoryMapper.toEntity(request);
         category = categoryRepository.save(category);
         
-        log.info("Tạo danh mục thành công với id: {}", category.getId());
+        log.info("Tạo danh mục thành công. Mã danh mục: {}", category.getId());
         return categoryMapper.toResponse(category);
     }
 
+    /**
+     * CẬP NHẬT DANH MỤC
+     */
     @Transactional
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
 
-        // Nếu user đổi tên danh mục, cần check xem tên mới có trùng với đứa khác không
+        // LOGIC CHỐNG TRÙNG LẶP NÂNG CAO:
+        // Khách có thể đổi tên danh mục, NHƯNG cái Tên Mới đó không được phép "Cướp tên" của một Danh mục khác đã tồn tại.
+        // Chỉ khi tên thay đổi (khác tên cũ) ta mới cần vào DB để check xem tên mới có bị trùng không.
         if (!category.getName().equals(request.getName()) && categoryRepository.existsByName(request.getName())) {
             throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS);
         }
 
-        categoryMapper.updateEntity(category, request); // Cập nhật đè dữ liệu mới vào
+        // Cập nhật các trường dữ liệu từ DTO sang Entity
+        categoryMapper.updateEntity(category, request); 
         category = categoryRepository.save(category);
         return categoryMapper.toResponse(category);
     }
 
+    /**
+     * XÓA MỀM DANH MỤC
+     * Cũng giống như Product, ta không dùng lệnh DELETE SQL, mà dùng lệnh UPDATE active = false.
+     * Để tránh các Hóa đơn hoặc Sản phẩm bị "Mồ côi" (Orphan) nếu bị mất Khóa Ngoại.
+     */
     @Transactional
     public void delete(Long id) {
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
         
-        // Thay vì xóa cứng (DELETE) khỏi DB, ta dùng Xóa Mềm (Soft Delete) bằng cách set active = false.
-        // Điều này giúp giữ lại lịch sử các Đơn hàng đã lỡ mua sản phẩm thuộc danh mục này.
         category.setActive(false);
         categoryRepository.save(category);
         log.info("Đã vô hiệu hóa danh mục id: {}", id);

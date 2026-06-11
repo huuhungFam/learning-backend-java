@@ -18,47 +18,79 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 /**
- * Trung tâm đầu não cấu hình Bảo mật toàn hệ thống.
+ * TRUNG TÂM ĐẦU NÃO CẤU HÌNH BẢO MẬT (SECURITY CONFIG)
+ * Chịu trách nhiệm quyết định "Ai được vào, ai bị chặn" ở tầm mức hệ thống.
+ * Toàn bộ các API đều phải đi qua chốt chặn cấu hình này trước khi vào Controller.
  */
 @Configuration
-@EnableWebSecurity // Bật tính năng bảo mật Web
-@EnableMethodSecurity // Bật tính năng chặn quyền ở từng method (dùng @PreAuthorize("hasRole('ADMIN')"))
+@EnableWebSecurity // Kích hoạt lưới bảo mật Web của Spring Security
+@EnableMethodSecurity // Kích hoạt khả năng phân quyền từng phương thức (Ví dụ dùng @PreAuthorize("hasRole('ADMIN')") trên đầu Controller)
 @RequiredArgsConstructor
 public class SecurityConfig {
 
+    // Đây là class tự viết để bắt các lỗi 401 (Chưa đăng nhập) trả về dạng JSON thay vì trang báo lỗi trắng phớ
     private final JwtAuthenticationEntryPoint unauthorizedHandler;
+    
+    // Đây là Bác Bảo Vệ (Filter) đã được ta tự viết để moi cái thẻ JWT từ request ra và xác thực
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    // Cung cấp công cụ mã hóa mật khẩu (BCrypt) cho Spring dùng
+    /**
+     * BỘ MÃ HÓA MẬT KHẨU
+     * Spring Security không bao giờ tin tưởng mật khẩu lưu thô. 
+     * Ta khai báo BCryptPasswordEncoder ở đây để Spring biết dùng thuật toán gì để băm (Hash) mật khẩu.
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Công cụ làm nhiệm vụ so sánh mật khẩu lúc User đăng nhập
+    /**
+     * QUẢN LÝ XÁC THỰC
+     * Cung cấp Bean AuthenticationManager để chúng ta có thể gọi nó bên trong AuthService 
+     * (Chính là cái hàm authenticationManager.authenticate(email, pass)).
+     */
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
-    // Cấu hình các luật lệ giao thông (Luật chặn API)
+    /**
+     * LUẬT LỆ GIAO THÔNG (SECURITY FILTER CHAIN)
+     * Thiết lập danh sách các con đường được thả rông và các con đường cần kiểm tra vé.
+     */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable) // Tắt CSRF vì ứng dụng REST API dùng JWT không bị lỗi này
-                .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler)) // Lỗi 401 nhảy vào đây
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Tắt Session (Cookie) vì ta dùng Token
+                // Tắt tính năng phòng chống CSRF. Vì sao? 
+                // Vì CSRF chỉ nguy hiểm khi ta dùng Session/Cookie (Lưu trạng thái). 
+                // Còn ứng dụng này dùng JWT (Stateless - không trạng thái), nên không sợ CSRF.
+                .csrf(AbstractHttpConfigurer::disable) 
+                
+                // Nếu ai đó gọi API cần quyền mà KHÔNG CÓ TOKEN, ném họ vào `unauthorizedHandler` để trả về lỗi 401 JSON.
+                .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
+                
+                // Khai báo rõ ràng: "Không lưu bất kỳ phiên làm việc (Session) nào vào Server". 
+                // Mỗi request bay lên là một cá thể độc lập, Server không thèm nhớ ai là ai, trừ khi họ trình ra cái Token.
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) 
+                
+                // Thiết lập quyền hạn cho từng tuyến đường (Endpoint)
                 .authorizeHttpRequests(auth -> auth
-                        // Các API được thả rông (permitAll), ai cũng gọi được
+                        // Cho phép truy cập tự do vào luồng Xác thực (Đăng ký, Đăng nhập, Xin token mới). 
+                        // Vì chưa có token thì làm sao mà bắt họ trình token được!
                         .requestMatchers("/api/v1/auth/**").permitAll() 
-                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll() // Thả rông Swagger
-                        .requestMatchers("/error").permitAll() // Thả rông đường dẫn lỗi nội bộ
-                        // Toàn bộ các API khác BẮT BUỘC phải mang theo Token
+                        
+                        // Cho phép truy cập tự do vào tài liệu API (Swagger). Cực kỳ quan trọng để Frontend có cái mà đọc.
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll() 
+                        
+                        // Cho phép Spring tự do văng ra trang lỗi mặc định nếu có (Thường ta đã chặn bằng GlobalExceptionHandler rồi)
+                        .requestMatchers("/error").permitAll() 
+                        
+                        // TẤT CẢ các đường dẫn còn lại BẮT BUỘC phải Đã-Xác-Thực (Có Token Hợp Lệ) mới được đi qua.
                         .anyRequest().authenticated() 
                 );
 
-        // Đặt tấm lá chắn JwtAuthenticationFilter đứng ngay trước cánh cửa chính của Spring Security
-        // Để nó kiểm tra Token trước khi đưa vào hệ thống
+        // Chèn Bác Bảo Vệ "JwtAuthenticationFilter" lên ĐỨNG TRƯỚC Bác Bảo Vệ mặc định của Spring (UsernamePasswordAuthenticationFilter).
+        // Mục đích: Ép các request phải được soi xét bằng thuật toán JWT của chúng ta trước khi đi sâu vào hệ thống.
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
