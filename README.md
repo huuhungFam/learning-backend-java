@@ -55,3 +55,27 @@ Hệ thống sử dụng H2 Database (in-memory database) để chạy unit test
 - **Ngày 5**: Đọc `docs/LEARNING_GUIDE.md` (Chương 8) - Hiểu về `@Transactional`, logic kiểm tra tồn kho khi tạo đơn hàng.
 - **Ngày 6**: Đọc `docs/API_GUIDE.md` - Test các API thông qua Swagger hoặc Postman.
 - **Ngày 7**: Đọc `docs/TESTING_GUIDE.md` và `docs/LEARNING_GUIDE.md` (Chương 10) - Đọc mã nguồn Unit Test và Integration Test. Thử viết thêm test case.
+
+## 8. Trình tự đọc Source Code (Dành cho người mới)
+Để không bị ngợp khi nhìn vào một Project hoàn chỉnh, bạn hãy mở các file Java lên đọc theo đúng thứ tự từ dễ đến khó sau đây (Tất cả các file này đều đã được **comment giải thích cực kỳ chi tiết bằng tiếng Việt**):
+
+**Giai đoạn 1: Nền tảng (Foundation)**
+1. `application.yml` (Thư mục `resources`): Nơi khai báo cấu hình Database, cổng chạy Server, thời gian sống của JWT.
+2. `common/dto/ApiResponse.java` và `common/dto/PageResponse.java`: Nắm được định dạng chuẩn mà tất cả các API sẽ trả về cho Frontend.
+3. `exception/ErrorCode.java` -> `exception/AppException.java` -> `exception/GlobalExceptionHandler.java`: Hiểu cách hệ thống gom tất cả các lỗi ở mọi nơi về một mối để xử lý tập trung.
+
+**Giai đoạn 2: Module cơ bản nhất (Category - Danh mục)**
+4. Đọc theo thứ tự luồng dữ liệu: `Category.java` (Entity chứa cấu trúc DB) -> `CategoryRepository.java` -> `CategoryRequest.java` / `CategoryResponse.java` (DTO) -> `CategoryService.java` (Xử lý logic, gọi xuống DB) -> `CategoryController.java` (Tiếp nhận HTTP request từ bên ngoài).
+
+**Giai đoạn 3: Module phức tạp hơn (Product & Customer)**
+5. `product/ProductService.java`: Nơi bạn sẽ học được khái niệm Phân Trang (Pagination), liên kết Khóa Ngoại với Category và kỹ thuật Xóa Mềm (Soft Delete).
+6. `customer/CustomerService.java`: Học cách liên kết dữ liệu giữa một Khách Hàng (Customer) và một Tài Khoản đăng nhập (User).
+
+**Giai đoạn 4: Nghiệp vụ Tương tác cao (Order - Đặt hàng)**
+7. `order/OrderService.java`: Đây là file **phức tạp nhất dự án**. Bạn sẽ học được sức mạnh thực sự của `@Transactional`, cách tính toán tiền, trừ tồn kho và hoàn trả tồn kho nếu hủy đơn.
+
+**Giai đoạn 5: Trùm cuối Bảo mật (Security & JWT)**
+8. `config/SecurityConfig.java`: Cấu hình tổng quan chặn/mở các API nào.
+9. `security/JwtTokenProvider.java`: Bộ máy chuyên đúc và soi thẻ JWT.
+10. `security/JwtAuthenticationFilter.java`: "Bác bảo vệ" đứng ở cửa để soi Token của từng request bay vào.
+11. `auth/AuthService.java`: Nơi giải quyết logic Login, Register, và đặc biệt là cơ chế Refresh Token cực kỳ phổ biến khi đi làm thực tế.
