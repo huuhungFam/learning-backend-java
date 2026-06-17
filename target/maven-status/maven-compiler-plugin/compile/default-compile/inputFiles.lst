@@ -6,7 +6,6 @@ C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\auth\TokenRef
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\auth\TokenResponse.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\category\Category.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\category\CategoryController.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\category\CategoryDto.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\category\CategoryMapper.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\category\CategoryRepository.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\category\CategoryRequest.java
@@ -20,7 +19,6 @@ C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\config\OpenAp
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\config\SecurityConfig.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\Customer.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerController.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerDto.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerMapper.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerRepository.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\customer\CustomerRequest.java
@@ -35,9 +33,6 @@ C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderCo
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderDetail.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderDetailRequest.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderDetailResponse.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderItem.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderItemRequest.java
-C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderItemResponse.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderMapper.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderRepository.java
 C:\CODING\Hojc\learning_spring_code+doc\src\main\java\com\learning\order\OrderRequest.java

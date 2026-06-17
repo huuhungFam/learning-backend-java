@@ -5,7 +5,6 @@ com\learning\product\ProductController.class
 com\learning\common\entity\BaseAuditEntity.class
 com\learning\customer\CustomerController.class
 com\learning\order\Order.class
-com\learning\category\CategoryDto.class
 com\learning\customer\CustomerRepository.class
 com\learning\category\CategoryMapper.class
 com\learning\category\CategoryMapperImpl.class
@@ -19,9 +18,7 @@ com\learning\category\CategoryRequest.class
 com\learning\security\JwtAuthenticationEntryPoint.class
 com\learning\common\dto\ApiResponse.class
 com\learning\common\dto\PageResponse.class
-com\learning\order\OrderItem.class
 com\learning\product\Product.class
-com\learning\customer\CustomerDto.class
 com\learning\security\CustomUserDetails.class
 com\learning\token\RefreshToken.class
 com\learning\auth\RegisterRequest.class
@@ -40,7 +37,6 @@ com\learning\order\OrderRequest.class
 com\learning\MiniOrderManagementApplication.class
 com\learning\category\CategoryRepository.class
 com\learning\customer\CustomerMapperImpl.class
-com\learning\order\OrderItemRequest.class
 com\learning\exception\ErrorCode.class
 com\learning\user\Role.class
 com\learning\common\dto\PageResponse$PageResponseBuilder.class
@@ -52,7 +48,6 @@ com\learning\customer\CustomerMapper.class
 com\learning\config\OpenApiConfig.class
 com\learning\customer\CustomerResponse.class
 com\learning\exception\AppException.class
-com\learning\order\OrderItemResponse.class
 com\learning\product\ProductRequest.class
 com\learning\order\OrderDetailRequest.class
 com\learning\order\OrderMapperImpl.class

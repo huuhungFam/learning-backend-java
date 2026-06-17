@@ -7,9 +7,9 @@ INSERT INTO roles (name) VALUES ('ADMIN'), ('STAFF'), ('USER');
 -- Staff: Staff@123
 -- User: User@123
 INSERT INTO users (email, password, full_name, active) VALUES 
-('admin@example.com', '$2a$12$AANzhMRuuS12tzt6qNHWAO/rxd.wGMY41Z2/uvsA68vnckjHTcYfa', 'System Admin', true),
-('staff@example.com', '$2a$12$Je3yd2Lg4xKiSNBb7fJtkOy4jDTMFW/vUJArs5/0I/aiNGHZNueFi', 'Staff Member', true),
-('user@example.com', '$2a$12$0tyACJdM9MgHDitgAgzRwehrCuhhw6vIkgjK9okuxEm77od/qvfCa', 'Normal User', true);
+('admin@example.com', '$argon2id$v=19$m=16384,t=2,p=1$XHtxBHHRVi/Tg5jnBftWCw$AyfVT5BR/A41k9yDZrSbOMGVYzCxzpDwL6ldWR9mFI0', 'System Admin', true),
+('staff@example.com', '$argon2id$v=19$m=16384,t=2,p=1$m0sBWizYgtclYI0M2BxTPw$khsysbZefmYQXpIvkOmJQDw4LaqucnriRJ0TOomk/xU', 'Staff Member', true),
+('user@example.com', '$argon2id$v=19$m=16384,t=2,p=1$519G+ydx9wHjnxO0Lb/1Yw$qQ3s79HIhCOQofLMEue+tSdBDq1Rjb7t9PiCmzjQ3pQ', 'Normal User', true);
 
 -- Gán Role cho User
 INSERT INTO users_roles (user_id, role_id) VALUES 

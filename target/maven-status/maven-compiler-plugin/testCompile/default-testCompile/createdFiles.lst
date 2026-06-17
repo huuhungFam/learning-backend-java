@@ -1,3 +1,4 @@
 com\learning\auth\AuthServiceTest.class
+com\learning\scratch\HashGenTest.class
 com\learning\order\OrderServiceTest.class
 com\learning\product\ProductServiceTest.class
