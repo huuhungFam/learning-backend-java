@@ -9,6 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * [TẦNG CONTROLLER - SẢN PHẨM]
+ */
 @RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
@@ -16,8 +19,11 @@ public class ProductController {
 
     private final ProductService productService;
 
-    // API lấy Sản phẩm có hỗ trợ Truyền Tham số URL (Query Parameters)
-    // Ví dụ: /api/v1/products?page=1&size=10&sortField=price&sortDir=desc
+    /**
+     * LẤY DANH SÁCH CÓ PHÂN TRANG.
+     * @RequestParam: Hút các tham số nằm ở cuối đường dẫn URL sau dấu chấm hỏi (Ví dụ: /api/v1/products?page=2&size=20)
+     * defaultValue: Nếu Frontend lười không thèm truyền lên, tự động lấy giá trị mặc định là page=1, size=10.
+     */
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<ProductResponse>>> getAll(
             @RequestParam(defaultValue = "1") int page,

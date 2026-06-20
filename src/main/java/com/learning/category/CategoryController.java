@@ -11,7 +11,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * Controller cho Category. Cổng vào API.
+ * [TẦNG CONTROLLER - TIẾP TÂN CỦA HỆ THỐNG]
+ * Chịu trách nhiệm nhận HTTP Request từ người dùng (Frontend/Postman), kiểm tra sơ bộ, 
+ * giao cho Service làm việc nặng, và gói kết quả thành HTTP Response trả về.
+ * 
+ * @RestController: Đánh dấu class này là Controller chuyên trả về cục dữ liệu JSON (thay vì trả về giao diện HTML như @Controller cũ).
+ * @RequestMapping("/api/v1/categories"): Cấu hình đường dẫn gốc cho toàn bộ các hàm bên dưới.
+ * @RequiredArgsConstructor: Tự động sinh Constructor (Lombok) để nhúng CategoryService vào.
  */
 @RestController
 @RequestMapping("/api/v1/categories")
@@ -20,9 +26,13 @@ public class CategoryController {
 
     private final CategoryService categoryService;
 
-    // Lấy tất cả danh mục (Ai cũng xem được, miễn là có thẻ bài JWT)
+    /**
+     * @GetMapping: Đón bắt các Request có phương thức GET (Thường dùng để XEM dữ liệu).
+     * Hàm này trả về 1 danh sách, nên dùng List<CategoryResponse>.
+     */
     @GetMapping
     public ResponseEntity<ApiResponse<List<CategoryResponse>>> getAll() {
+        // ResponseEntity: Giúp ta chỉnh sửa được mã HTTP (ở đây là ok = 200)
         return ResponseEntity.ok(ApiResponse.<List<CategoryResponse>>builder()
                 .status(HttpStatus.OK.value())
                 .message("Lấy danh sách danh mục thành công")
@@ -30,6 +40,10 @@ public class CategoryController {
                 .build());
     }
 
+    /**
+     * Lấy 1 bản ghi cụ thể theo ID. (Ví dụ URL: /api/v1/categories/5)
+     * @PathVariable: Lôi con số "5" từ trên đường link URL xuống và nhét vào biến 'Long id'.
+     */
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<CategoryResponse>> getById(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.<CategoryResponse>builder()
@@ -39,17 +53,25 @@ public class CategoryController {
                 .build());
     }
 
-    // Chỉ có ADMIN hoặc STAFF mới được Tạo, Sửa, Xóa danh mục
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')") // Lá chắn gác cửa dựa vào Role
+    /**
+     * @PostMapping: Đón bắt các Request có phương thức POST (Thường dùng để THÊM MỚI dữ liệu).
+     * @PreAuthorize: Bức tường lửa phụ. Chỉ những ai có thẻ Role là ADMIN hoặc STAFF mới gọi được hàm này.
+     * @RequestBody: Hút toàn bộ cục JSON từ Body của Postman, chuyển nó thành Java Object (CategoryRequest).
+     * @Valid: Ra lệnh kích hoạt các rule bắt lỗi (@NotBlank, @Size...) nằm bên trong CategoryRequest.
+     */
+    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PostMapping
     public ResponseEntity<ApiResponse<CategoryResponse>> create(@Valid @RequestBody CategoryRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<CategoryResponse>builder()
-                .status(HttpStatus.CREATED.value())
+                .status(HttpStatus.CREATED.value()) // HTTP 201: Chuẩn RESTful cho việc tạo mới thành công
                 .message("Tạo danh mục thành công")
                 .data(categoryService.create(request))
                 .build());
     }
 
+    /**
+     * @PutMapping: Đón bắt các Request có phương thức PUT (Thường dùng để CẬP NHẬT TOÀN BỘ dữ liệu của 1 bản ghi).
+     */
     @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<CategoryResponse>> update(@PathVariable Long id, @Valid @RequestBody CategoryRequest request) {
@@ -60,6 +82,9 @@ public class CategoryController {
                 .build());
     }
 
+    /**
+     * @DeleteMapping: Đón bắt các Request có phương thức DELETE (Dùng để XÓA).
+     */
     @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {

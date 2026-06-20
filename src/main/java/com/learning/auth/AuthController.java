@@ -1,17 +1,19 @@
 package com.learning.auth;
 
 import com.learning.common.dto.ApiResponse;
-import com.learning.security.CustomUserDetails;
+import com.learning.token.RefreshTokenRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Controller phụ trách mặt trận Xác thực: Đăng ký, Đăng nhập, Xin Token Mới.
- * Cổng này thả rông (permitAll), ai cũng vào được.
+ * [TẦNG CONTROLLER - XÁC THỰC NGƯỜI DÙNG]
+ * Bất kỳ ai cũng gọi được các hàm này vì nó không bị chặn bởi @PreAuthorize (Đương nhiên, vì chưa đăng nhập lấy gì có thẻ).
  */
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -20,58 +22,44 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // API Đăng ký tài khoản
+    /**
+     * API Đăng ký tài khoản (Dành cho User).
+     * POST /api/v1/auth/register
+     */
     @PostMapping("/register")
-    public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequest request) {
-        authService.register(request); // Gọi não bộ xử lý
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                ApiResponse.<Void>builder()
-                        .status(HttpStatus.CREATED.value())
-                        .message("Đăng ký tài khoản thành công")
-                        .build()
-        );
+    public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<AuthResponse>builder()
+                .status(HttpStatus.CREATED.value())
+                .message("Đăng ký tài khoản thành công")
+                .data(authService.register(request))
+                .build());
     }
 
-    // API Đăng nhập
+    /**
+     * API Đăng nhập. Trả về cặp Token (Access Token & Refresh Token).
+     * POST /api/v1/auth/login
+     */
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<TokenResponse>> login(@Valid @RequestBody LoginRequest request) {
-        TokenResponse tokenResponse = authService.login(request);
-
-        return ResponseEntity.ok(
-                ApiResponse.<TokenResponse>builder()
-                        .status(HttpStatus.OK.value())
-                        .message("Đăng nhập thành công")
-                        .data(tokenResponse)
-                        .build()
-        );
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(ApiResponse.<AuthResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Đăng nhập thành công")
+                .data(authService.login(request))
+                .build());
     }
 
-    // API Xin thẻ bài mới
-    @PostMapping("/refresh-token")
-    public ResponseEntity<ApiResponse<TokenResponse>> refreshToken(@Valid @RequestBody TokenRefreshRequest request) {
-        TokenResponse tokenResponse = authService.refreshToken(request);
-
-        return ResponseEntity.ok(
-                ApiResponse.<TokenResponse>builder()
-                        .status(HttpStatus.OK.value())
-                        .message("Refresh token thành công")
-                        .data(tokenResponse)
-                        .build()
-        );
-    }
-
-    // API Đăng xuất (Yêu cầu phải gửi kèm Token cũ lên để biết là ai đang muốn thoát)
-    @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<Void>> logout(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        // @AuthenticationPrincipal giúp ta lấy trực tiếp ID của User đang đăng nhập từ SecurityContext
-        authService.logout(userDetails.getId());
-
-        return ResponseEntity.ok(
-                ApiResponse.<Void>builder()
-                        .status(HttpStatus.OK.value())
-                        .message("Đăng xuất thành công")
-                        .build()
-        );
+    /**
+     * API Cấp lại Token mới (Refresh Token).
+     * POST /api/v1/auth/refresh
+     * Khi Access Token (thời hạn 15p) bị hết hạn, người dùng ném cái Refresh Token (thời hạn 7 ngày) vào đây 
+     * để đổi lấy cái Access Token mới mà không bắt họ phải gõ lại mật khẩu. Cực kỳ an toàn!
+     */
+    @PostMapping("/refresh")
+    public ResponseEntity<ApiResponse<AuthResponse>> refreshToken(@Valid @RequestBody RefreshTokenRequest request) {
+        return ResponseEntity.ok(ApiResponse.<AuthResponse>builder()
+                .status(HttpStatus.OK.value())
+                .message("Cấp lại token thành công")
+                .data(authService.refreshToken(request))
+                .build());
     }
 }

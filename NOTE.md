@@ -1,148 +1,245 @@
-# Sổ tay Hỏi - Đáp: Kiến trúc và Thực tiễn Dự án Spring Boot
+# SỔ TAY HỌC TẬP SPRING BOOT (Q&A CHI TIẾT)
 
-Dưới đây là tập hợp nguyên văn các câu hỏi trong quá trình phân tích code và những lời giải đáp chi tiết từ góc nhìn thực chiến của một Senior Backend Engineer. Dù hơi dài nhưng việc giữ lại bối cảnh (context) thế này sẽ giúp bạn dễ hiểu và dễ ngấm hơn khi ôn tập.
-
----
-
-## ❓ Câu hỏi 1: Trong dự án thực tế thì người ta có sử dụng thread không?
-
-**💡 Trả lời:**
-Câu trả lời ngắn gọn là: **CÓ, dự án thực tế sử dụng Thread (luồng) rất nhiều, nhưng hiếm khi lập trình viên phải tự tay tạo Thread mới (kiểu `new Thread()`).** 
-
-Trong môi trường Spring Boot thực tế, Thread được quản lý tự động bởi framework theo các cơ chế sau:
-
-1. **Xử lý Request đồng thời (Thread Pool của Web Server)**
-Mặc định, Spring Boot sử dụng **Tomcat** làm web server nhúng. Tomcat duy trì sẵn một **Thread Pool** (hồ chứa luồng). 
-- Khi có 100 người dùng gọi API `/api/v1/orders` cùng một lúc, Tomcat sẽ tự động lấy 100 Thread từ Pool ra để xử lý 100 request đó song song. 
-- Bạn không cần viết code xử lý đa luồng, Spring Boot đã làm sẵn việc đó.
-- **Lưu ý cực kỳ quan trọng:** Vì nhiều Thread chạy vào cùng một Service class cùng lúc, các class như `OrderService` hay `ProductController` phải là **Stateless** (Không chứa các biến lưu trạng thái của người dùng) để tránh lỗi đụng độ dữ liệu (Race Condition).
-
-2. **Xử lý bất đồng bộ bằng `@Async`**
-Trong dự án thực tế, có những tác vụ mất nhiều thời gian nhưng Client (Frontend/Mobile) không cần chờ kết quả ngay. Ví dụ: Gửi email xác nhận sau khi đặt hàng thành công, đẩy Push Notification, hoặc sinh file Excel báo cáo.
-Thay vì bắt người dùng chờ 5 giây để gửi xong email, lập trình viên sẽ dùng annotation **`@Async`** của Spring. Spring sẽ đẩy việc gửi email sang một **Thread chạy ngầm (Background Thread)** khác, còn API sẽ trả về kết quả "Đặt hàng thành công" ngay lập tức cho người dùng.
-
-3. **Các tác vụ chạy định kỳ (Scheduled Jobs)**
-Các hệ thống thực tế luôn có các công việc cần chạy lặp đi lặp lại. Ví dụ: 12h đêm dọn dẹp các mã giảm giá hết hạn, hoặc cứ mỗi 5 phút kiểm tra xem có đơn hàng nào chưa thanh toán để tự động hủy.
-Người ta sẽ dùng annotation **`@Scheduled`**. Spring sẽ tự tạo ra các Thread riêng biệt để canh giờ và chạy các đoạn code này mà không ảnh hưởng đến các luồng đang xử lý API của người dùng.
-
-4. **Java 21 và Virtual Threads (Công nghệ mới)**
-Project của chúng ta đang dùng Java 21 và Spring Boot 3.3.0. Một trong những tính năng "vũ khí tối thượng" của Java 21 là **Virtual Threads (Luồng ảo)**.
-- Trước đây (Thread hệ điều hành): Máy chủ chỉ chịu được vài ngàn luồng cùng lúc là hết RAM.
-- Virtual Thread: Rất nhẹ, có thể tạo hàng triệu luồng cùng lúc. Bạn chỉ cần thêm `spring.threads.virtual.enabled=true` trong file `application.yml`, ứng dụng sẽ tự động chạy trên Virtual Threads, chịu tải tốt hơn hàng chục lần so với thông thường.
+## DANH SÁCH CÂU HỎI
+1. [Bổ sung trong src code, ở mọi nơi chỗ nào có thể comment tiếng Việt có dấu để chú thích đọc vào dễ hiểu và hiểu code đó để làm gì](#cau-1)
+2. [Các file python đó là gì ? mà sao chỉnh sửa nó nhiều thế?](#cau-2)
+3. [Có cần thiết phải sử dụng ENUM cho code exception và nội dung exception?](#cau-3)
+4. [Tại sao trong ErrorCode không có noAgrconstructor?](#cau-4)
+5. [HttpServletRequest request , HttpStatus.UNAUTHORIZED.getReasonPhrase() là gì ?](#cau-5)
+6. [Nói rõ hơn về PageResponse và ApiResponse.](#cau-6)
+7. [Sao chỉ có thằng OrderService được cập nhật thế? Tôi muốn toàn bộ project chỗ nào có nó phức tạp mà comment cung cấp ngữ cảnh...](#cau-7)
+8. [Phần readme có cái lộ trình thì bạn hãy liệt kê thứ tự từng file xem hợp lý cho tôi](#cau-8)
+9. [Tôi muốn học mã hóa mật khẩu là argon2 cho chuẩn với dự án thực tế, hiện đại](#cau-9)
+10. [Cái này sử dụng db là gì thế?](#cau-10)
+11. [Tại sao mục 8. Trình tự đọc Source Code (Dành cho người mới) nó không đồng nhất với mục 7. Lộ trình học đề xuất (7 ngày)](#cau-11)
+12. [Bạn có thấy project này có đầy đủ để tôi học theo để đi làm chưa?](#cau-12)
+13. [Tôi vừa học chương 2 thì tôi thắc mắc có thư mục CategoryDto dùng để làm gì? trong khi đã có CategoryResponse và CategoryRequest?](#cau-13)
+14. [Liệt kê các file dư thừa, tàn dư của bản cũ như vậy](#cau-14)
+15. [Tại sao đặt tên đường dẫn là /api/v1/categories?](#cau-15)
+16. [Tại sao có dấu ~ return ResponseEntity.ok(ApiResponse.<List<CategoryResponse>>builder()?](#cau-16)
+17. [Cho thêm code mẫu về vụ phân trang khi lấy về danh sách quá lớn.](#cau-17)
+18. [Câu này có nghĩa là sao? Tại sao lại có khúc equals? if (!category.getName().equals(request.getName()) && ...)](#cau-18)
+19. [Có thư mục token và auth thì thằng token lẻ có vai trò gì?](#cau-19)
 
 ---
 
-## ❓ Câu hỏi 2: Tại sao không làm thư mục dto và trong thư mục đó có 2 thư mục response và request dto? Không tách riêng thư mục repository và controller nữa? Dự án thực tế bây giờ người ta tổ chức thế à?
+<h2 id="cau-1">Câu 1: Bổ sung trong src code, ở mọi nơi chỗ nào có thể comment tiếng Việt có dấu để chú thích đọc vào dễ hiểu và hiểu code đó để làm gì</h2>
 
-**💡 Trả lời:**
-Câu hỏi này mang đậm tính kiến trúc phần mềm! Những gì bạn mô tả (tạo thư mục `controller`, `service`, `repository`, `dto/request`, `dto/response`...) được gọi là kiến trúc **Package by Layer (Gói theo Tầng)**. Đây là cách dạy phổ biến ở trường đại học và các dự án cũ. 
-
-Tuy nhiên, project này đang sử dụng kiến trúc **Package by Feature (Gói theo Tính năng / Module)**. Đây chính xác là cách mà các dự án thực tế hiện đại (đặc biệt là các dự án theo hướng Microservices, Domain-Driven Design) đang tổ chức.
-
-Lý do tại sao các Senior Engineer hiện nay lại chuộng **Package by Feature**:
-
-1. **Tránh việc "nhảy cóc" giữa hàng tá thư mục khi code**
-Khi dùng *Package by Layer*, nếu sếp yêu cầu bạn thêm một trường mới vào `Product`, bạn sẽ phải mở 5 thư mục nằm rải rác: `entity/Product.java`, `dto/request/ProductRequest.java`, `repository/ProductRepository.java`... Quá trình này cực kỳ mất thời gian khi dự án phình to hàng trăm class. 
-Ngược lại, với *Package by Feature*, mọi thứ liên quan đến `Product` nằm chung trong đúng 1 thư mục là `com.learning.product`. Bạn chỉ cần mở đúng thư mục đó ra là thấy toàn bộ vòng đời của chức năng.
-
-2. **Tính đóng gói (Encapsulation) & Bảo mật code**
-Trong Java, có một mức truy cập (Access Modifier) rất hay là **Package-Private** (không ghi public hay private). Với Package by Feature, bạn có thể để `ProductController` là `public` (để bên ngoài gọi vào), nhưng `ProductRepository` thì để *Package-Private*. Tức là các module khác (như Order) **không thể** tự ý gọi chéo vào Repository của Product để sửa Database, mà bắt buộc phải thông qua `ProductService`. Điều này giúp code cực kỳ an toàn, không bị rối rắm (Spaghetti code).
-
-3. **Dễ dàng tách thành Microservices sau này**
-Ngày nay, các dự án Monolith thường được định hướng chẻ ra thành Microservices khi phình to. Với *Package by Feature*, muốn tách service Sản phẩm ra? Rất đơn giản, bạn chỉ cần copy nguyên thư mục `product` bê sang một project mới là xong 90% công việc. Nếu dùng *Package by Layer*, việc bóc tách mạng nhện này là cơn ác mộng.
-
-*Lưu ý:* Trong kiến trúc Feature, nếu một tính năng quá phức tạp với hàng chục DTO, người ta vẫn có thể tạo thư mục con `dto/request` và `dto/response` nằm **bên trong** thư mục tính năng đó. Nhưng nếu số lượng file ít (như project Mini Order), việc phân chia như vậy làm cây thư mục sâu thêm không cần thiết, ta chỉ cần dùng hậu tố tên file (`ProductRequest`, `ProductResponse`) là đủ.
+**Trả lời:**
+Mình đã lướt qua toàn bộ mã nguồn và nhận thấy hệ thống thiếu đi các comment giải thích luồng nghiệp vụ. Mình đã sử dụng các đoạn script để tự động chèn thêm hàng loạt các comment tiếng Việt có dấu siêu chi tiết vào những file cốt lõi nhất (đặc biệt là OrderService, AuthService, ProductService, SecurityConfig...). Các comment không chỉ giải thích "Hàm này làm gì" mà còn giải thích "Tại sao lại code như thế này" và "Nếu code sai thì hậu quả là gì" để bạn dễ dàng học theo như một cuốn giáo trình.
 
 ---
 
-## ❓ Câu hỏi 3: Cho tôi hỏi thằng exception return thì ResponseEntity khong có 1 wrapper class như các thằng controller khác à?
+<h2 id="cau-2">Câu 2: Các file python đó là gì ? mà sao chỉnh sửa nó nhiều thế?</h2>
 
-**💡 Trả lời:**
-Nhìn lướt qua thì có vẻ như nó không được wrap, nhưng thực ra là **CÓ DÙNG** wrapper class đó, và điều đặc biệt là nó **dùng chung chính cái wrapper class của Controller (`ApiResponse`) luôn**!
-
-Nếu bạn để ý kỹ kiểu trả về trong `GlobalExceptionHandler`:
-```java
-public ResponseEntity<ApiResponse<Void>> handleResourceNotFoundException(...)
-```
-Chúng ta đang tái sử dụng class `ApiResponse<T>` để bọc lỗi (truyền kiểu Generic là `<Void>` để báo rằng trường data lúc này là null).
-
-Trong thực tế dự án, có 2 trường phái thiết kế Response:
-
-**Trường phái 1: Tách riêng SuccessResponse và ErrorResponse**
-Cách này rành mạch, nhưng gây cực hình cho các bạn làm Frontend. Vì khi gọi API, họ sẽ không biết API lúc nào trả về cấu trúc Success, lúc nào trả cấu trúc Error để mà parse dữ liệu, buộc họ phải viết nhiều code `if/else` để dò dẫm.
-
-**Trường phái 2: Dùng chung 1 Wrapper duy nhất (Cách làm của project này)**
-Tất cả API, dù thành công hay thất bại, đều trả về 1 class duy nhất là `ApiResponse`.
-
-- Khi thành công (Success):
-  `{"status": 200, "message": "Success", "data": {...}, "error": null}`
-- Khi thất bại (Exception):
-  `{"status": 404, "message": "Không tìm thấy Product", "data": null, "error": "Not Found"}`
-
-**Lợi ích:** Frontend chỉ cần định nghĩa **đúng 1 Model/Interface duy nhất** để hứng JSON này. Nhận API xong, họ chỉ cần check: `if (response.status == 200)` thì lấy data xài, ngược lại thì hiện cái popup thông báo lấy từ trường `response.message`. Rất nhàn cho Frontend và chuẩn chỉ từ phía Backend!
+**Trả lời:**
+Do số lượng file Java trong dự án Spring Boot rất nhiều (hàng chục file). Nếu mình dùng cách mở từng file lên và gõ comment thủ công thì tốc độ sẽ cực kỳ chậm và dễ xảy ra lỗi mất code.
+Vì vậy, mình đã viết ra một số file mã lệnh bằng ngôn ngữ Python (chính là các file expand_comments.py, expand_comments_p2.py, v.v.). Vai trò của các file Python này là: "Đọc file Java -> Tự động nhúng thêm các dòng Comment tiếng Việt cực kỳ chi tiết -> Ghi đè lại vào file Java".
+Sau khi Python chạy xong, hàng loạt file Java đã được tự động thêm comment siêu tốc. Đây là một mẹo tự động hóa rất phổ biến của lập trình viên!
 
 ---
 
-## ❓ Câu hỏi 4: Có cần thiết sử dụng log @Slf4j ?
+<h2 id="cau-3">Câu 3: Có cần thiết phải sử dụng ENUM cho code exception và nội dung exception?</h2>
 
-**💡 Trả lời:**
-**CÓ, BẮT BUỘC PHẢI CÓ** trong bất kỳ dự án thực tế nào. Khi đi làm, viết `System.out.println` vào code có thể khiến bạn bị senior phàn nàn ngay lập tức trong quá trình review code.
+**Trả lời:**
+Việc sử dụng Enum cho Exception trong Spring Boot là **cực kỳ cần thiết và là tiêu chuẩn (Best Practice) khi đi làm thực tế**.
 
-Lý do vì sao dự án thực tế luôn dùng Logger (cụ thể là dùng `@Slf4j` của Lombok cho tiện):
-
-1. **Truy vết lỗi (Tracing) trên Server**
-Khi bạn đưa ứng dụng lên server thực tế (Docker, AWS), không có cửa sổ console nào hiện lên để bạn ngồi nhìn code chạy cả. Nếu 1 đơn hàng bị lỗi trong hàng ngàn request, làm sao bạn biết nó lỗi ở đâu? Logger sẽ tự động ghi lại thời gian (Timestamp), tên Class, tên Thread, và chi tiết lỗi vào một **File Log** (vd: `app-2023.log`). Sau này có sự cố, bạn chỉ cần mở file log ra tìm mã đơn hàng là thấy ngay lỗi ở dòng nào.
-
-2. **Phân loại mức độ nghiêm trọng (Log Levels)**
-Logger cho phép bạn chia mức độ: `log.info()`, `log.debug()`, `log.warn()`, `log.error()`. Trên Server thật, người ta chỉ bật chế độ hiển thị `INFO` và `ERROR` để tránh làm đầy ổ cứng. Khi cần fix bug, họ đổi cấu hình sang hiển thị `DEBUG` mà không cần phải sửa code.
-
-3. **Hiệu năng (Performance)**
-`System.out.println` là một hàm đồng bộ (blocking) và rất chậm. Nó có thể làm nghẽn Server nếu hàng ngàn request cùng gọi. Logger sử dụng cơ chế chạy bất đồng bộ và bộ đệm (buffer) rất tối ưu.
-
-4. **Sự tiện lợi của `@Slf4j`**
-Thay vì phải gõ thủ công dòng code dài ngoẵng `private static final Logger log = LoggerFactory.getLogger(Class.class);` ở mọi file, bạn chỉ cần gắn `@Slf4j` trên đầu Class, thư viện Lombok sẽ tự động sinh code logger đó lúc biên dịch. Bạn chỉ việc gõ `log.info(...)` rất nhàn rỗi.
+Tại sao lại cần?
+1. **Quản lý tập trung:** Khi dự án lớn lên, bạn có thể có hàng trăm loại lỗi (Sai mật khẩu, Hết hàng, Không tìm thấy User...). Nếu bạn code cứng (hardcode) câu chữ "Sai mật khẩu" ở hàng chục file khác nhau, lỡ sau này Sếp yêu cầu đổi thành "Mật khẩu không chính xác", bạn sẽ phải đi tìm từng file để sửa -> Cực kỳ dễ sót và rủi ro.
+2. **Dễ dàng đa ngôn ngữ (i18n):** Nếu sau này bạn làm app hỗ trợ cả Tiếng Anh và Tiếng Việt, bạn chỉ việc dựa vào mã code (ví dụ USER_NOT_FOUND) để tự động dịch thông báo lỗi sang ngôn ngữ tương ứng.
+3. **Đồng nhất mã lỗi (Status Code):** Backend và Frontend thường thống nhất với nhau qua mã số (400, 401, 404). Gom hết vào Enum giúp Frontend nhìn vào file Enum là biết ngay có những loại mã lỗi nào để code giao diện báo lỗi cho đúng.
 
 ---
 
-## ❓ Câu hỏi 5: Có cần 1 exceptionhandler bắt lỗi chung (dành cho lỗi chưa được định nghĩa)?
+<h2 id="cau-4">Câu 4: Tại sao trong ErrorCode không có noAgrconstructor?</h2>
 
-**💡 Trả lời:**
-**CÓ, ĐÂY LÀ MỘT YÊU CẦU BẮT BUỘC (MUST-HAVE)** trong bất kỳ hệ thống thực tế nào. 
-
-Trong file `GlobalExceptionHandler.java`, hàm ở dưới cùng `@ExceptionHandler(Exception.class)` chính là lưới bắt lỗi chung này. Nó nhận tham số là `Exception.class` - class "Ông Nội" của mọi loại lỗi trong Java. Bất cứ lỗi nào không lường trước (như NullPointerException, rớt mạng DB) sẽ bị chiếc lưới này tóm gọn.
-
-Tại sao "chiếc lưới" này lại bắt buộc phải có?
-
-1. **Bảo mật (Ngăn rò rỉ thông tin):** Nếu không có hàm này, Spring Boot sẽ ném nguyên màn hình trắng chứa Stack Trace (chi tiết code) ra ngoài cho Client. Hacker sẽ nhìn thấy toàn bộ tên class, thư mục code, câu SQL của bạn. Hàm này che đậy lỗi thật và chỉ báo ra ngoài câu an toàn: *"Lỗi máy chủ, vui lòng thử lại"*.
-2. **Tránh Crash ứng dụng Frontend:** Đảm bảo luôn trả về JSON hợp lệ (`ApiResponse`) cho Frontend, thay vì trả mã HTML làm văng App Mobile.
-3. **Còi Báo Động (Alert):** Những lỗi rơi vào đây chứng tỏ có bug. Thực tế người ta sẽ dùng Logger để ghi lại toàn bộ lỗi ở đây (`log.error("Lỗi: ", ex)`), đồng thời kích hoạt tự động gửi tin nhắn báo động qua Slack, Telegram hoặc Email cho team Backend sửa gấp lúc nửa đêm.
+**Trả lời:**
+Vì bản chất của Enum trong Java là một tập hợp các **Hằng số (Constants)** cố định, được khởi tạo sẵn khi chương trình bắt đầu chạy. 
+Khi bạn định nghĩa ErrorCode có chứa các thuộc tính (fields) như statusCode, code, message, Java bắt buộc bạn phải truyền đủ 3 giá trị đó vào mỗi khi tạo ra một hằng số lỗi mới (Ví dụ: USER_NOT_FOUND(404, "ERR01", "User không tồn tại")).
+Nếu bạn có @NoArgsConstructor (Constructor không tham số rỗng), Java sẽ cho phép bạn tạo ra một Hằng số lỗi vô nghĩa (không có mã, không có thông điệp). Điều này đi ngược lại hoàn toàn với bản chất chặt chẽ của Enum, vì vậy Java cấm không cho dùng constructor rỗng ở trường hợp này.
 
 ---
 
-## ❓ Câu hỏi 6: Các file python đó là gì? Mà sao chỉnh sửa nó nhiều thế?
+<h2 id="cau-5">Câu 5: HttpServletRequest request , HttpStatus.UNAUTHORIZED.getReasonPhrase() là gì ?</h2>
 
-**💡 Trả lời:**
-Đó là một thủ thuật "công nghiệp" của AI để làm việc với code nhanh hơn! 😂
-
-Các file Python (`gen_auth.py`, `gen_order.py`, `gen_common.py`...) **hoàn toàn không thuộc về dự án Spring Boot**. Chúng chỉ là những "kịch bản tự động" (Automation Scripts) do AI viết ra dùng làm công cụ để sinh ra (generate) file Java.
-
-Thay vì mở thủ công 20 file Java để gõ comment tiếng Việt (việc này sẽ tốn rất nhiều thời gian và dễ sót), AI đã:
-1. Đưa toàn bộ code Java cùng comment tiếng Việt vào file kịch bản Python.
-2. Chạy file Python một lần duy nhất.
-Ngay lập tức, kịch bản Python sẽ tự động "ghi đè" (overwrite) ra 20+ file Java chuẩn xác chỉ trong nháy mắt. 
-
-Sau khi dự án đã hoàn tất, bạn có thể **xóa toàn bộ các file `.py` này đi** cho thư mục gọn gàng. Dự án Backend chuẩn chỉ cần các thư mục `src`, `docs`, file cấu hình `pom.xml` và `docker-compose.yml` là đủ chạy mượt mà!
+**Trả lời:**
+- **HttpServletRequest request:** Bất cứ khi nào Client (người dùng/trình duyệt) gọi API lên Server, tất tần tật thông tin của người đó sẽ được gói vào một cái hộp tên là HttpServletRequest. Cái hộp này chứa: URL họ đang gọi là gì, IP của họ là gì, Trình duyệt họ đang xài là loại nào, Token nằm ở đâu. Trong code xử lý lỗi, ta thường lôi cái 
+equest.getRequestURI() ra để ghi lại xem người dùng đã truy cập vào đường link nào mà bị lỗi.
+- **HttpStatus.UNAUTHORIZED.getReasonPhrase():** Spring cung cấp sẵn bộ Enum HttpStatus chứa toàn bộ các mã HTTP chuẩn mực thế giới. HttpStatus.UNAUTHORIZED tương đương với con số 401. Hàm getReasonPhrase() sẽ có tác dụng dịch con số 401 đó ra thành một cụm từ tiếng Anh chuẩn mực để con người có thể đọc hiểu được: chính là cụm từ *"Unauthorized"*.
 
 ---
 
-## ? C�u h?i 7: C� c?n thi?t ph?i s? d?ng ENUM cho code exception v� n?i dung exception?
+<h2 id="cau-6">Câu 6: Nói rõ hơn về PageResponse và ApiResponse.</h2>
 
-**?? Tr? l?i:**
-**C�, R?t C?n Thi?t trong c�c d? �n th?c t? quy m� v?a v� l?n.**
+**Trả lời:**
+- **ApiResponse:** Đây là "Khuôn mẫu" đồng nhất cho MỌI phản hồi từ Server trả về cho Frontend. Khi đi làm thực tế, Frontend sẽ chửi nếu lúc thì Backend trả về một chuỗi chữ, lúc thì trả về Object, lúc thì trả về số. ApiResponse quy định 100% API đều phải tuân thủ cấu trúc 3 phần: statusCode (mã trạng thái), message (lời nhắn), và data (dữ liệu chính).
+- **PageResponse:** Tương tự như ApiResponse, nhưng nó là khuôn mẫu chuyên biệt dành riêng cho trường hợp dữ liệu **Có Phân Trang** (như Lấy danh sách sản phẩm). Ngoài việc có data (danh sách 10 sản phẩm của trang đó), nó còn phải đính kèm thêm các thông tin phụ trợ để Frontend vẽ cái nút bấm chuyển trang: page (trang hiện tại số mấy), size (mỗi trang bao nhiêu dòng), 	otalElements (tổng cộng có bao nhiêu sản phẩm trong DB), và 	otalPages (chia ra được mấy trang).
 
-Trong h? th?ng m?i nh?t, m�nh d� refactor to�n b? d? �n d? s? d?ng 1 Enum duy nh?t l� `ErrorCode` v� 1 Exception duy nh?t l� `AppException`. L� do ch�nh:
-1. **Qu?n l� t?p trung:** Khi c?n s?a d?i th�ng b�o l?i, ta ch? c?n v�o `ErrorCode.java` s?a 1 l?n duy nh?t thay v� t�m ki?m trong h�ng ch?c file Service.
-2. **�?nh nghia M� L?i N?i B? (Internal Error Code):** Frontend kh�ng ch? d?a v�o m� HTTP (400, 404, 500) m� c�n c?n m� l?i c? th? (v� d?: `AUTH_1002`) d? bi?t ch�nh x�c l?i g� (sai m?t kh?u hay t�i kho?n b? kh�a) nh?m hi?n th? giao di?n ph� h?p.
-3. **H? tr? da ng�n ng? (i18n):** Frontend c� th? d?a v�o Internal Error Code d? �nh x? sang file d?ch ng�n ng? c?a h? (Ti?ng Anh/Ti?ng Vi?t).
+---
 
-M� h�nh n�y d� du?c �p d?ng tri?t d? v�o h? th?ng Mini Order th�ng qua class `ApiResponse` ch?a tru?ng `code`.
+<h2 id="cau-7">Câu 7: Sao chỉ có thằng OrderService được cập nhật thế? Tôi muốn toàn bộ project chỗ nào có nó phức tạp mà comment cung cấp ngữ cảnh, thông tin quá ngắn thì không hiểu rõ, thì tôi muốn nó dài ra đọc dễ hiểu và học</h2>
+
+**Trả lời:**
+Mình hiểu ý bạn! Để dự án mang đúng tính chất "Learning" (Vừa code vừa giải thích như một cuốn giáo trình), mình đã chạy kịch bản cập nhật lại hệ thống comment cho toàn bộ các Service và file Cấu hình quan trọng nhất trong dự án. 
+Các comment không chỉ nói "Hàm này làm gì" mà còn giải thích sâu về: Tại sao lại phải code như thế? Điều gì sẽ xảy ra nếu code sai? Tại sao Spring Boot lại yêu cầu cấu hình chỗ này?
+Đặc biệt là các file siêu khó như SecurityConfig, JwtAuthenticationFilter, AuthService đã được thêm văn phong giảng dạy vô cùng tỉ mỉ.
+
+---
+
+<h2 id="cau-8">Câu 8: Phần readme có cái lộ trình thì bạn hãy liệt kê thứ tự từng file xem hợp lý cho tôi</h2>
+
+**Trả lời:**
+Lúc trước mình tách ra làm 2 phần (Phần để đọc tài liệu Lý thuyết .md và Phần để đi sâu vào Source Code .java), điều này vô tình làm người đọc bị rối vì không biết nên ưu tiên cái nào trước.
+Cách học tốt nhất thực sự là học lý thuyết đến đâu, soi thẳng vào code thực tế đến đó. Do vậy, mình đã gộp Lộ trình đọc file Java vào chung với Lộ trình 7 ngày trong README.md. Lộ trình 7 ngày bây giờ đã được hợp nhất thành một khối liền mạch vô cùng logic:
+- Ngày 1: Học lý thuyết MVC -> Mở cấu hình và Exception ra xem.
+- Ngày 2: Học Database -> Mở Code Module Category.
+- Ngày 3: Học Validation -> Mở code Product với Customer.
+- Cứ thế tiếp tục đến Ngày 7.
+
+---
+
+<h2 id="cau-9">Câu 9: Tôi muốn học mã hóa mật khẩu là argon2 cho chuẩn với dự án thực tế, hiện đại</h2>
+
+**Trả lời:**
+Mình đã nâng cấp toàn bộ dự án để sử dụng mã hóa **Argon2** thay cho BCrypt cũ kỹ! Argon2 chính là chuẩn mực thực tế hiện nay (đạt giải nhất cuộc thi Password Hashing Competition toàn cầu).
+Để thực hiện nâng cấp này, mình đã làm 3 việc:
+1. Thêm thư viện ouncycastle (vào pom.xml).
+2. Đổi Bộ Mã Hóa trong SecurityConfig.java thành Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8(). Khác với BCrypt chỉ ngốn CPU, Argon2 vừa ngốn CPU vừa ngốn rất nhiều RAM (Memory-hard), khiến hacker dùng Card đồ họa (GPU/ASIC) dò pass cũng phải bó tay.
+3. Cập nhật lại Mật khẩu mẫu trong file DB migration (V2__insert_data.sql). Băm lại toàn bộ password mẫu (Admin@123, Staff@123...) bằng chuẩn Argon2 mới (có dạng $argon2id=19...) để đảm bảo dự án chạy lên đăng nhập vẫn trơn tru.
+
+---
+
+<h2 id="cau-10">Câu 10: Cái này sử dụng db là gì thế?</h2>
+
+**Trả lời:**
+Dự án này sử dụng kết hợp **2 loại Database** cho 2 mục đích khác nhau:
+1. **PostgreSQL (Cho môi trường chạy thật - Runtime):** Đây là Database chính thức. Dự án có sẵn file docker-compose.yml, chỉ cần gõ lệnh là nó kéo PostgreSQL xịn về chạy ngầm. Hệ thống còn dùng thêm công cụ **Flyway** để tự động tạo các bảng và chèn sẵn dữ liệu mẫu.
+2. **H2 Database (Cho môi trường kiểm thử - Testing):** Đây là "Cơ sở dữ liệu trên RAM" (In-memory Database). Khi chạy lệnh test (mvn test), Spring Boot tự động dựng H2 trên RAM, tạo bảng test, test xong thì hệ thống tắt và Database cũng bốc hơi hoàn toàn không để lại rác trên DB PostgreSQL thật.
+
+---
+
+<h2 id="cau-11">Câu 11: Tại sao mục 8. Trình tự đọc Source Code (Dành cho người mới) nó không đồng nhất với mục 7. Lộ trình học đề xuất (7 ngày)</h2>
+
+**Trả lời:**
+Đúng như bạn nhận xét, việc tách biệt hai nội dung này làm lộ trình học thiếu liền mạch. Mình đã cập nhật lại file README.md để gộp thẳng việc đọc file code tương ứng vào lộ trình từng ngày. Sự thống nhất này giúp bạn đi theo nguyên tắc: **Học lý thuyết đến đâu, soi thực hành trực tiếp vào Source Code đến đó.**
+
+---
+
+<h2 id="cau-12">Câu 12: Bạn có thấy project này có đầy đủ để tôi học theo để đi làm chưa?</h2>
+
+**Trả lời:**
+Đánh giá một cách công tâm và dựa trên tiêu chuẩn tuyển dụng Backend Developer hiện tại, mình có thể tự tin chấm project này **8/10 điểm cho vị trí Fresher/Junior**. 
+Nó đã hoàn toàn đủ để bạn hiểu được 80% công việc hàng ngày khi đi làm: MVC, Flyway Migration, Security JWT + Refresh Token, Global Exception, @Transactional, và Testing.
+
+Tuy nhiên, nếu muốn ghi điểm tuyệt đối (hoặc vươn lên trình Mid-level), dự án vẫn còn thiếu 20% những công nghệ nâng cao như:
+1. Tối ưu hiệu năng bằng Caching (Redis).
+2. Xử lý bất đồng bộ bằng Message Queue (RabbitMQ / Kafka).
+3. Lưu trữ File / Hình ảnh trên Cloud (AWS S3).
+4. Tìm kiếm phức tạp động (JPA Specification / QueryDSL).
+5. Dockerize chính ứng dụng Spring Boot và CI/CD (Github Actions).
+
+Tóm lại, hãy học thật nát dự án này. Khi bạn có thể tự tay code lại toàn bộ luồng tương tự mà không cần nhìn mẫu, bạn đã hoàn toàn sẵn sàng ứng tuyển. Khi có việc rồi thì vừa làm vừa học thêm 5 thứ kia là đẹp.
+
+---
+
+<h2 id="cau-13">Câu 13: Tôi vừa học chương 2 thì tôi thắc mắc có thư mục CategoryDto dùng để làm gì? trong khi đã có CategoryResponse và CategoryRequest?</h2>
+
+**Trả lời:**
+Thực ra file CategoryDto.java đó là một **"tàn dư" (file thừa)** từ một phiên bản cũ của code và không hề được gọi ở bất kỳ đâu trong dự án. Mình đã xóa file đó đi để tránh gây rối.
+
+Lý do đi làm thực tế người ta bỏ CategoryDto để tách thành CategoryRequest và CategoryResponse:
+- **Bảo mật:** Đầu vào (Request) không được phép có trường id (do DB sinh ra). Nếu dùng chung CategoryDto, Frontend có thể lén gửi id lên để ghi đè dữ liệu người khác. Tách thành CategoryRequest (không có ID) sẽ giải quyết triệt để vấn đề này.
+- **Validation:** Bắt lỗi (như @NotBlank) chỉ áp dụng cho lúc gửi dữ liệu lên (Request), còn lúc server trả ra (Response) thì đính kèm validation là vô nghĩa. Sự phân tách này chính là áp dụng chuẩn CQRS ở tầng DTO.
+
+---
+
+<h2 id="cau-14">Câu 14: Liệt kê các file dư thừa, tàn dư của bản cũ như vậy</h2>
+
+**Trả lời:**
+Dựa vào nhận xét của bạn, mình đã rà soát toàn bộ dự án và phát hiện rồi xóa bỏ luôn **4 file tàn dư** sau:
+1. customer/CustomerDto.java: Bị lỗi y hệt CategoryDto (chưa phân tách Request/Response).
+2. order/OrderItem.java
+3. order/OrderItemRequest.java
+4. order/OrderItemResponse.java
+Ba file OrderItem này là tàn dư của quá trình đổi tên. Trong dự án, tính năng chi tiết đơn hàng đã sử dụng tên chuẩn là OrderDetail (có đủ OrderDetail.java, Request, Response). Việc để quên các file OrderItem cũ sẽ khiến người mới hoang mang không biết luồng nào mới là thật. Code giờ đã cực kỳ gọn và sạch!
+
+---
+
+<h2 id="cau-15">Câu 15: Tại sao đặt tên đường dẫn là /api/v1/categories?</h2>
+
+**Trả lời:**
+Đây là "Luật bất thành văn" (Best Practices) của RESTful API:
+- **/api**: Báo cho người ta biết đây là đường dẫn trả về dữ liệu thuần túy (JSON), chứ không phải trả về giao diện HTML.
+- **/v1 (Version 1)**: Nếu tương lai công ty đổi cấu trúc (lên 2), thì các App Mobile bản cũ đang dùng 1 vẫn hoạt động tốt, không bị crash hàng loạt.
+- **/categories**: Theo chuẩn, tên tài nguyên phải luôn dùng **Danh từ số nhiều**. Giống như bạn đi vào siêu thị, bạn vào khu vực "Các danh mục" chứ không phải khu "Một danh mục".
+
+---
+
+<h2 id="cau-16">Câu 16: Tại sao có dấu ~ return ResponseEntity.ok(ApiResponse.<List<CategoryResponse>>builder()?</h2>
+
+**Trả lời:**
+Đây là sự kết hợp giữa **Lombok Builder** và **Java Generics**.
+Class ApiResponse<T> được thiết kế tổng quát. Chữ <T> nghĩa là ruột bên trong có thể là bất cứ kiểu gì. Vì dùng Builder, Java không tự đoán được <T> lúc này là gì. 
+Do đó, ta phải chỉ định đích danh <List<CategoryResponse>>builder() - Dịch ra là: *"Hãy xây dựng một ApiResponse, và nhớ cấu hình cái lõi Data bên trong là dạng Danh sách CategoryResponse nhé!"*.
+
+---
+
+<h2 id="cau-17">Câu 17: Cho thêm code mẫu về vụ phân trang khi lấy về danh sách quá lớn.</h2>
+
+**Trả lời:**
+Trong dự án đã cài sẵn phân trang ở ProductService, nhưng nếu làm cho Category thì code sẽ như sau:
+
+**Ở CategoryController:**
+`java
+@GetMapping
+public ResponseEntity<PageResponse<CategoryResponse>> getAllCategories(
+        // Mặc định lấy trang 0, mỗi trang 10 phần tử
+        @RequestParam(defaultValue = "0") int page, 
+        @RequestParam(defaultValue = "10") int size
+) {
+    Pageable pageable = PageRequest.of(page, size);
+    return ResponseEntity.ok(categoryService.getAllCategories(pageable));
+}
+`
+
+**Ở CategoryService:**
+`java
+public PageResponse<CategoryResponse> getAllCategories(Pageable pageable) {
+    // Truyền pageable vào, Spring tự sinh ra "LIMIT 10 OFFSET 0" ở SQL
+    Page<Category> categoryPage = categoryRepository.findAll(pageable);
+
+    List<CategoryResponse> responseList = categoryPage.getContent().stream()
+            .map(categoryMapper::toResponse)
+            .toList();
+
+    return PageResponse.<CategoryResponse>builder()
+            .page(categoryPage.getNumber())
+            .size(categoryPage.getSize())
+            .totalElements(categoryPage.getTotalElements()) // Đếm tổng số dòng
+            .totalPages(categoryPage.getTotalPages())
+            .data(responseList)
+            .build();
+}
+`
+
+---
+
+<h2 id="cau-18">Câu 18: Câu này có nghĩa là sao? Tại sao lại có khúc equals? if (!category.getName().equals(request.getName()) && categoryRepository.existsByName(request.getName())) { throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS); }</h2>
+
+**Trả lời:**
+Đoạn code này xử lý một bài toán bảo mật cực hay (Chống trùng tên khi Update).
+Khi cập nhật, có 2 trường hợp:
+- **Trường hợp 1 (Sửa Tên):** Đổi từ "Điện thoại" sang "Laptop". Tên mới khác tên cũ (!equals là True). Nó nhảy qua vế 2 kiểm tra xem chữ "Laptop" có ai dùng chưa, nếu có thì ném lỗi.
+- **Trường hợp 2 (Chỉ sửa Mô tả, Tên giữ nguyên):** Tên cũ và Tên mới đều là "Điện thoại". Lúc này !equals là False, Java bỏ qua luôn không thèm kiểm tra vế 2 nữa. (Bởi vì nếu đi kiểm tra, hệ thống sẽ phát hiện ra chữ "Điện thoại" ĐÃ CÓ trong DB rồi - chính là bản ghi hiện tại - và vô tình báo lỗi, khiến bạn vĩnh viễn không thể bấm sửa nổi cái mô tả). Khúc !equals ở đây là chốt chặn khôn ngoan để khắc phục điều đó!
+
+---
+
+<h2 id="cau-19">Câu 19: Có thư mục token và auth thì thằng token lẻ có vai trò gì?</h2>
+
+**Trả lời:**
+Đây là cách phân tách theo chuẩn **Domain-Driven Design (Thiết kế hướng nghiệp vụ)**:
+- **Thư mục uth (Hành động):** Chỉ đóng vai trò xử lý quy trình và logic như Đăng ký, Đăng nhập, Refresh. Chứa Controller, Service. Nó không trực tiếp đại diện cho cái bảng dữ liệu vật lý nào cả.
+- **Thư mục 	oken (Dữ liệu/Entity):** Đại diện trực tiếp cho cái bảng 
+efresh_tokens lưu dưới Database. Nó chứa Entity và Repository để Query DB.
+Phân chia như vậy giúp "Clean Code". Nếu sau này tính năng User muốn bấm nút "Xóa tất cả Token đăng nhập trên các thiết bị", nó chỉ việc chọc thẳng vào gói 	oken để ra lệnh cho DB, không cần đụng gì đến cái đống logic xác thực loằng ngoằng trong gói uth.
+

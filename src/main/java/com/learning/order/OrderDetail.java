@@ -10,8 +10,8 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 /**
- * Entity Chi tiết Đơn hàng.
- * Nằm trong bảng orders_details. Lưu thông tin "Trong đơn hàng đó có mua sản phẩm gì, số lượng bao nhiêu".
+ * [TẦNG ENTITY - CHI TIẾT ĐƠN HÀNG]
+ * Lưu trữ thông tin chi tiết: Đơn hàng này mua mặt hàng gì, số lượng mấy cái, giá gốc lúc mua là bao nhiêu.
  */
 @Entity
 @Table(name = "order_details")
@@ -24,20 +24,21 @@ public class OrderDetail {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Số lượng mua
-    @Column(nullable = false)
-    private Integer quantity;
-
-    // Giá của sản phẩm TẠI THỜI ĐIỂM MUA. 
-    // (Bắt buộc phải lưu lại giá này, vì sau này Product tăng giá thì Đơn hàng cũ vẫn phải giữ giá cũ).
-    @Column(name = "unit_price", nullable = false)
-    private BigDecimal unitPrice;
-
+    // Chi tiết này thuộc về 1 Đơn hàng tổng
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", nullable = false)
     private Order order;
 
+    // Món hàng được mua
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
+
+    @Column(nullable = false)
+    private Integer quantity;
+
+    // LƯU Ý SỐNG CÒN: Phải lưu trữ lại "Giá tại thời điểm mua". 
+    // Tuyệt đối không query sang giá hiện tại của Product, vì giá Product có thể thay đổi trong tương lai.
+    @Column(name = "unit_price", nullable = false)
+    private BigDecimal unitPrice;
 }

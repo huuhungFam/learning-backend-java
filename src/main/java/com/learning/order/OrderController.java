@@ -9,6 +9,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * [TẦNG CONTROLLER - ĐƠN HÀNG]
+ */
 @RestController
 @RequestMapping("/api/v1/orders")
 @RequiredArgsConstructor
@@ -16,7 +19,7 @@ public class OrderController {
 
     private final OrderService orderService;
 
-    // Yêu cầu quyền STAFF hoặc ADMIN để lấy toàn bộ đơn hàng của cửa hàng
+    // Yêu cầu quyền STAFF hoặc ADMIN để lấy toàn bộ đơn hàng của Cửa hàng
     @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<OrderResponse>>> getAll(
@@ -56,7 +59,9 @@ public class OrderController {
                 .build());
     }
 
-    // User bình thường cũng có thể tạo đơn hàng (nếu đang đăng nhập)
+    /**
+     * User bình thường có thể tạo đơn hàng. (Sẽ check quyền xem họ có đang mua giùm người khác không ở tầng Service)
+     */
     @PostMapping
     public ResponseEntity<ApiResponse<OrderResponse>> create(@Valid @RequestBody OrderRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<OrderResponse>builder()
@@ -66,7 +71,11 @@ public class OrderController {
                 .build());
     }
 
-    // API Cập nhật trạng thái (Dành cho nhân viên kho / vận chuyển)
+    /**
+     * @PatchMapping: Khác với PUT (Cập nhật toàn bộ), PATCH thường dùng để cập nhật CHỈ 1 PHẦN dữ liệu.
+     * Ở đây ta chỉ cập nhật mỗi cái Trạng thái (status) chứ không sửa địa chỉ hay thay đổi tiền.
+     * API này dành cho nhân viên kho / vận chuyển bóp cò.
+     */
     @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
     @PatchMapping("/{id}/status")
     public ResponseEntity<ApiResponse<OrderResponse>> updateStatus(

@@ -13,10 +13,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Entity Đơn hàng (Thông tin tổng quát của 1 đơn hàng).
+ * [TẦNG ENTITY - ĐƠN HÀNG]
+ * Bảng quan trọng nhất, lưu thông tin hóa đơn tổng.
  */
 @Entity
-@Table(name = "orders")
+@Table(name = "orders") // Chữ "orders" phải thêm "s" vì "order" là từ khóa cấm của SQL.
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,37 +27,51 @@ public class Order extends BaseAuditEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Trạng thái đơn hàng, lưu dưới DB là chuỗi (String) thay vì số (0,1,2) để dễ đọc khi mở DB
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 50)
-    private OrderStatus status = OrderStatus.PENDING;
-
-    // Tổng tiền của toàn bộ đơn hàng
-    @Column(name = "total_amount", nullable = false)
-    private BigDecimal totalAmount = BigDecimal.ZERO;
-
-    @Column(name = "shipping_address", nullable = false, length = 255)
-    private String shippingAddress;
-
-    // Ghi chú thêm (VD: Giao vào giờ hành chính)
-    @Column(length = 500)
-    private String note;
-
+    // Đơn hàng này thuộc về 1 Khách hàng. Nhớ luôn dùng LAZY để tránh N+1 Query.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
+    @Column(nullable = false)
+    private BigDecimal totalAmount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private OrderStatus status;
+
+    @Column(name = "shipping_address", nullable = false, length = 500)
+    private String shippingAddress;
+
+    @Column(length = 500)
+    private String note;
+
     /**
-     * Mối quan hệ 1-N: Một Đơn hàng (Order) chứa nhiều Chi tiết Đơn hàng (OrderDetail).
-     * cascade = CascadeType.ALL: Khi Lưu/Xóa Order, Spring sẽ tự động Lưu/Xóa các OrderDetail bên trong.
-     * orphanRemoval = true: Nếu xóa 1 OrderDetail ra khỏi danh sách này, nó cũng bị xóa luôn dưới DB.
+     * @OneToMany: Mối quan hệ 1 Đơn hàng có Nhiều Chi tiết mặt hàng (1-N).
+     * mappedBy = "order": Báo cho Hibernate biết "Thằng làm chủ mối quan hệ này là thuộc tính 'order' nằm bên class OrderDetail".
+     * 
+     * cascade = CascadeType.ALL: ĐÂY LÀ PHÉP THUẬT QUAN TRỌNG!
+     * Ý nghĩa: Nếu tôi gọi lệnh save(order), hãy tự động save() luôn tất cả những OrderDetail nằm trong cái List này.
+     * Nhờ nó mà ở OrderService ta không cần gọi orderDetailRepository.save() từng cái một.
+     * 
+     * orphanRemoval = true: Nếu ta vứt 1 cái OrderDetail ra khỏi List này, Hibernate sẽ tự hiểu và DELETE dòng đó dưới Database.
      */
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderDetail> orderDetails = new ArrayList<>();
 
-    // Hàm tiện ích để add thêm Detail vào Order một cách an toàn
+    /**
+     * Hàm tiện ích (Utility method) BẮT BUỘC PHẢI CÓ đối với quan hệ 1-N 2 chiều.
+     * Khi muốn thêm 1 món hàng vào Đơn hàng, tuyệt đối KHÔNG dùng list.add(detail) chay.
+     * Mà phải dùng hàm này để đồng thời làm 2 việc:
+     * 1. Thêm món hàng vào Đơn
+     * 2. Báo cho món hàng biết: "Ê, cha của mày là Đơn hàng này nè!" (detail.setOrder(this))
+     */
     public void addOrderDetail(OrderDetail detail) {
         orderDetails.add(detail);
         detail.setOrder(this);
+    }
+
+    public void removeOrderDetail(OrderDetail detail) {
+        orderDetails.remove(detail);
+        detail.setOrder(null);
     }
 }

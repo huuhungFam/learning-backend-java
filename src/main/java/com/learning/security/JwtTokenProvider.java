@@ -12,63 +12,84 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 
 /**
- * Component chuyên sinh ra và giải mã JSON Web Token (JWT).
+ * [TẦNG SECURITY - NHÀ MÁY IN TIỀN / IN THẺ JWT]
+ * Class này là trái tim của hệ thống Xác thực. 
+ * Nhiệm vụ 1: Nhận thông tin user (sau khi họ gõ đúng pass), đúc thành một Thẻ JWT (chuỗi ngoằn ngoèo).
+ * Nhiệm vụ 2: Nhận một Thẻ JWT từ bên ngoài gửi vào, soi đèn laze xem nó là thẻ xịn hay thẻ fake.
  */
 @Component
 @Slf4j
 public class JwtTokenProvider {
 
-    // Lấy secret key từ file cấu hình (application.yml)
-    @Value("${jwt.secret}")
+    // Đây là "Con dấu mộc đỏ" của Nhà máy. Chỉ có server mới biết chuỗi này.
+    // Nếu hacker lấy được thẻ JWT về tự sửa thành "quyền Admin", hacker không thể có con dấu này để đóng lại, 
+    // nên mang lên Server soi sẽ bị phát hiện ngay lập tức là thẻ fake.
+    @Value("")
     private String jwtSecret;
 
-    // Lấy thời gian sống của token từ cấu hình (thường là 1 tiếng)
-    @Value("${jwt.expiration}")
+    // JWT (Access Token) chỉ nên sống 15-30 phút để nếu bị trộm cũng ít rủi ro. 
+    @Value("")
     private long jwtExpirationInMs;
 
-    // Mã hóa chuỗi secret thành khóa bí mật theo chuẩn của thư viện jjwt mới
+    /**
+     * Thuật toán băm con dấu bí mật thành một chiếc Chìa khóa (Key) đúng chuẩn an toàn của thư viện.
+     */
     private SecretKey getSigningKey() {
         byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    // Hàm sinh token sau khi user đăng nhập thành công
+    /**
+     * HÀM IN THẺ (Sinh token)
+     * Được gọi ở AuthService sau khi User đã chứng minh họ nhập đúng Email + Password.
+     */
     public String generateToken(Authentication authentication) {
         CustomUserDetails userPrincipal = (CustomUserDetails) authentication.getPrincipal();
 
         Date now = new Date();
         Date expiryDate = new Date(now.getTime() + jwtExpirationInMs);
 
+        // Quy tắc chung: Không bao giờ nhét Mật Khẩu hay Dữ liệu nhảy cảm vào JWT. 
+        // Vì JWT chỉ KÝ (chống sửa) chứ KHÔNG MÃ HÓA (ai mang lên jwt.io cũng đọc được nội dung).
+        // Cho nên ta chỉ nhét mỗi cái ID của user vào để nhận diện là đủ.
         return Jwts.builder()
-                .subject(Long.toString(userPrincipal.getId())) // subject thường chứa ID của user
-                .issuedAt(new Date()) // Thời gian phát hành
-                .expiration(expiryDate) // Thời gian hết hạn
-                .signWith(getSigningKey()) // Ký điện tử để chống giả mạo
-                .compact();
+                .subject(Long.toString(userPrincipal.getId())) // subject chứa ID người dùng
+                .issuedAt(new Date()) // Thời điểm phát hành
+                .expiration(expiryDate) // Thời điểm hết hạn (VD: 15 phút sau)
+                .signWith(getSigningKey()) // Rập con dấu mộc đỏ lên
+                .compact(); // Nén lại thành 1 chuỗi string
     }
 
-    // Hàm giải mã JWT để lấy ra ID của User
+    /**
+     * HÀM BÓC THẺ (Đọc token lấy ID)
+     * Thường dùng ở JwtAuthenticationFilter: Khi user ném token lên, ta bóc token lấy ID, 
+     * rồi dùng ID chọc xuống DB lấy quyền hạn (Role) của user ra.
+     */
     public Long getUserIdFromJWT(String token) {
         Claims claims = Jwts.parser()
-                .verifyWith(getSigningKey())
+                .verifyWith(getSigningKey()) // Phải lấy đúng con dấu ra để soi
                 .build()
-                .parseSignedClaims(token)
-                .getPayload();
+                .parseSignedClaims(token) // Bóc tách dữ liệu
+                .getPayload(); // Lấy cục lõi (Payload)
 
         return Long.parseLong(claims.getSubject());
     }
 
-    // Hàm kiểm tra token có hợp lệ không (Đã hết hạn? Bị giả mạo? Không đúng cấu trúc?)
+    /**
+     * HÀM KIỂM TRA THẺ CÓ HỢP LỆ HAY KHÔNG
+     * Đây chính là "Bảo vệ cổng". Bất cứ token nào hết hạn, cấu trúc linh tinh, hoặc bị hacker lén sửa nội dung
+     * (làm sai chữ ký so với mộc đỏ ban đầu) thì sẽ bị chặn đứng tại đây.
+     */
     public boolean validateToken(String authToken) {
         try {
             Jwts.parser().verifyWith(getSigningKey()).build().parseSignedClaims(authToken);
             return true;
         } catch (MalformedJwtException ex) {
-            log.error("Invalid JWT token - Sai định dạng JWT");
+            log.error("Invalid JWT token - Sai định dạng JWT, chuỗi gửi lên rác rưởi");
         } catch (ExpiredJwtException ex) {
-            log.error("Expired JWT token - JWT đã hết hạn");
+            log.error("Expired JWT token - JWT đã hết thời gian sử dụng. Yêu cầu Refresh Token");
         } catch (UnsupportedJwtException ex) {
-            log.error("Unsupported JWT token - JWT không được hỗ trợ");
+            log.error("Unsupported JWT token - JWT thuộc loại hệ thống không hỗ trợ");
         } catch (IllegalArgumentException ex) {
             log.error("JWT claims string is empty - Chuỗi JWT trống rỗng");
         }

@@ -1,7 +1,6 @@
 package com.learning.customer;
 
 import com.learning.common.entity.BaseAuditEntity;
-import com.learning.user.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,8 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Entity lưu thông tin Khách hàng.
- * Một Khách hàng (Customer) thường được liên kết 1-1 với một tài khoản Đăng nhập (User).
+ * [TẦNG ENTITY - KHÁCH HÀNG]
  */
 @Entity
 @Table(name = "customers")
@@ -23,17 +21,18 @@ public class Customer extends BaseAuditEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "full_name", nullable = false, length = 100)
+    @Column(nullable = false, length = 100)
     private String fullName;
 
-    @Column(length = 20)
+    @Column(nullable = false, unique = true, length = 100)
+    private String email;
+
+    @Column(nullable = false, unique = true, length = 20)
     private String phone;
 
-    @Column(length = 255)
+    @Column(length = 500)
     private String address;
 
-    // Quan hệ 1-1: Mỗi User chỉ có 1 hồ sơ Customer
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", unique = true)
-    private User user;
+    @Column(nullable = false)
+    private boolean active = true;
 }
