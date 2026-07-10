@@ -25,6 +25,73 @@ import java.util.Map;
  *   và rơi thẳng vào "Cái phễu" (RestControllerAdvice) này. Tùy xem lỗi văng ra là loại gì mà Spring sẽ điều hướng 
  *   đến cái hàm @ExceptionHandler tương ứng bên dưới để sơ cứu.
  */
+
+
+/*
+Trong Java (và đặc biệt là Spring Boot), HttpServletRequest là một khái niệm vô cùng quan trọng. Bạn có thể hiểu như sau:
+
+1. Phép ẩn dụ: "Bưu kiện gửi đến nhà bạn"
+Khi Frontend (hoặc Postman) bấm nút Gửi (Send) một API lên Server, nó không chỉ gửi mỗi cục dữ liệu JSON mà gửi nguyên 1
+Bưu kiện (HTTP Request).
+Bưu kiện này chứa rất nhiều thứ:
+    -Tên người nhận (Đường dẫn): Ví dụ /api/v1/orders
+    -Phương thức gửi (HTTP Method): Gửi thường (GET) hay gửi hỏa tốc bọc kín (POST).
+    -Tem mác, giấy tờ hải quan (Headers): Chứa Token JWT, chứa loại ngôn ngữ trình duyệt đang dùng, loại máy tính
+    đang dùng (User-Agent).
+    -Địa chỉ người gửi (IP Address): Để biết ai đang gửi đến.
+    -Ruột hàng hóa (Body): Chính là cục JSON { "productId": 1 }.
+Và HttpServletRequest chính là cái Bưu kiện đó khi nó đã nằm gọn trong tay của Server (Java)!
+
+2. Spring Boot đã giấu nó đi như thế nào?
+Bình thường, Spring Boot là một "người hầu" rất chu đáo. Nó tự động bóc cái Bưu kiện đó ra, lấy cục JSON nhét vào @RequestBody,
+lấy cái mã số trên URL nhét vào @PathVariable, nên ở tầng Controller bạn hiếm khi phải tận tay sờ vào cái HttpServletRequest.
+
+Ví dụ:
+    // Spring Boot tự động bóc ruột hàng hóa đưa cho bạn qua chữ @RequestBody
+    public ResponseEntity<?> createOrder(@RequestBody OrderRequest request)
+
+Spring Boot có thể tự bóc và dâng tận tay cho bạn thông qua các Annotation sau:
+    -Lấy Body (JSON): Dùng @RequestBody
+    -Lấy số trên đường dẫn (ví dụ /users/5): Dùng @PathVariable
+    -Lấy tham số sau dấu hỏi (ví dụ ?page=2&size=10): Dùng @RequestParam
+    -Lấy giấy tờ hải quan (Header): Dùng @RequestHeader("Authorization")
+    -Lấy Cookie: Dùng @CookieValue("session_id")
+Nếu bạn dùng các Annotation trên, bạn KHÔNG CẦN phải khai báo HttpServletRequest nữa.
+
+3. Vậy khi nào ta phải tận tay gọi HttpServletRequest ra?
+    -Lấy những thứ "hiếm" mà Spring Boot không có Annotation hỗ trợ: Ví dụ bạn muốn biết Địa chỉ IP mạng của thằng
+    đang gọi API để khóa mỏ nó lại vì nó spam. Spring không có @RequestIp đâu, bạn bắt buộc phải móc từ cục tổng ra:
+        String ip = request.getRemoteAddr();
+
+    -Đứng canh gác ở cổng ngoài cùng (Filter/Interceptor): Nhìn lại dự án của chúng ta, file JwtAuthenticationFilter là
+    "ông bảo vệ" đứng ở tít ngoài cổng, lúc này Request còn chưa thèm đi vào trong tòa nhà (Controller). Ở ngoài cổng
+    thì làm gì có các Annotation @RequestBody hay @RequestHeader để mà xài! Ở đây, ông bảo vệ bắt buộc phải tự tay cầm
+    cái bưu kiện tổng (HttpServletRequest) lên, rạch ra và moi cái Header chứa Token:
+        String header = request.getHeader("Authorization");
+
+    -Ở Bệnh viện tổng (GlobalExceptionHandler): Lúc code bị ném ra lỗi (Exception), luồng chạy đã văng khỏi Controller
+    rồi. Mấy cái biến bóc sẵn như @RequestBody bay mất tiêu hết. Lúc này, ở Bệnh viện, để ghi vào sổ Log (nhật ký)
+    xem bệnh nhân ngã ở đoạn đường nào, ta phải lôi cái bưu kiện gốc request ra để lấy lại địa chỉ request.getRequestURI().
+
+Ví dụ 1: Trong file GlobalExceptionHandler.java Bạn sẽ thấy mình viết thế này:
+    public ResponseEntity<ApiResponse<Void>> handleAppException(AppException e, HttpServletRequest request) {
+        // In ra màn hình console đen thui đường dẫn bị lỗi
+        log.warn("AppException xảy ra tại [{}]: {}", request.getRequestURI(), e.getMessage());
+    }
+Ở đây, ta dùng request.getRequestURI() để moi cái đường dẫn (ví dụ: /api/v1/auth/login) từ bưu kiện ra.
+Nhờ đó log in ra sẽ biết chính xác user đang gọi API nào thì bị lỗi.
+
+Ví dụ 2: Lấy Token ra để kiểm tra bảo mật Trong file JwtAuthenticationFilter, bạn bắt buộc phải nhận cái
+HttpServletRequest, sau đó lục lọi trong đống giấy tờ hải quan (Header) để tìm cái Token:
+    String bearerToken = request.getHeader("Authorization");
+
+Ví dụ 3: Lấy IP để block Spam
+    String userIp = request.getRemoteAddr(); // Trả về IP của khách hàng
+    // Nếu thấy IP này gọi API quá 100 lần/giây thì khóa mỏ nó lại!
+
+Tóm lại: HttpServletRequest là đại diện cho TOÀN BỘ CHUYẾN XE chở dữ liệu từ khách hàng lên Server. Bạn có thể lục lọi
+mọi ngóc ngách của chuyến xe đó (từ IP, Header, đến Body) thông qua đối tượng này.
+*/
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
@@ -76,16 +143,15 @@ public class GlobalExceptionHandler {
 
           2. Logic xử lý lỗi phức tạp hơn Controller (Tính dễ đọc)
             Ở các Controller, đó là "Luồng màu hồng" (Happy Path) - dữ liệu cứ thế đi thẳng từ Service ra
-            * ngoài nên câu lệnh rất đơn giản, gộp 1 dòng cho gọn.
+            ngoài nên câu lệnh rất đơn giản, gộp 1 dòng cho gọn.
 
-Nhưng ở ExceptionHandler, trước khi xây dựng cái phản hồi, ta phải xử lý một mớ logic nhùng nhằng:
-
-Lôi cái Enum ra (e.getErrorCode())
-In log cảnh báo màu đỏ ra màn hình (log.warn(...))
-Dùng toán tử 3 ngôi kiểm tra xem nên xài câu thông báo tùy biến hay thông báo mặc định (String message = ... ? ... : ...)
-Sau khi xử lý xong đống logic lằng nhằng đó, việc "đóng gói" nó vào một cái hộp ApiResponse tĩnh lặng riêng biệt,
-* rồi mới bưng cái hộp đó đem đi trả (return) sẽ giúp đoạn code trông thoáng mắt, rành mạch và dễ hiểu hơn một khối
-* code lồng ghép chằng chịt vào nhau.
+            Nhưng ở ExceptionHandler, trước khi xây dựng cái phản hồi, ta phải xử lý một mớ logic nhùng nhằng:
+                Lôi cái Enum ra (e.getErrorCode())
+                In log cảnh báo màu đỏ ra màn hình (log.warn(...))
+                Dùng toán tử 3 ngôi kiểm tra xem nên xài câu thông báo tùy biến hay thông báo mặc định (String message = ... ? ... : ...)
+                Sau khi xử lý xong đống logic lằng nhằng đó, việc "đóng gói" nó vào một cái hộp ApiResponse tĩnh lặng riêng biệt,rồi mới bưng cái hộp đó
+                đem đi trả (return) sẽ giúp đoạn code trông thoáng mắt, rành mạch và dễ hiểu hơn một khối
+                code lồng ghép chằng chịt vào nhau.
 */
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .status(errorCode.getStatusCode())
@@ -96,6 +162,7 @@ Sau khi xử lý xong đống logic lằng nhằng đó, việc "đóng gói" n�
 
         return ResponseEntity.status(errorCode.getStatusCode()).body(response);
     }
+
 
     /**
      * BẮT LỖI VALIDATION DO NGƯỜI DÙNG NHẬP SAI (MethodArgumentNotValidException)

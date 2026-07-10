@@ -16,5 +16,6 @@ import lombok.NoArgsConstructor;
 public class TokenResponse {
     private String accessToken;   // Thẻ bài đi qua cổng
     private String refreshToken;  // Thẻ gia hạn khi thẻ bài hết hạn
+    @Builder.Default
     private String tokenType = "Bearer"; // Loại token chuẩn
 }

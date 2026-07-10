@@ -38,13 +38,13 @@ public class AuthService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     
-    // PasswordEncoder dùng để băm (Hash) mật khẩu bằng thuật toán BCrypt. Tuyệt đối không lưu mật khẩu dạng Text-thô.
+    // PasswordEncoder dùng để băm (Hash) mật khẩu bằng thuật toán Argon2. Tuyệt đối không lưu mật khẩu dạng text thô.
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
     private final RefreshTokenRepository refreshTokenRepository;
 
     // Lấy thời gian sống của Refresh Token từ file cấu hình application.yml
-    @Value("${jwt.refreshExpiration}")
+    @Value("${jwt.refresh-expiration}")
     private long refreshTokenDurationMs;
 
     /**
@@ -64,7 +64,7 @@ public class AuthService {
         user.setEmail(request.getEmail());
         
         // BƯỚC 3: MÃ HÓA MẬT KHẨU (Bắt buộc). 
-        // BCrypt sẽ tự động sinh ra một chuỗi "Muối" (Salt) ngẫu nhiên trộn vào mật khẩu.
+        // Argon2 sẽ tự động sinh ra một chuỗi "Muối" (Salt) ngẫu nhiên trộn vào mật khẩu.
         // Dù 2 user có cùng mật khẩu "123456", chuỗi hash trong DB vẫn hoàn toàn khác nhau.
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setFullName(request.getFullName());
@@ -85,7 +85,7 @@ public class AuthService {
      */
     @Transactional // Bắt buộc phải có vì bên dưới ta có thao tác XÓA (Revoke) các Refresh Token cũ trong DB.
     public TokenResponse login(LoginRequest request) {
-        // BƯỚC 1: Spring Security tự động kiểm tra xem Email có tồn tại không, và Mật khẩu có khớp với chuỗi BCrypt trong DB không.
+        // BƯỚC 1: Spring Security tự động kiểm tra xem Email có tồn tại không, và Mật khẩu có khớp với chuỗi Argon2 trong DB không.
         // Nếu sai, nó sẽ tự động văng lỗi BadCredentialsException (Đã được bắt ở GlobalExceptionHandler).
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())

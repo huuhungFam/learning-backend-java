@@ -13,9 +13,8 @@ spring:
   jpa:
     hibernate:
       # LƯU Ý KINH ĐIỂN VỀ DDL-AUTO:
-      # - Mới đi làm thực tập, mọi người hay set là update (Tự động sinh bảng). Tuy nhiên nó rất ngu, dễ làm hỏng cấu trúc DB.
-      # - Đi làm dự án thật (Production): LUÔN LUÔN set là alidate hoặc 
-one. 
+      # - Mới đi làm thực tập, mọi người hay set là `update` (Tự động sinh bảng). Tuy nhiên nó rất ngu, dễ làm hỏng cấu trúc DB.
+      # - Đi làm dự án thật (Production): LUÔN LUÔN set là `validate` hoặc `none`. 
       # Nghĩa là: Hibernate không được quyền đụng chạm vào việc sinh bảng. Nó chỉ được quyền "Kiểm tra" xem DB đã có bảng chưa.
       # Việc sinh bảng đã có Flyway lo liệu.
       ddl-auto: validate

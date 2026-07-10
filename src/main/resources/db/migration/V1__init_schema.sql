@@ -41,6 +41,7 @@ CREATE TABLE categories (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT,
+    active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by VARCHAR(100),
@@ -66,14 +67,17 @@ CREATE TABLE products (
 -- Tạo bảng customers
 CREATE TABLE customers (
     id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
-    phone_number VARCHAR(20),
+    phone VARCHAR(20) NOT NULL UNIQUE,
     address TEXT,
+    active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by VARCHAR(100),
-    updated_by VARCHAR(100)
+    updated_by VARCHAR(100),
+    CONSTRAINT fk_customers_user FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 -- Tạo bảng orders
@@ -82,7 +86,8 @@ CREATE TABLE orders (
     customer_id BIGINT NOT NULL,
     total_amount DECIMAL(15, 2) NOT NULL,
     status VARCHAR(50) NOT NULL, -- PENDING, PAID, CANCELLED
-    notes TEXT,
+    shipping_address VARCHAR(500) NOT NULL,
+    note VARCHAR(500),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by VARCHAR(100),
@@ -90,13 +95,13 @@ CREATE TABLE orders (
     CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id) REFERENCES customers (id)
 );
 
--- Tạo bảng order_items
-CREATE TABLE order_items (
+-- Tạo bảng order_details
+CREATE TABLE order_details (
     id BIGSERIAL PRIMARY KEY,
     order_id BIGINT NOT NULL,
     product_id BIGINT NOT NULL,
     quantity INTEGER NOT NULL,
-    price DECIMAL(15, 2) NOT NULL, -- Lưu giá tại thời điểm mua
-    CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE,
-    CONSTRAINT fk_order_items_product FOREIGN KEY (product_id) REFERENCES products (id)
+    unit_price DECIMAL(15, 2) NOT NULL, -- Lưu giá tại thời điểm mua
+    CONSTRAINT fk_order_details_order FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE,
+    CONSTRAINT fk_order_details_product FOREIGN KEY (product_id) REFERENCES products (id)
 );

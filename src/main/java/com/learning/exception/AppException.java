@@ -24,7 +24,8 @@ public class AppException extends RuntimeException {
     private final ErrorCode errorCode;
     private final String customMessage;
 
-    // Cách gọi 1: Chỉ quăng mã lỗi gốc. Ví dụ: throw new AppException(ErrorCode.USER_NOT_FOUND)
+    // Cách gọi 1: Chỉ quăng mã lỗi gốc.
+    // Ví dụ: throw new AppException(ErrorCode.USER_NOT_FOUND)
     public AppException(ErrorCode errorCode) {
         super(errorCode.getMessage());
         this.errorCode = errorCode;

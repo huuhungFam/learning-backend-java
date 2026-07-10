@@ -36,9 +36,9 @@ public class SecurityConfig {
 
     /**
      * BỘ MÃ HÓA MẬT KHẨU (HIỆN ĐẠI HƠN BCRYPT)
-     * Thay vì dùng BCrypt truyền thống, ta dùng Argon2 - thuật toán chiến thắng cuộc thi Password Hashing Competition.
-     * Nó không chỉ chống tấn công Brute-force bằng CPU mà còn chống cả tấn công bằng phần cứng chuyên dụng (GPU/ASIC)
-     * nhờ cơ chế ngốn RAM (Memory-hard).
+     * Dự án chọn Argon2 để học hướng password hashing hiện đại.
+     * Argon2 có cơ chế memory-hard: ngoài CPU, quá trình dò mật khẩu còn cần nhiều bộ nhớ hơn,
+     * làm brute-force bằng phần cứng trở nên tốn kém hơn.
      */
     @Bean
     public PasswordEncoder passwordEncoder() {

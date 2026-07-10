@@ -19,8 +19,7 @@ public interface CategoryMapper {
 
     /**
      * Hàm dùng riêng cho việc UPDATE.
-     * @MappingTarget: Báo cho MapStruct biết "Đừng có tạo ra Entity mới, hãy đắp đè dữ liệu từ 
-equest vào cái entity cũ có sẵn này".
+     * @MappingTarget: Báo cho MapStruct biết "Đừng có tạo ra Entity mới, hãy đắp đè dữ liệu từ `request` vào cái `entity` cũ có sẵn này".
      */
-    void updateEntityFromRequest(CategoryRequest request, @MappingTarget Category entity);
+    void updateEntity(@MappingTarget Category entity, CategoryRequest request);
 }

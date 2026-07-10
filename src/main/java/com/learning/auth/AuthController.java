@@ -1,7 +1,6 @@
 package com.learning.auth;
 
 import com.learning.common.dto.ApiResponse;
-import com.learning.token.RefreshTokenRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -27,11 +26,11 @@ public class AuthController {
      * POST /api/v1/auth/register
      */
     @PostMapping("/register")
-    public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<AuthResponse>builder()
+    public ResponseEntity<ApiResponse<Void>> register(@Valid @RequestBody RegisterRequest request) {
+        authService.register(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.<Void>builder()
                 .status(HttpStatus.CREATED.value())
                 .message("Đăng ký tài khoản thành công")
-                .data(authService.register(request))
                 .build());
     }
 
@@ -40,8 +39,8 @@ public class AuthController {
      * POST /api/v1/auth/login
      */
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest request) {
-        return ResponseEntity.ok(ApiResponse.<AuthResponse>builder()
+    public ResponseEntity<ApiResponse<TokenResponse>> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(ApiResponse.<TokenResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Đăng nhập thành công")
                 .data(authService.login(request))
@@ -55,8 +54,8 @@ public class AuthController {
      * để đổi lấy cái Access Token mới mà không bắt họ phải gõ lại mật khẩu. Cực kỳ an toàn!
      */
     @PostMapping("/refresh")
-    public ResponseEntity<ApiResponse<AuthResponse>> refreshToken(@Valid @RequestBody RefreshTokenRequest request) {
-        return ResponseEntity.ok(ApiResponse.<AuthResponse>builder()
+    public ResponseEntity<ApiResponse<TokenResponse>> refreshToken(@Valid @RequestBody TokenRefreshRequest request) {
+        return ResponseEntity.ok(ApiResponse.<TokenResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Cấp lại token thành công")
                 .data(authService.refreshToken(request))

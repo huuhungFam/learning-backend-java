@@ -1,6 +1,6 @@
 # Mini Order Management - Spring Boot Learning Project
 
-Đây là project backend hoàn chỉnh dùng để học Spring Boot từ cơ bản đến nâng cao thông qua việc xây dựng một hệ thống quản lý đơn hàng thực tế.
+Đây là project backend dùng để học Spring Boot từ con số 0 theo hướng đi làm: đọc code thật, chạy API thật, hiểu vì sao từng tầng tồn tại, và biết cách kiểm chứng bằng test.
 
 ## 1. Mục tiêu và Tech Stack
 - **Ngôn ngữ**: Java 21
@@ -12,20 +12,20 @@
 
 ## 2. Yêu cầu môi trường
 - JDK 21
-- Maven 3.8+
+- Maven Wrapper đã có sẵn trong project (`mvnw`, `mvnw.cmd`), không bắt buộc cài Maven global.
 - Docker & Docker Compose (để chạy PostgreSQL)
 
 ## 3. Cách chạy ứng dụng
 
 **Bước 1: Chạy Database bằng Docker Compose**
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 Lệnh này sẽ khởi động PostgreSQL ở cổng `5432` với user `admin`, mật khẩu `admin_password`, DB `mini_order_db`.
 
 **Bước 2: Chạy Backend**
 ```bash
-mvn spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 Flyway sẽ tự động chạy các script migration trong `src/main/resources/db/migration` để tạo bảng và insert dữ liệu mẫu.
 
@@ -43,11 +43,22 @@ Sau khi ứng dụng chạy thành công ở cổng `8080`, truy cập Swagger U
 
 ## 6. Chạy Test
 ```bash
-mvn test
+.\mvnw.cmd test
 ```
-Hệ thống sử dụng H2 Database (in-memory database) để chạy unit test và integration test.
+Hệ thống hiện có cả unit test và integration test. Integration test bật Spring Context, chạy Flyway trên H2 test database, rồi gọi API login thật bằng MockMvc.
 
-## 7. Lộ trình học đề xuất (Lý thuyết kết hợp Thực hành đọc Code)
+## 7. Mức độ sẵn sàng để học đi làm
+Project này phù hợp để học nền tảng Fresher/Junior: REST API, DTO, validation, JPA, migration, transaction, exception, security, JWT, refresh token, role-based access control, Docker database và automated test.
+
+Những phần nên học thêm sau khi nắm chắc project này:
+- Testcontainers với PostgreSQL thật cho integration test sát production hơn H2.
+- Dockerfile cho chính Spring Boot app và CI bằng GitHub Actions.
+- Actuator, health check, metrics, structured logging.
+- CORS/profile/env var để tách dev, test, production.
+- Optimistic locking hoặc cơ chế chống race condition khi trừ tồn kho.
+- Redis cache, queue như RabbitMQ/Kafka, upload file, email, search/filter nâng cao.
+
+## 8. Lộ trình học đề xuất (Lý thuyết kết hợp Thực hành đọc Code)
 Để không bị ngợp, hãy tuân thủ nguyên tắc "Đi từ ngoài vào trong, đi từ dễ đến khó". 
 
 Toàn bộ lộ trình "7 Ngày Thử Thách" đã được thiết kế cực kỳ chi tiết và khoa học. Mời bạn đọc ngay tại file:

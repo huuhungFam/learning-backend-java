@@ -101,10 +101,10 @@ Cách học tốt nhất thực sự là học lý thuyết đến đâu, soi th
 <h2 id="cau-9">Câu 9: Tôi muốn học mã hóa mật khẩu là argon2 cho chuẩn với dự án thực tế, hiện đại</h2>
 
 **Trả lời:**
-Mình đã nâng cấp toàn bộ dự án để sử dụng mã hóa **Argon2** thay cho BCrypt cũ kỹ! Argon2 chính là chuẩn mực thực tế hiện nay (đạt giải nhất cuộc thi Password Hashing Competition toàn cầu).
+Mình đã nâng cấp toàn bộ dự án để sử dụng mã hóa **Argon2**. BCrypt vẫn gặp nhiều trong dự án thực tế, nhưng Argon2 là lựa chọn hiện đại hơn để bạn học thêm về password hashing có yếu tố memory-hard.
 Để thực hiện nâng cấp này, mình đã làm 3 việc:
 1. Thêm thư viện ouncycastle (vào pom.xml).
-2. Đổi Bộ Mã Hóa trong SecurityConfig.java thành Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8(). Khác với BCrypt chỉ ngốn CPU, Argon2 vừa ngốn CPU vừa ngốn rất nhiều RAM (Memory-hard), khiến hacker dùng Card đồ họa (GPU/ASIC) dò pass cũng phải bó tay.
+2. Đổi Bộ Mã Hóa trong SecurityConfig.java thành Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8(). Argon2 vừa tốn CPU vừa cần bộ nhớ (memory-hard), nên chi phí dò mật khẩu bằng phần cứng cao hơn.
 3. Cập nhật lại Mật khẩu mẫu trong file DB migration (V2__insert_data.sql). Băm lại toàn bộ password mẫu (Admin@123, Staff@123...) bằng chuẩn Argon2 mới (có dạng $argon2id=19...) để đảm bảo dự án chạy lên đăng nhập vẫn trơn tru.
 
 ---
@@ -114,7 +114,7 @@ Mình đã nâng cấp toàn bộ dự án để sử dụng mã hóa **Argon2**
 **Trả lời:**
 Dự án này sử dụng kết hợp **2 loại Database** cho 2 mục đích khác nhau:
 1. **PostgreSQL (Cho môi trường chạy thật - Runtime):** Đây là Database chính thức. Dự án có sẵn file docker-compose.yml, chỉ cần gõ lệnh là nó kéo PostgreSQL xịn về chạy ngầm. Hệ thống còn dùng thêm công cụ **Flyway** để tự động tạo các bảng và chèn sẵn dữ liệu mẫu.
-2. **H2 Database (Cho môi trường kiểm thử - Testing):** Đây là "Cơ sở dữ liệu trên RAM" (In-memory Database). Khi chạy lệnh test (mvn test), Spring Boot tự động dựng H2 trên RAM, tạo bảng test, test xong thì hệ thống tắt và Database cũng bốc hơi hoàn toàn không để lại rác trên DB PostgreSQL thật.
+2. **H2 Database (Cho môi trường kiểm thử - Testing):** Đây là "Cơ sở dữ liệu trên RAM" (In-memory Database). Khi chạy lệnh test (`.\mvnw.cmd test` trên Windows), Spring Boot tự động dựng H2 trên RAM, tạo bảng test, test xong thì hệ thống tắt và Database cũng bốc hơi hoàn toàn không để lại rác trên DB PostgreSQL thật.
 
 ---
 
@@ -242,4 +242,3 @@ Khi cập nhật, có 2 trường hợp:
 - **Thư mục 	oken (Dữ liệu/Entity):** Đại diện trực tiếp cho cái bảng 
 efresh_tokens lưu dưới Database. Nó chứa Entity và Repository để Query DB.
 Phân chia như vậy giúp "Clean Code". Nếu sau này tính năng User muốn bấm nút "Xóa tất cả Token đăng nhập trên các thiết bị", nó chỉ việc chọc thẳng vào gói 	oken để ra lệnh cho DB, không cần đụng gì đến cái đống logic xác thực loằng ngoằng trong gói uth.
-

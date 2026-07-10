@@ -66,6 +66,18 @@ public enum ErrorCode {
     private final String code;    // Mã lỗi nội bộ (Ví dụ: AUTH_1002) giúp Frontend đa ngôn ngữ (i18n)
     private final String message; // Câu thông báo mặc định bằng tiếng Việt để đọc hiểu nhanh
 
+    /**
+     * TẠI SAO ENUM LẠI CẦN CONSTRUCTOR NÀY (ALL ARGUMENTS CONSTRUCTOR)?
+     * - Bản chất Enum trong Java là một Class đặc biệt.
+     * - Mỗi khi ta khai báo `USER_NOT_FOUND(404, "AUTH_1001", "...")` ở phía trên, bản chất là ta đang tạo ra một ĐỐI TƯỢNG (Instance)
+     *   và truyền 3 giá trị đó vào Constructor.
+     * - Nếu không có Constructor này, Java sẽ báo lỗi vì nó không biết cách gán số 404 vào biến `statusCode`,
+     *   gán chữ "AUTH_1001" vào biến `code`, v.v.
+     * 
+     * Lưu ý: Constructor của Enum luôn luôn là `private` (kể cả khi bạn không ghi chữ private).
+     * Lý do là vì Java không cho phép ai "đẻ" thêm hằng số Enum bằng lệnh `new ErrorCode(...)` ở bên ngoài.
+     * Tất cả các giá trị (hằng số) phải được định nghĩa cứng ở trên cùng của file này.
+     */
     ErrorCode(int statusCode, String code, String message) {
         this.statusCode = statusCode;
         this.code = code;

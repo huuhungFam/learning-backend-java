@@ -24,11 +24,11 @@ public class JwtTokenProvider {
     // Đây là "Con dấu mộc đỏ" của Nhà máy. Chỉ có server mới biết chuỗi này.
     // Nếu hacker lấy được thẻ JWT về tự sửa thành "quyền Admin", hacker không thể có con dấu này để đóng lại, 
     // nên mang lên Server soi sẽ bị phát hiện ngay lập tức là thẻ fake.
-    @Value("")
+    @Value("${jwt.secret}")
     private String jwtSecret;
 
     // JWT (Access Token) chỉ nên sống 15-30 phút để nếu bị trộm cũng ít rủi ro. 
-    @Value("")
+    @Value("${jwt.expiration}")
     private long jwtExpirationInMs;
 
     /**

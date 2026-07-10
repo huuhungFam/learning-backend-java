@@ -9,12 +9,12 @@ import org.mapstruct.ReportingPolicy;
  * 
  * Câu hỏi thường gặp: "Tại sao interface không có ruột mà vẫn xài được hàm toResponse()?"
  * Trả lời: Nhờ thư viện MapStruct! Khi bạn nhấn nút Build (Biên dịch) project, MapStruct sẽ đọc cái interface này 
- * và TỰ ĐỘNG SINH RA một class có tên là OrderMapperImpl.java nằm lẩn khuất trong thư mục 	arget/generated-sources.
- * Spring Boot sẽ lấy cái class tự sinh đó để chạy. Bạn không cần phải code bằng tay từng dòng dto.setId(entity.getId()) nữa.
+ * và TỰ ĐỘNG SINH RA một class có tên là `OrderMapperImpl.java` nằm lẩn khuất trong thư mục `target/generated-sources`.
+ * Spring Boot sẽ lấy cái class tự sinh đó để chạy. Bạn không cần phải code bằng tay từng dòng `dto.setId(entity.getId())` nữa.
  * 
  * Ý nghĩa của các thuộc tính:
  * - componentModel = "spring": Ra lệnh cho MapStruct biến class tự sinh thành một @Component của Spring, 
- *   nhờ đó ta mới có thể dùng @RequiredArgsConstructor để Inject nó vào Service.
+ *   nhờ đó ta mới có thể dùng `@RequiredArgsConstructor` để Inject nó vào Service.
  * - unmappedTargetPolicy = ReportingPolicy.IGNORE: Báo cho MapStruct lờ đi (không báo lỗi đỏ) 
  *   nếu như DTO có ít trường hơn hoặc nhiều trường hơn Entity.
  */
@@ -23,8 +23,8 @@ public interface OrderMapper {
 
     /**
      * @Mapping: Dùng để giải quyết sự "Lệch pha".
-     * Ví dụ: Trong Entity Order không có chữ customerName, nó chỉ chứa một Object Customer.
-     * Ta phải chỉ cho MapStruct biết: "Ê, múc cái ullName nằm bên trong thằng customer đắp vào cái customerName của DTO nhé!".
+     * Ví dụ: Trong Entity Order không có chữ `customerName`, nó chỉ chứa một Object `Customer`.
+     * Ta phải chỉ cho MapStruct biết: "Ê, múc cái `fullName` nằm bên trong thằng `customer` đắp vào cái `customerName` của DTO nhé!".
      */
     @Mapping(target = "customerId", source = "customer.id")
     @Mapping(target = "customerName", source = "customer.fullName")

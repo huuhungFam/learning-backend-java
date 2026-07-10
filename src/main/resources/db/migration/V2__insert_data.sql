@@ -31,6 +31,6 @@ INSERT INTO products (category_id, name, description, price, stock_quantity, act
 ((SELECT id FROM categories WHERE name = 'Clothing'), 'T-Shirt Basic', 'Áo thun cotton nam', 15.00, 200, true);
 
 -- Insert Customers
-INSERT INTO customers (full_name, email, phone_number, address) VALUES 
+INSERT INTO customers (full_name, email, phone, address) VALUES 
 ('Nguyen Van A', 'nguyenvana@example.com', '0123456789', 'Hanoi, Vietnam'),
 ('Tran Thi B', 'tranthib@example.com', '0987654321', 'HCM City, Vietnam');
