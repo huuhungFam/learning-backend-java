@@ -64,4 +64,7 @@ Những phần nên học thêm sau khi nắm chắc project này:
 Toàn bộ lộ trình "7 Ngày Thử Thách" đã được thiết kế cực kỳ chi tiết và khoa học. Mời bạn đọc ngay tại file:
 👉 **[docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md)**
 
+Nếu bạn muốn tự làm một project mới từ đầu, hãy đọc thêm:
+👉 **[docs/PROJECT_BUILD_ORDER.md](docs/PROJECT_BUILD_ORDER.md)**
+
 Trong tài liệu trên, bạn sẽ được trang bị các khái niệm cốt lõi (DTO, @Transactional) trước khi trực tiếp mở từng file Java lên đọc (tất cả các file cốt lõi đều đã được comment giải thích chi tiết bằng tiếng Việt).

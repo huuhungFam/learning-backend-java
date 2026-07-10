@@ -15,7 +15,8 @@ import java.util.List;
  * Chịu trách nhiệm nhận HTTP Request từ người dùng (Frontend/Postman), kiểm tra sơ bộ, 
  * giao cho Service làm việc nặng, và gói kết quả thành HTTP Response trả về.
  * 
- * @RestController: Đánh dấu class này là Controller chuyên trả về cục dữ liệu JSON (thay vì trả về giao diện HTML như @Controller cũ).
+ * @RestController: Đánh dấu class này là Controller chuyên trả về cục dữ liệu JSON (thay vì trả về giao diện HTML
+ * như @Controller cũ).
  * @RequestMapping("/api/v1/categories"): Cấu hình đường dẫn gốc cho toàn bộ các hàm bên dưới.
  * @RequiredArgsConstructor: Tự động sinh Constructor (Lombok) để nhúng CategoryService vào.
  */

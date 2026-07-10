@@ -30,6 +30,8 @@ Trước khi nhúng tay vào code, hãy chắc chắn bạn nắm được 3 kh�
 
 Hãy mở IDE (IntelliJ / VS Code) lên và đi theo đúng lộ trình sau, đảm bảo 1 tuần là bạn thông não toàn bộ quy trình làm Backend!
 
+Nếu mục tiêu của bạn là tự làm project mới từ ý tưởng ban đầu, hãy đọc thêm `docs/PROJECT_BUILD_ORDER.md`. File đó giải thích thứ tự: nghĩ yêu cầu -> thiết kế database -> viết API nháp -> code migration -> entity -> repository -> DTO -> mapper -> service -> controller -> test.
+
 ### Ngày 1: Nhìn tổng quan & Cổng kiểm soát rác
 1. Mở `pom.xml`: Xem khai báo các vũ khí (Spring Web, Data JPA, Security, Lombok...).
 2. Mở `application.yml` ở nhánh `src/main/resources`: Xem cấu hình nối DB, khai báo mật khẩu JWT.
