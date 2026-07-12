@@ -44,6 +44,18 @@ public class CategoryController {
     /**
      * Lấy 1 bản ghi cụ thể theo ID. (Ví dụ URL: /api/v1/categories/5)
      * @PathVariable: Lôi con số "5" từ trên đường link URL xuống và nhét vào biến 'Long id'.
+     * Vì là một phần cấu trúc của đường dẫn, nên người dùng gõ URL bắt buộc phải tuân theo đúng thứ tự.
+     * VD:
+     * @GetMapping("/customers/{customerId}/orders/{orderId}")
+     * public ResponseEntity<?> getOrderDetail(
+     *     @PathVariable Long customerId,
+     *     @PathVariable Long orderId
+     * ) { ... }
+     *
+     *
+     *
+     * Với @RequestParam, bạn chỉ cần khai báo tên biến trong Java trùng với chữ trên URL là Spring tự móc nối được,
+     * thứ tự người dùng gõ trên URL nhảy lộn xộn cỡ nào cũng được.
      */
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<CategoryResponse>> getById(@PathVariable Long id) {

@@ -67,4 +67,7 @@ Toàn bộ lộ trình "7 Ngày Thử Thách" đã được thiết kế cực k
 Nếu bạn muốn tự làm một project mới từ đầu, hãy đọc thêm:
 👉 **[docs/PROJECT_BUILD_ORDER.md](docs/PROJECT_BUILD_ORDER.md)**
 
+Nếu bạn muốn hiểu các thư viện như Lombok, MapStruct, Flyway, JJWT, Mockito dùng thế nào, đọc thêm:
+👉 **[docs/LIBRARY_USAGE_GUIDE.md](docs/LIBRARY_USAGE_GUIDE.md)**
+
 Trong tài liệu trên, bạn sẽ được trang bị các khái niệm cốt lõi (DTO, @Transactional) trước khi trực tiếp mở từng file Java lên đọc (tất cả các file cốt lõi đều đã được comment giải thích chi tiết bằng tiếng Việt).

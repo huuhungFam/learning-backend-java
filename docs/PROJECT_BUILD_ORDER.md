@@ -250,7 +250,181 @@ Ví dụ trong project này:
 17. Viết README cách chạy.
 18. Viết roadmap phần còn thiếu.
 
-## 9. Cách biết mình đang code đúng hướng
+## 9. Thứ tự code theo cấu trúc `src` hiện tại
+
+Nếu bạn muốn tự code lại đúng project này từ đầu, hãy đi theo thứ tự dưới đây. Đây là thứ tự thực tế hơn so với việc mở từng package theo bảng chữ cái.
+
+### 9.1. Cấu hình nền
+
+Code và cấu hình phần nền trước để Spring Boot có thể khởi động:
+
+1. `src/main/java/com/learning/MiniOrderManagementApplication.java`
+2. `src/main/resources/application.yml`
+3. `src/main/resources/application-test.yml`
+4. `src/main/resources/db/migration/V1__init_schema.sql`
+5. `src/main/resources/db/migration/V2__insert_data.sql`
+
+Lý do: database schema và cấu hình là nền móng. Nếu Entity viết trước nhưng migration chưa rõ, bạn rất dễ phải sửa tên bảng, tên cột, quan hệ nhiều lần.
+
+### 9.2. Common dùng chung
+
+Sau phần nền, tạo các class dùng chung cho toàn hệ thống:
+
+1. `common/entity/BaseAuditEntity.java`
+2. `common/dto/ApiResponse.java`
+3. `common/dto/PageResponse.java`
+
+Lý do: nhiều Entity cần kế thừa `BaseAuditEntity`, nhiều Controller cần trả `ApiResponse`, các API danh sách cần `PageResponse`.
+
+### 9.3. Exception
+
+Tạo bộ xử lý lỗi sớm để các module sau dùng chung:
+
+1. `exception/ErrorCode.java`
+2. `exception/AppException.java`
+3. `exception/GlobalExceptionHandler.java`
+
+Lý do: khi code Service, bạn sẽ liên tục cần `throw new AppException(ErrorCode...)`. Nếu exception làm sau, các Service sẽ dễ bị hardcode lỗi lung tung.
+
+### 9.4. Config
+
+Code các config không phụ thuộc sâu trước:
+
+1. `config/AuditConfig.java`
+2. `config/OpenApiConfig.java`
+
+Riêng `config/SecurityConfig.java` nên để sau khi đã có `user`, `security`, `auth` cơ bản, vì nó cần `JwtAuthenticationFilter`, `JwtAuthenticationEntryPoint`, `PasswordEncoder` và luật phân quyền.
+
+### 9.5. User và Role
+
+Code user/role trước auth:
+
+1. `user/Role.java`
+2. `user/User.java`
+3. `user/RoleRepository.java`
+4. `user/UserRepository.java`
+
+Lý do: đăng nhập, phân quyền, refresh token đều cần biết user là ai và user có role gì.
+
+### 9.6. Module đơn giản nhất: Category
+
+Đây là module CRUD dễ nhất, nên code trước để làm mẫu cho các module sau:
+
+1. `category/Category.java`
+2. `category/CategoryRepository.java`
+3. `category/CategoryRequest.java`
+4. `category/CategoryResponse.java`
+5. `category/CategoryMapper.java`
+6. `category/CategoryService.java`
+7. `category/CategoryController.java`
+
+Lý do: `Category` ít phụ thuộc module khác. Học module này sẽ hiểu công thức CRUD chuẩn: Entity -> Repository -> DTO -> Mapper -> Service -> Controller.
+
+### 9.7. Product
+
+Code `Product` sau `Category`, vì mỗi product cần thuộc một category:
+
+1. `product/Product.java`
+2. `product/ProductRepository.java`
+3. `product/ProductRequest.java`
+4. `product/ProductResponse.java`
+5. `product/ProductMapper.java`
+6. `product/ProductService.java`
+7. `product/ProductController.java`
+
+Điểm cần chú ý khi học: `Product` bắt đầu có quan hệ `@ManyToOne`, phân trang, sort, và xử lý khóa ngoại `categoryId`.
+
+### 9.8. Customer
+
+Code customer trước order:
+
+1. `customer/Customer.java`
+2. `customer/CustomerRepository.java`
+3. `customer/CustomerRequest.java`
+4. `customer/CustomerResponse.java`
+5. `customer/CustomerMapper.java`
+6. `customer/CustomerService.java`
+7. `customer/CustomerController.java`
+
+Lý do: một đơn hàng phải thuộc về một khách hàng. Nếu chưa có `Customer`, `Order` sẽ không có điểm neo nghiệp vụ.
+
+### 9.9. Order
+
+Code order sau `Product` và `Customer`, vì đây là module nghiệp vụ phức tạp nhất:
+
+1. `order/OrderStatus.java`
+2. `order/Order.java`
+3. `order/OrderDetail.java`
+4. `order/OrderRepository.java`
+5. `order/OrderDetailRequest.java`
+6. `order/OrderRequest.java`
+7. `order/OrderDetailResponse.java`
+8. `order/OrderResponse.java`
+9. `order/OrderMapper.java`
+10. `order/OrderService.java`
+11. `order/OrderController.java`
+
+Điểm cần chú ý khi học:
+
+- `Order` có quan hệ với `Customer`.
+- `OrderDetail` có quan hệ với `Order` và `Product`.
+- `OrderService.create()` là nơi thấy rõ `@Transactional`.
+- `unitPrice` phải lưu giá tại thời điểm mua, không phụ thuộc giá hiện tại của product.
+- Khi tạo order phải kiểm tra tồn kho, trừ kho, tính tổng tiền và lưu chi tiết đơn trong cùng một transaction.
+
+### 9.10. Token, Security và Auth
+
+Sau khi đã có `User`, `Role`, hãy code phần đăng nhập và bảo mật:
+
+1. `token/RefreshToken.java`
+2. `token/RefreshTokenRepository.java`
+3. `security/CustomUserDetails.java`
+4. `security/CustomUserDetailsService.java`
+5. `security/JwtTokenProvider.java`
+6. `security/JwtAuthenticationFilter.java`
+7. `security/JwtAuthenticationEntryPoint.java`
+8. `config/SecurityConfig.java`
+9. `auth/RegisterRequest.java`
+10. `auth/LoginRequest.java`
+11. `auth/TokenRefreshRequest.java`
+12. `auth/TokenResponse.java`
+13. `auth/AuthService.java`
+14. `auth/AuthController.java`
+
+Lý do: auth không đứng một mình. Nó cần user repository để tìm tài khoản, role để phân quyền, token repository để lưu refresh token, security filter để xác thực request.
+
+### 9.11. Công thức nhớ nhanh theo project này
+
+Nếu chỉ cần nhớ một dòng, hãy nhớ:
+
+```text
+resources/migration
+-> common
+-> exception
+-> config nền
+-> user/role
+-> category
+-> product
+-> customer
+-> order
+-> token/security/auth
+-> test
+```
+
+Với từng module CRUD, luôn giữ công thức:
+
+```text
+Entity
+-> Repository
+-> Request DTO
+-> Response DTO
+-> Mapper
+-> Service
+-> Controller
+-> Test
+```
+
+## 10. Cách biết mình đang code đúng hướng
 
 Bạn đang đi đúng hướng nếu:
 
@@ -271,7 +445,7 @@ Bạn đang đi sai hướng nếu:
 - Không có test nào chạy qua được.
 - Không biết nên code class nào trước class nào sau.
 
-## 10. Bài tập tự làm
+## 11. Bài tập tự làm
 
 Sau khi học project này, hãy tự thêm module `Coupon` hoặc `Supplier` theo đúng thứ tự:
 

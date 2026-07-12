@@ -9,6 +9,14 @@ import org.mapstruct.ReportingPolicy;
  * Sử dụng MapStruct để tự động hóa việc copy dữ liệu qua lại giữa Entity và DTO.
  *
  *
+ * request mà frontend send lên dựa vào requestDTO. Thì nó sẽ gửi đủ các trường thì cập nhật theo phương thức PUT.
+ * Nên chúng ra không cần dùng NullValuePropertyMappingStrategy.IGNORE
+ *
+ * Nhưng nếu request gửi lên mà chỉ có 1 2 trường, cập nhật theo kiểu PATCH thì phải thêm dùng
+ * NullValuePropertyMappingStrategy.IGNORE và khi này phải tạo thêm 1 requestPatchDTO cho PATCH riêng nữa.
+ * Vì DTO sẽ có Validation @NotBlank thì sẽ bị báo lỗi. Nên tạo 1 lớp y chang mà không có Validation nên có thể truyền
+ * bất kỳ trường nào muốn thôi.
+ *
  * Mặc định (nullValuePropertyMappingStrategy = SET_TO_NULL)
  * Nếu request: Ghi đè bằng null    Dữ liệu cũ bị mất
  *
@@ -17,6 +25,10 @@ import org.mapstruct.ReportingPolicy;
         field có giá trị → cập nhật
         field null → bỏ qua
  */
+
+
+//unmappedTargetPolicy = ReportingPolicy.IGNORE là mình map từ Entity sang DTO thì sẽ có 1 số trường ẩn đi thì
+// khi chuyển sẽ có warning nên tắt nó bằng lệnh trên
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface CategoryMapper {
 

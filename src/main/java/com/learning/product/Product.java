@@ -40,7 +40,7 @@ public class Product extends BaseAuditEntity {
     /**
      * @ManyToOne: Nhiều Sản phẩm có thể thuộc 1 Danh mục (N-1).
      * 
-     * LỖI KINH ĐIỂN CỦA NEWBIE: Quên thêm etch = FetchType.LAZY
+     * LỖI KINH ĐIỂN CỦA NEWBIE: Quên thêm fetch = FetchType.LAZY
      * - Nếu không có chữ LAZY, mặc định của @ManyToOne là EAGER.
      * - EAGER nghĩa là: Mỗi khi bạn chọc vào DB để lấy 1 Sản phẩm, Hibernate sẽ "tài lanh" đi lấy 
      *   luôn cả cục Danh mục của nó lên (dù bạn không hề xài tới). Gây chậm hệ thống trầm trọng (Lỗi N+1 query).

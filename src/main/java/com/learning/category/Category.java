@@ -48,6 +48,43 @@ không móc nối vòng vèo với Database, nên bạn THOẢI MÁI dùng @Data
     -Đối với các file Entity (Order.java, Product.java...): TẤT YẾU phải dùng @Getter, @Setter tách rời. Cấm tuyệt đối @Data,
 @ToString hay @EqualsAndHashCode.
 */
+
+
+/*
+### 1. `@AllArgsConstructor` (Tạo Constructor cho TẤT CẢ các biến)
+Toàn bộ các biến có trong Class của bạn (bất kể là biến thường hay biến `final`) và gom lại tạo thành một cái
+Constructor siêu to khổng lồ.
+👉 **Dùng khi nào?** Thường dùng ở các file **Entity** hoặc **DTO**, khi bạn muốn dễ dàng tạo nhanh một đối tượng và
+truyền vào cục dữ liệu khổng lồ cùng một lúc.
+
+
+### 2. `@RequiredArgsConstructor` (Tạo Constructor ĐẶC BIỆT)
+
+Thằng này kén chọn hơn rất nhiều. Nó KHÔNG lấy tất cả. Nó **chỉ tạo Constructor cho những biến nào BẮT BUỘC phải có (Required)**.
+Vậy trong Java, biến nào là biến "Bắt buộc"? Đó là những biến có chữ final (hoặc được gắn mác `@NonNull`).
+Bất cứ biến nào không có chữ `final`, nó lờ đi luôn.
+
+**Ví dụ:**
+```java
+@RequiredArgsConstructor
+public class User {
+    private Long id;             // Biến thường (Bỏ qua)
+    private String username;     // Biến thường (Bỏ qua)
+    private final String role;   // Có chữ final (Lụm!)
+}
+```
+Lombok sẽ sinh ra đoạn code:
+```java
+// Chỉ tạo Constructor cho biến final
+public User(String role) {
+    this.role = role;
+}
+```
+
+👉 **Dùng khi nào?** Đây là **Tiêu chuẩn công nghiệp (Best Practice) trong Spring Boot** dùng để Tiêm Phụ Thuộc
+(Dependency Injection).
+
+* */
 @Entity
 @Table(name = "categories")
 @Getter

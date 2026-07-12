@@ -35,6 +35,19 @@ public class Order extends BaseAuditEntity {
     @Column(nullable = false)
     private BigDecimal totalAmount;
 
+    /**
+     * @Enumerated(EnumType.STRING): Bắt buộc Hibernate lưu CHỮ (Ví dụ: "PENDING") xuống Database
+     * thay vì lưu SỐ THỨ TỰ (0, 1, 2) theo mặc định, nếu không set EnumType.STRING.
+     * BÀI HỌC XƯƠNG MÁU: Nếu không có chữ này, Hibernate ngầm định lưu bằng số (ORDINAL). 
+     * Sau này lỡ có Dev nào chèn thêm trạng thái "DRAFT" lên đầu file Enum, toàn bộ số thứ tự sẽ bị lệch.
+     * Số 0 dưới Database thay vì là PENDING nay bị dịch sai thành DRAFT -> Hỏng toàn bộ DB.
+     * => Đã dùng Enum trong JPA là BẮT BUỘC phải đi kèm với EnumType.STRING.
+     *
+     * Frontend set trạng thái (vd PENDING) xuống Backend thì Backend nó dò thấy biến có kiểu là OrderStatus thì có bay
+     * vào class Enum đó nó set thằng cùng giá trị lấy ra được OrderStatus.PENDING
+     * Backend lưu xuống db nếu không có .STRING thì nó sẽ lưu xuống thứ từ 0,1,2... theo thứ tự của chữ đó trong Enum.
+     * thêm .STRING vào để lưu xuống db chuỗi String đó.
+     */
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private OrderStatus status;
@@ -55,6 +68,10 @@ public class Order extends BaseAuditEntity {
      * 
      * orphanRemoval = true: Nếu ta vứt 1 cái OrderDetail ra khỏi List này, Hibernate sẽ tự hiểu và DELETE dòng đó dưới Database.
      */
+
+    //DB đã có quan hệ 1-N, khóa ngoại nằm ở bảng bên N, thì trong JPA chỉ cần map bên N bằng @ManyToOne là đủ.
+    // Bên 1 chỉ thêm @OneToMany nếu mình thật sự cần truy cập danh sách con từ cha. Là nếu muốn lấy danh sách
+    // orderdetails ở phía Order. Tức là giữ khóa ngoại để đọc ngược lại.
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderDetail> orderDetails = new ArrayList<>();
 
