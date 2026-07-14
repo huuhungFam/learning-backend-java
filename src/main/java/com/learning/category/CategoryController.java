@@ -16,7 +16,7 @@ import java.util.List;
  * giao cho Service làm việc nặng, và gói kết quả thành HTTP Response trả về.
  * 
  * @RestController: Đánh dấu class này là Controller chuyên trả về cục dữ liệu JSON (thay vì trả về giao diện HTML
- * như @Controller cũ).
+                    như @Controller cũ).
  * @RequestMapping("/api/v1/categories"): Cấu hình đường dẫn gốc cho toàn bộ các hàm bên dưới.
  * @RequiredArgsConstructor: Tự động sinh Constructor (Lombok) để nhúng CategoryService vào.
  */
@@ -54,7 +54,7 @@ public class CategoryController {
      *
      *
      *
-     * Với @RequestParam, bạn chỉ cần khai báo tên biến trong Java trùng với chữ trên URL là Spring tự móc nối được,
+     * @RequestParam bạn chỉ cần khai báo tên biến trong Java trùng với chữ trên URL là Spring tự móc nối được,
      * thứ tự người dùng gõ trên URL nhảy lộn xộn cỡ nào cũng được.
      */
     @GetMapping("/{id}")

@@ -34,7 +34,7 @@ public class ProductService {
      * Tại sao không trả về List<Product>?
      * Hãy tưởng tượng Shopee có 100 triệu sản phẩm. Nếu bạn gọi hàm .findAll() và trả về List, 
      * RAM của Server sẽ nổ tung, và máy điện thoại của khách sẽ bị đơ vì nhận 1 cục Data quá lớn.
-     * Giải pháp: Chia nhỏ ra từng "Trang", mỗi trang 10-20 sản phẩm.
+     * Giải pháp: Chia nhỏ ra từng "Trang", mỗi trang 10-20 sản phẩm. DB chỉ lấy đúng số lượng cần lấy.
      */
     public PageResponse<ProductResponse> getAll(int page, int size, String sortDir, String sortField) {
         // BƯỚC 1: Xây dựng tiêu chí SẮP XẾP (Giá tăng dần, Tên A-Z, Ngày mới nhất...)

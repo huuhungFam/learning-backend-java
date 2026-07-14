@@ -37,7 +37,7 @@ public class Order extends BaseAuditEntity {
 
     /**
      * @Enumerated(EnumType.STRING): Bắt buộc Hibernate lưu CHỮ (Ví dụ: "PENDING") xuống Database
-     * thay vì lưu SỐ THỨ TỰ (0, 1, 2) theo mặc định, nếu không set EnumType.STRING.
+                                     thay vì lưu SỐ THỨ TỰ (0, 1, 2) theo mặc định, nếu không set EnumType.STRING.
      * BÀI HỌC XƯƠNG MÁU: Nếu không có chữ này, Hibernate ngầm định lưu bằng số (ORDINAL). 
      * Sau này lỡ có Dev nào chèn thêm trạng thái "DRAFT" lên đầu file Enum, toàn bộ số thứ tự sẽ bị lệch.
      * Số 0 dưới Database thay vì là PENDING nay bị dịch sai thành DRAFT -> Hỏng toàn bộ DB.

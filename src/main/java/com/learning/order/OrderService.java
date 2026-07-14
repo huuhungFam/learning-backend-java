@@ -100,7 +100,8 @@ public class OrderService {
         for (OrderDetailRequest itemReq : request.getItems()) {
             // 3.1: Lấy thông tin Sản phẩm thực tế từ Database để kiểm tra
             Product product = productRepository.findById(itemReq.getProductId())
-                    .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND, "Không tìm thấy sản phẩm với id: " + itemReq.getProductId()));
+                    .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND, "Không tìm thấy sản phẩm với id: "
+                            + itemReq.getProductId()));
 
             // 3.2: Kiểm tra trạng thái kinh doanh. (Lỡ khách bỏ vào giỏ hàng từ hôm qua, hôm nay shop ngừng bán thì sao?)
             if (!product.isActive()) {
@@ -109,7 +110,8 @@ public class OrderService {
 
             // 3.3: Kiểm tra Số lượng tồn kho. (Lỡ món hàng đó vừa bị người khác mua hết cách đây 5 giây thì sao?)
             if (product.getStockQuantity() < itemReq.getQuantity()) {
-                throw new AppException(ErrorCode.OUT_OF_STOCK, "Sản phẩm " + product.getName() + " chỉ còn " + product.getStockQuantity() + " chiếc trong kho. Vui lòng giảm số lượng!");
+                throw new AppException(ErrorCode.OUT_OF_STOCK, "Sản phẩm " + product.getName() + " chỉ còn " + product.getStockQuantity()
+                        + " chiếc trong kho. Vui lòng giảm số lượng!");
             }
 
             // 3.4: Trừ kho trực tiếp và Lưu ngay xuống DB
@@ -176,7 +178,8 @@ public class OrderService {
                 Product product = detail.getProduct();
                 // Nếu trong lúc đơn bị hủy, hàng đã được bán hết cho người khác thì không thể khôi phục
                 if (product.getStockQuantity() < detail.getQuantity()) {
-                    throw new AppException(ErrorCode.CANNOT_RESTORE_ORDER, "Không thể khôi phục đơn hàng vì sản phẩm [" + product.getName() + "] không còn đủ số lượng trong kho.");
+                    throw new AppException(ErrorCode.CANNOT_RESTORE_ORDER, "Không thể khôi phục đơn hàng vì sản phẩm ["
+                            + product.getName() + "] không còn đủ số lượng trong kho.");
                 }
                 // Trừ lại kho
                 product.setStockQuantity(product.getStockQuantity() - detail.getQuantity());

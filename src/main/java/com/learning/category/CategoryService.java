@@ -65,7 +65,7 @@ public class CategoryService {
 
     /*
     * Trong Spring Boot và Java nói chung, khi làm việc với Database (JPA/Hibernate), có 3 cách phổ biến nhấtđể cập nhật
-    *  (Update) một đối tượng. Mỗi cách sẽ có ưu/nhược điểm riêng:
+      (Update) một đối tượng. Mỗi cách sẽ có ưu/nhược điểm riêng:
 ### Cách 1: Gán tay thủ công (Manual Setter) - Cách truyền thống nhất
 Đây là cách cơ bản nhất mà ai mới học cũng dùng. Quy trình là: Lấy Entity từ DB lên -> Gán từng trường mới vào -> Lưu lại.
 
@@ -143,6 +143,7 @@ thành `null` làm hỏng Database.
     * */
     @Transactional
     public CategoryResponse update(Long id, CategoryRequest request) {
+        //category = A
         Category category = categoryRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.CATEGORY_NOT_FOUND));
 
@@ -154,7 +155,9 @@ thành `null` làm hỏng Database.
         }
 
         // Cập nhật các trường dữ liệu từ DTO sang Entity
-        categoryMapper.updateEntity(category, request); 
+        // category = B
+        categoryMapper.updateEntity(category, request);
+        // category = C
         category = categoryRepository.save(category);
         return categoryMapper.toResponse(category);
     }

@@ -64,6 +64,10 @@ Những phần nên học thêm sau khi nắm chắc project này:
 Toàn bộ lộ trình "7 Ngày Thử Thách" đã được thiết kế cực kỳ chi tiết và khoa học. Mời bạn đọc ngay tại file:
 👉 **[docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md)**
 
+Nếu bạn muốn học thêm phần Frontend đủ dùng để nối với Backend này, đọc và chạy thư mục:
+👉 **[frontend/README.md](frontend/README.md)**
+👉 **[docs/FRONTEND_LEARNING_GUIDE.md](docs/FRONTEND_LEARNING_GUIDE.md)**
+
 Nếu bạn muốn tự làm một project mới từ đầu, hãy đọc thêm:
 👉 **[docs/PROJECT_BUILD_ORDER.md](docs/PROJECT_BUILD_ORDER.md)**
 

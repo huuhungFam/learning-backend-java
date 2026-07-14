@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 /**
  * Entity lưu trữ Refresh Token của người dùng.
  * Refresh Token dùng để đổi lấy Access Token mới khi Access Token hết hạn, 
- * giúp user không phải nhập mật khẩu liên tục.
+    giúp user không phải nhập mật khẩu liên tục.
  */
 @Entity
 @Table(name = "refresh_tokens")
