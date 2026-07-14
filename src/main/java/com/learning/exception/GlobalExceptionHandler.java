@@ -37,7 +37,7 @@ Bưu kiện này chứa rất nhiều thứ:
     -Tên người nhận (Đường dẫn): Ví dụ /api/v1/orders
     -Phương thức gửi (HTTP Method): Gửi thường (GET) hay gửi hỏa tốc bọc kín (POST).
     -Tem mác, giấy tờ hải quan (Headers): Chứa Token JWT, chứa loại ngôn ngữ trình duyệt đang dùng, loại máy tính
-    đang dùng (User-Agent).
+        đang dùng (User-Agent).
     -Địa chỉ người gửi (IP Address): Để biết ai đang gửi đến.
     -Ruột hàng hóa (Body): Chính là cục JSON { "productId": 1 }.
 Và HttpServletRequest chính là cái Bưu kiện đó khi nó đã nằm gọn trong tay của Server (Java)!
@@ -103,6 +103,9 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AppException.class)
     public ResponseEntity<ApiResponse<Void>> handleAppException(AppException e, HttpServletRequest request) {
         // Lấy bộ từ điển lỗi (ErrorCode) được nhét bên trong AppException.
+        // Line dưới có thể bỏ qua và ở những chỗ khác có thể thay thế bằng e.getErrorCode()....() .
+        // Nhưng khi thêm line dưới giúp tránh lặp lại code dài dòng và khi lưu ra 1 biến tạm thì tối ưu hóa bộ nhớ và đọc code.
+
         /*
         1.Java không cho phép throw một cái Enum
         chữ throw chỉ được phép ném ra một Đối tượng (Object) thuộc họ hàng nhà Exception hoặc Throwable
@@ -157,6 +160,7 @@ public class GlobalExceptionHandler {
                 .status(errorCode.getStatusCode())
                 .message(message)
                 // Ép kiểu String cho code để Frontend lấy đúng định dạng (VD: "AUTH_1001")
+                .code(errorCode.getCode())
                 .data(null) 
                 .build();
 

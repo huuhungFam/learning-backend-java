@@ -19,6 +19,21 @@ Trước khi nhúng tay vào code, hãy chắc chắn bạn nắm được 3 kh�
 - Nếu trừ tiền thành công, nhưng lúc trừ tồn kho thì Database rớt mạng. Khách mất tiền nhưng không nhận được hàng!
 - `@Transactional` là "Bình xịt keo". Nó dán 2 hành động đó lại thành 1 cục duy nhất: "Hoặc là tất cả cùng thành công, hoặc là xé nháp tất cả (Rollback) coi như chưa làm gì cả".
 
+#### @Transactional dùng cho cả:
+*   CREATE: tạo mới user/order/application
+*   UPDATE: sửa profile, đổi trạng thái đơn hàng
+*   DELETE: xóa record
+*   READ + UPDATE: đọc product rồi trừ stock
+*   READ nhiều relation lazy: đôi khi cần transaction để lazy loading còn session
+#### Rule thực tế dễ nhớ
+1. Method Service có ghi DB → `@Transactional`
+2. Method Service chỉ đọc DB → `@Transactional(readOnly = true)` nếu muốn chuẩn
+3. Method chỉ xử lý logic không đụng DB → không cần
+4. Một save() đơn giản thì không bắt buộc, nhưng trong dự án thực tế, method Service có ghi DB thì thường vẫn nên đặt `@Transactional` để an toàn và thống nhất.
+#### Câu nhớ nhanh
+- `@Transactional` không phải chỉ dành cho “data đã có trong DB”.
+- Nó dành cho mọi nghiệp vụ cần đảm bảo thao tác DB thành công cùng nhau hoặc thất bại cùng nhau.
+- `@Transactional` = bảo vệ một nhóm thao tác DB bằng commit/rollback.
 ### Khái niệm 3: Dependency Injection (Tiêm Phụ Thuộc)
 - Trong Spring Boot, bạn hiếm khi thấy chữ `new CategoryService()`. Tại sao?
 - Spring hoạt động như một "Bà quản gia" (IoC Container). Khi khởi động, nó lùng sục tất cả những class có đánh dấu `@Service`, `@RestController`, `@Component`... đẻ ra một bản gốc duy nhất (Singleton) rồi nhét sẵn vào kho.
