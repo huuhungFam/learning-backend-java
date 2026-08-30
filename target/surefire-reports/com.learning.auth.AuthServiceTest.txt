@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.learning.auth.AuthServiceTest
--------------------------------------------------------------------------------
-Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.136 s -- in com.learning.auth.AuthServiceTest

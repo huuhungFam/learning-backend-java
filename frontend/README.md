@@ -1,53 +1,80 @@
-# Frontend học đủ dùng cho Fresher
+# Frontend học từ số 0 đến mức Fresher
 
-Frontend này được viết để khớp với backend Spring Boot trong repo hiện tại: auth JWT, danh mục, sản phẩm, khách hàng và đơn hàng.
+Ứng dụng React + TypeScript này nối trực tiếp với backend Spring Boot trong repo: JWT, refresh token, permission, ownership, danh mục, sản phẩm, khách hàng và đơn hàng.
 
-## Cách chạy
+## 1. Chuẩn bị lần đầu
 
-```bash
+Cài Node.js 20 LTS, sau đó kiểm tra trong PowerShell:
+
+```powershell
+node --version
+npm --version
+```
+
+Nếu hai lệnh đều in ra phiên bản, chạy:
+
+```powershell
 cd frontend
 npm install
 npm run dev
 ```
 
-Mở trình duyệt tại `http://127.0.0.1:5173`.
+Mở `http://127.0.0.1:5173`. Backend cần chạy ở terminal khác:
 
-Backend cần chạy trước:
-
-```bash
-cd ..
+```powershell
+cd backend
 docker compose up -d
 .\mvnw.cmd spring-boot:run
 ```
 
-## Tài khoản mẫu
+## 2. Tài khoản mẫu và hành vi đúng
 
-| Email | Password | Quyền |
-| --- | --- | --- |
-| admin@example.com | Admin@123 | ADMIN |
-| staff@example.com | Staff@123 | STAFF |
-| user@example.com | User@123 | USER |
+| Tài khoản           | Mật khẩu    | Frontend sẽ cho làm gì?                    |
+| ------------------- | ----------- | ------------------------------------------ |
+| `admin@example.com` | `Admin@123` | Quản lý catalog, khách hàng, mọi đơn hàng  |
+| `staff@example.com` | `Staff@123` | Quản lý catalog, khách hàng, mọi đơn hàng  |
+| `user@example.com`  | `User@123`  | Xem catalog, tạo và xem đơn của chính mình |
 
-## Học theo thứ tự
+Frontend không đoán quyền từ email. Nó thử API quản lý; nếu Backend trả `403`, ứng dụng chuyển sang `/orders/me`. Backend là nơi quyết định permission và ownership.
 
-1. `src/lib/types.ts`: học cách Frontend mô tả dữ liệu Backend trả về. Đây là "bản hợp đồng".
-2. `src/lib/storage.ts`: học cách lưu token trong trình duyệt. Đây là "cất vé vào cổng".
-3. `src/lib/api.ts`: học cách dùng `fetch`, `Authorization: Bearer ...`, wrapper `ApiResponse<T>`. Đây là "người giao thư".
-4. `src/App.tsx`: học state, form, submit, render bảng, chia màn hình. Đây là "bộ não của màn hình".
-5. `src/styles.css`: học layout dashboard đơn giản, dễ đọc, không phụ thuộc thư viện CSS. Đây là "cách sắp xếp bàn làm việc".
+## 3. Học theo thứ tự
 
-## Điểm cần nhớ lâu
+1. Đọc `documents/10_TYPESCRIPT_FRONTEND_BEGINNER_BOOK.md` từ chương 1 đến chương 4.
+2. Đọc `src/lib/types.ts`: hợp đồng dữ liệu giữa DTO Java và TypeScript.
+3. Đọc `src/lib/storage.ts`: lưu access/refresh token.
+4. Đọc `src/lib/api.ts`: `fetch`, header JWT, refresh token và `ApiResponse<T>`.
+5. Đọc `src/main.tsx`: React được gắn vào `index.html` ở đâu.
+6. Trong `src/App.tsx`, đọc `App` trước rồi từng Section. Tìm chữ trên UI để lần ngược về code.
+7. Đọc `src/styles.css`: box model, Flexbox, Grid và responsive.
+8. Chạy test để xem một hàm thuần được kiểm tra như thế nào.
 
-- Frontend không đoán dữ liệu. Nó đọc hợp đồng API qua DTO/Swagger/type.
-- Login trả token. Token được gửi lại ở header `Authorization`.
-- Backend trả `ApiResponse<T>`, nên frontend mở `data` để lấy dữ liệu chính.
-- `401` là chưa có vé hoặc vé hỏng. `403` là có vé nhưng không đủ quyền.
-- Role không nên chỉ chặn bằng UI. Backend vẫn là nơi quyết định cuối cùng.
-- Vite proxy giúp học trước luồng gọi API mà chưa cần xử lý CORS.
+## 4. Các lệnh phải biết
 
-## Bài test nhớ lâu
+```powershell
+npm run dev        # Chạy dev server
+npm run test       # Chạy unit test một lần
+npm run test:watch # Tự chạy lại test khi sửa file
+npm run build      # Type-check và build production
+npm audit          # Kiểm tra dependency có cảnh báo bảo mật không
+```
 
-1. Chưa đăng nhập, bấm "Làm mới": bạn sẽ thấy Backend yêu cầu token.
-2. Đăng nhập `user@example.com`, xem sản phẩm/danh mục: token hợp lệ nên gọi được.
-3. Dùng tài khoản USER tạo sản phẩm: Backend trả `403` vì thiếu role ADMIN/STAFF.
-4. Đăng nhập `admin@example.com`, tạo sản phẩm: request có token và có đúng role nên thành công.
+## 5. Bài thực hành nhớ lâu
+
+1. Chưa đăng nhập, bấm “Làm mới” và giải thích vì sao nhận `401`.
+2. Đăng nhập USER, quan sát Network: catalog gọi API chung, đơn hàng gọi `/orders/me`.
+3. USER chỉ thấy catalog ở chế độ đọc; tạo đơn không gửi `customerId` vì Backend lấy chủ sở hữu từ token.
+4. Đăng nhập ADMIN, tạo/sửa/xóa sản phẩm và quan sát `POST`, `PUT`, `DELETE`.
+5. Nhập form sai để so sánh validation của trình duyệt và `fieldErrors` từ Backend.
+6. Mở `src/lib/format.test.ts`, cố tình đổi kết quả mong đợi rồi chạy `npm test` để nhìn một test thất bại.
+
+## 6. Công thức cần thuộc
+
+```text
+input -> onChange -> state -> submit -> api.ts -> Spring Boot
+Spring Boot -> ApiResponse.data -> setState -> React render lại
+```
+
+- `401`: chưa xác thực, token sai hoặc hết hạn và refresh thất bại.
+- `403`: đã xác thực nhưng thiếu permission hoặc vi phạm ownership.
+- Ẩn nút chỉ cải thiện trải nghiệm; Backend vẫn là lớp bảo mật cuối cùng.
+- TypeScript kiểm tra lúc phát triển, không tự xác thực JSON lúc runtime.

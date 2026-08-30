@@ -2,6 +2,8 @@
 // Đi làm thật nên tách type ra riêng: khi Backend đổi field, ta sửa ở một chỗ
 // rồi TypeScript sẽ chỉ ra các màn hình nào đang dùng dữ liệu cũ.
 
+export type FieldErrors = Record<string, string>;
+
 export type ApiResponse<T> = {
   timestamp?: string;
   status: number;
@@ -10,7 +12,9 @@ export type ApiResponse<T> = {
   message: string;
   path?: string;
   data?: T;
-  fieldErrors?: Record<string, string> | string[] | unknown;
+  // GlobalExceptionHandler hiện trả lỗi validation theo dạng { tenField: "thông báo" }.
+  // Giữ một type rõ ràng giúp form gắn đúng lỗi ngay dưới input tương ứng.
+  fieldErrors?: FieldErrors;
 };
 
 export type PageResponse<T> = {
@@ -99,7 +103,9 @@ export type OrderDetailRequest = {
 };
 
 export type OrderRequest = {
-  customerId: number;
+  // USER được phép bỏ customerId để Backend tự tìm Customer từ access token.
+  // ADMIN/STAFF tạo đơn hộ người khác thì phải gửi customerId.
+  customerId?: number;
   shippingAddress: string;
   note: string;
   items: OrderDetailRequest[];

@@ -1,0 +1,224 @@
+package com.learning;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.learning.auth.LoginRequest;
+import com.learning.user.User;
+import com.learning.user.UserRepository;
+import com.fasterxml.jackson.databind.JsonNode;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+/**
+ * Integration test: bật cả Spring Context, chạy Flyway trên H2 test DB,
+ * rồi gọi API thật bằng MockMvc giống như một request HTTP từ frontend.
+ */
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class IntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Test
+    void login_WithSeededAdmin_ReturnsTokenPair() throws Exception {
+        LoginRequest request = new LoginRequest();
+        request.setEmail("admin@example.com");
+        request.setPassword("Admin@123");
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value(200))
+                .andExpect(jsonPath("$.data.accessToken").isNotEmpty())
+                .andExpect(jsonPath("$.data.refreshToken").isNotEmpty())
+                .andExpect(jsonPath("$.data.tokenType").value("Bearer"));
+    }
+
+    @Test
+    void login_WithWrongPassword_Returns401Contract() throws Exception {
+        LoginRequest request = new LoginRequest();
+        request.setEmail("admin@example.com");
+        request.setPassword("wrong-password");
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("AUTH_1010"));
+    }
+
+    @Test
+    void normalUser_CanViewOwnOrders_ButCannotViewAllOrders() throws Exception {
+        String accessToken = loginAndGetAccessToken("user@example.com", "User@123");
+
+        mockMvc.perform(get("/api/v1/orders/me")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.page").value(1));
+
+        mockMvc.perform(get("/api/v1/orders")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void normalUser_CannotCreateOrderForAnotherCustomer() throws Exception {
+        String accessToken = loginAndGetAccessToken("user@example.com", "User@123");
+        String body = """
+                {
+                  "customerId": 2,
+                  "shippingAddress": "123 Test Street",
+                  "items": [{"productId": 1, "quantity": 1}]
+                }
+                """;
+
+        mockMvc.perform(post("/api/v1/orders")
+                        .header("Authorization", "Bearer " + accessToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("ORD_5003"));
+    }
+
+    @Test
+    void refreshToken_IsRotated_AndOldTokenCannotBeReused() throws Exception {
+        JsonNode login = login("staff@example.com", "Staff@123");
+        String oldRefreshToken = login.path("data").path("refreshToken").asText();
+        String refreshBody = objectMapper.writeValueAsString(
+                java.util.Map.of("refreshToken", oldRefreshToken)
+        );
+
+        String refreshedResponse = mockMvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(refreshBody))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String newRefreshToken = objectMapper.readTree(refreshedResponse)
+                .path("data").path("refreshToken").asText();
+        org.junit.jupiter.api.Assertions.assertNotEquals(oldRefreshToken, newRefreshToken);
+
+        mockMvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(refreshBody))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("AUTH_1006"));
+    }
+
+    @Test
+    void registeredUser_CanCreateOwnOrder_WithoutKnowingCustomerId() throws Exception {
+        String email = "new.learner@example.com";
+        String password = "Learning@123";
+        String registerBody = """
+                {
+                  "email": "%s",
+                  "password": "%s",
+                  "fullName": "New Learner"
+                }
+                """.formatted(email, password);
+
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(registerBody))
+                .andExpect(status().isCreated());
+
+        String accessToken = loginAndGetAccessToken(email, password);
+        String orderBody = """
+                {
+                  "shippingAddress": "123 Learning Street",
+                  "items": [{"productId": 1, "quantity": 1}]
+                }
+                """;
+
+        String createResponse = mockMvc.perform(post("/api/v1/orders")
+                        .header("Authorization", "Bearer " + accessToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(orderBody))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.customerName").value("New Learner"))
+                .andExpect(jsonPath("$.data.totalAmount").value(1200.0))
+                .andReturn().getResponse().getContentAsString();
+
+        long orderId = objectMapper.readTree(createResponse).path("data").path("id").asLong();
+        String adminToken = loginAndGetAccessToken("admin@example.com", "Admin@123");
+        mockMvc.perform(patch("/api/v1/orders/{id}/status", orderId)
+                        .queryParam("status", "CANCELLED")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("CANCELLED"));
+    }
+
+    @Test
+    void disabledAccount_CannotKeepUsingAnUnexpiredAccessToken() throws Exception {
+        String accessToken = loginAndGetAccessToken("user@example.com", "User@123");
+        User user = userRepository.findByEmail("user@example.com").orElseThrow();
+        user.setActive(false);
+        userRepository.saveAndFlush(user);
+
+        try {
+            mockMvc.perform(get("/api/v1/products")
+                            .header("Authorization", "Bearer " + accessToken))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.code").value("AUTH_1011"));
+        } finally {
+            user.setActive(true);
+            userRepository.saveAndFlush(user);
+        }
+    }
+
+    @Test
+    void missingRequiredStatusParameter_Returns400InsteadOf500() throws Exception {
+        String accessToken = loginAndGetAccessToken("admin@example.com", "Admin@123");
+
+        mockMvc.perform(patch("/api/v1/orders/1/status")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("SYS_4001"));
+    }
+
+    @Test
+    void unknownAuthenticatedApi_Returns404Contract() throws Exception {
+        String accessToken = loginAndGetAccessToken("admin@example.com", "Admin@123");
+
+        mockMvc.perform(get("/api/v1/not-existing")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("SYS_4040"));
+    }
+
+    private String loginAndGetAccessToken(String email, String password) throws Exception {
+        return login(email, password).path("data").path("accessToken").asText();
+    }
+
+    private JsonNode login(String email, String password) throws Exception {
+        LoginRequest request = new LoginRequest();
+        request.setEmail(email);
+        request.setPassword(password);
+        String response = mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+        return objectMapper.readTree(response);
+    }
+}

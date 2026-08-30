@@ -1,0 +1,59 @@
+# [CẤU HÌNH TỔNG CỦA TOÀN BỘ SPRING BOOT]
+spring:
+  application:
+    name: mini-order-management
+
+  # 1. Cấu hình cắm ống hút vào Database PostgreSQL
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mini_order_db}
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin_password}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # LƯU Ý KINH ĐIỂN VỀ DDL-AUTO:
+      # - Khi mới học, nhiều người dùng `update` để tự sinh bảng, nhưng cách này khó kiểm soát và có thể làm lệch schema.
+      # - Đi làm dự án thật (Production): LUÔN LUÔN set là `validate` hoặc `none`.
+      # Nghĩa là: Hibernate không được quyền đụng chạm vào việc sinh bảng. Nó chỉ được quyền "Kiểm tra" xem DB đã có bảng chưa.
+      # Việc sinh bảng đã có Flyway lo liệu.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # format_sql: Format lại các câu SQL in ra console thành nhiều dòng có tab lùi lề cho con người dễ đọc.
+        format_sql: true
+        default_batch_fetch_size: 50
+    # Chỉ bật khi học/debug vì SQL log khá nhiều và có thể lộ dữ liệu truy vấn.
+    show-sql: ${JPA_SHOW_SQL:false}
+
+  # 2. Cấu hình Git cho Database (Flyway)
+  flyway:
+    enabled: true
+    # Project sở hữu schema từ V1 nên mặc định false. Chỉ bật baseline có chủ đích
+    # khi tiếp quản một DB cũ đã tồn tại trước Flyway và đã kiểm tra schema tương thích.
+    baseline-on-migrate: ${FLYWAY_BASELINE_ON_MIGRATE:false}
+    locations: classpath:db/migration
+
+# 3. Cấu hình Chìa khóa bí mật để in Token JWT
+jwt:
+  secret: ${JWT_SECRET:LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=} # Default chỉ dành cho local dev.
+  expiration: ${JWT_EXPIRATION_MS:900000} # Access token: 15 phút.
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION_MS:604800000} # Refresh token: 7 ngày.
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{requestId:-no-request}] %logger{36} - %msg%n"

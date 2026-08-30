@@ -1,0 +1,21 @@
+# IDE và hệ điều hành
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Dữ liệu làm việc cục bộ của Codex
+.codex/
+
+# Backend build output
+/target/
+/backend/target/
+
+# Frontend build output và dependency
+/frontend/node_modules/
+/frontend/dist/
+
+# Log và file tạm
+*.log
+*.tmp

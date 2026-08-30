@@ -14,7 +14,7 @@ import {
   RegisterRequest,
   TokenResponse
 } from "./types";
-import { getAccessToken } from "./storage";
+import { clearTokens, getAccessToken, getRefreshToken, saveTokens } from "./storage";
 
 // Backend Spring Boot đang chạy ở cổng 8080.
 // Nhưng trong môi trường dev, ta gọi đường dẫn tương đối "/api/v1".
@@ -38,7 +38,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+async function request<T>(path: string, options: RequestOptions = {}, canRetry = true): Promise<T> {
   // options.token có 3 trạng thái cần phân biệt:
   // - undefined: tự lấy token đã lưu trong localStorage, dùng cho hầu hết API sau đăng nhập.
   // - null: cố tình không gửi token, dùng cho login/register.
@@ -66,13 +66,51 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   // responseJson.data là lấy được dữ liệu chính. Đây là lý do Backend chuẩn hóa DTO.
   const responseJson = (await response.json()) as ApiResponse<T>;
 
+  // Access token của project chỉ sống trong thời gian ngắn. Khi nó hết hạn, Backend trả 401.
+  // Frontend dùng refresh token đổi cặp token mới rồi gọi lại request cũ đúng MỘT lần.
+  // Biến canRetry chặn vòng lặp vô hạn nếu refresh xong mà request vẫn tiếp tục lỗi 401.
+  const isRefreshableRequest = !["/auth/login", "/auth/register", "/auth/refresh"].includes(path);
+  if (response.status === 401 && canRetry && isRefreshableRequest) {
+    const refreshed = await refreshSession();
+    if (refreshed) {
+      return request<T>(path, options, false);
+    }
+  }
+
   if (!response.ok) {
     // 401 thường nghĩa là chưa đăng nhập/token sai/token hết hạn.
-    // 403 thường nghĩa là đã đăng nhập nhưng role không đủ, ví dụ USER gọi API của ADMIN/STAFF.
+    // 403 thường nghĩa là đã đăng nhập nhưng thiếu permission hoặc vi phạm ownership.
     throw new ApiError(responseJson);
   }
 
   return responseJson.data as T;
+}
+
+async function refreshSession(): Promise<boolean> {
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) {
+    return false;
+  }
+
+  const response = await fetch(`${API_PREFIX}/auth/refresh`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ refreshToken })
+  });
+
+  if (!response.ok) {
+    clearTokens();
+    return false;
+  }
+
+  const responseJson = (await response.json()) as ApiResponse<TokenResponse>;
+  if (!responseJson.data) {
+    clearTokens();
+    return false;
+  }
+
+  saveTokens(responseJson.data.accessToken, responseJson.data.refreshToken);
+  return true;
 }
 
 export const authApi = {
@@ -89,6 +127,10 @@ export const authApi = {
       body: payload,
       token: null
     });
+  },
+  logout() {
+    // Logout cần access token để Backend biết phải thu hồi refresh token của user nào.
+    return request<void>("/auth/logout", { method: "POST" });
   }
 };
 
@@ -140,6 +182,9 @@ export const customerApi = {
 export const orderApi = {
   list(page = 1, size = 10) {
     return request<PageResponse<Order>>(`/orders?page=${page}&size=${size}&sortField=createdAt&sortDir=desc`);
+  },
+  listMine(page = 1, size = 10) {
+    return request<PageResponse<Order>>(`/orders/me?page=${page}&size=${size}`);
   },
   create(payload: OrderRequest) {
     return request<Order>("/orders", { method: "POST", body: payload });

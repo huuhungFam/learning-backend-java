@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: mini-order-pg
+    environment:
+      POSTGRES_DB: mini_order_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d mini_order_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    profiles: ["full"]
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/mini_order_db
+      DB_USERNAME: admin
+      DB_PASSWORD: admin_password
+      JWT_SECRET: ${JWT_SECRET:-LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
