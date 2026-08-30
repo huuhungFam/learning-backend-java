@@ -265,7 +265,7 @@ Các lỗi phổ biến:
 - Vô hiệu hóa Security trong test rồi bỏ sót 401/403.
 - Testcontainers chạy PostgreSQL nhưng tắt Flyway hoặc dùng schema khác production.
 
-Project đã cấu hình `maven-dependency-plugin` và `maven-surefire-plugin` trong `pom.xml` để nạp chính JAR `mockito-core` bằng `-javaagent` khi chạy test. Cấu hình này dành cho Java 21+, tránh việc Mockito phải tự gắn agent động và tránh warning của JVM. Không thay bằng cờ `-XX:+EnableDynamicAgentLoading`: cờ đó chỉ tiếp tục cho phép cơ chế gắn động, không giải quyết gốc vấn đề. Nếu warning xuất hiện lại sau khi nâng Spring Boot hoặc Mockito, kiểm tra `mvn dependency:tree`, giá trị `argLine` của Surefire và hướng dẫn Mockito của đúng phiên bản đang dùng.
+Project đã cấu hình `maven-surefire-plugin` trong `pom.xml` để nạp JAR `mockito-core` từ `${settings.localRepository}` bằng `-javaagent` khi chạy test; tên thư mục và tên JAR dùng `${mockito.version}` do Spring Boot quản lý. Cấu hình này dành cho Java 21+, tránh việc Mockito phải tự gắn agent động và tránh warning của JVM mà không cần chạy `maven-dependency-plugin` trong build production. Không thay bằng cờ `-XX:+EnableDynamicAgentLoading`: cờ đó chỉ tiếp tục cho phép cơ chế gắn động, không giải quyết gốc vấn đề. Nếu warning xuất hiện lại sau khi nâng Spring Boot hoặc Mockito, kiểm tra `mvn dependency:tree`, giá trị `argLine` của Surefire và hướng dẫn Mockito của đúng phiên bản đang dùng.
 
 ## 12. Checklist hoàn tất ngày Testing
 

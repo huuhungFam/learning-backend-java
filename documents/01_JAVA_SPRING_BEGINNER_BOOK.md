@@ -1892,7 +1892,7 @@ Khi migration/source vừa thay đổi, dùng:
 
 `clean` tránh artifact/resource cũ trong `target` làm kết quả test không phản ánh source hiện tại.
 
-Trên Java 21+, inline mock maker của Mockito cần instrumentation. `pom.xml` của project đã cấu hình `maven-dependency-plugin` để tìm đúng JAR `mockito-core` và Surefire nạp JAR đó bằng `-javaagent`. Nhờ vậy Mockito không phải tự gắn agent động trong lúc JVM đang chạy. Xem giải thích và cách kiểm tra chi tiết trong `08_TESTING_GUIDE.md`.
+Trên Java 21+, inline mock maker của Mockito cần instrumentation. `pom.xml` của project cấu hình Surefire nạp đúng JAR `mockito-core` trong Maven local repository bằng `-javaagent`; phiên bản lấy từ `${mockito.version}` do Spring Boot quản lý. Nhờ vậy Mockito không phải tự gắn agent động trong lúc JVM đang chạy và build production không cần kích hoạt thêm `maven-dependency-plugin`. Xem giải thích và cách kiểm tra chi tiết trong `08_TESTING_GUIDE.md`.
 
 ---
 

@@ -598,16 +598,18 @@ Có thể bổ sung healthcheck cho service `app` trong bài thực hành. Healt
 Dockerfile hiện tại:
 
 ```dockerfile
+# syntax=docker/dockerfile:1
+
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /workspace
 COPY pom.xml .
-RUN mvn -B dependency:go-offline
 COPY src ./src
-RUN mvn -B clean package -DskipTests
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -B clean package -DskipTests
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-RUN useradd --system --uid 10001 spring
+RUN useradd --no-create-home --uid 10001 --shell /usr/sbin/nologin spring
 COPY --from=build /workspace/target/*.jar app.jar
 USER spring
 EXPOSE 8080
@@ -630,23 +632,16 @@ WORKDIR /workspace
 
 Tạo/chuyển thư mục làm việc. Các lệnh tương đối sau đó chạy từ đây.
 
-### Tải dependency trước
+### Cache dependency Maven bằng BuildKit
 
 ```dockerfile
 COPY pom.xml .
-RUN mvn -B dependency:go-offline
-```
-
-Copy `pom.xml` riêng để layer tải dependency được cache. Nếu source đổi nhưng `pom.xml` không đổi, Docker có cơ hội dùng lại layer dependency.
-
-### Copy source và build
-
-```dockerfile
 COPY src ./src
-RUN mvn -B clean package -DskipTests
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn -B clean package -DskipTests
 ```
 
-Source được biên dịch thành JAR trong `/workspace/target`.
+BuildKit giữ Maven local repository ở cache `/root/.m2`. Khi source hoặc `pom.xml` đổi, Maven vẫn tái sử dụng các artifact đã tải và chỉ lấy phần còn thiếu. Cách này tránh việc `dependency:go-offline` cố phân giải cả dependency tùy chọn không dùng đến của một số plugin/thư viện. Source được biên dịch thành JAR trong `/workspace/target`.
 
 `-DskipTests` làm build image nhanh hơn nhưng nghĩa là Docker build không chạy test. Quy trình CI nên chạy test ở bước riêng trước khi xuất bản image.
 
@@ -1162,7 +1157,7 @@ Xem log và health output. Kiểm tra user/database trong healthcheck khớp env
 
 ### Build tải dependency lại liên tục
 
-Kiểm tra thứ tự `COPY`, `pom.xml` có đổi không, build context và cache builder. Dockerfile hiện đã copy `pom.xml` trước source để tận dụng cache.
+Kiểm tra BuildKit có được bật không, cache mount `/root/.m2`, `pom.xml` có đổi không và build context. Dockerfile hiện dùng `RUN --mount=type=cache,target=/root/.m2` để Maven tái sử dụng artifact giữa các lượt build; không thay bằng `dependency:go-offline` nếu chưa kiểm tra cây dependency thực tế.
 
 ### `no space left on device`
 
