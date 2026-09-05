@@ -38,6 +38,74 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 class IntegrationTest {
 
+    @Test
+    void logout_RevokesRotatedRefreshToken_ButAccessTokenRemainsValidUntilExpiry() throws Exception {
+        JsonNode initial = login("staff@example.com", "Staff@123");
+        String refreshed = mockMvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(java.util.Map.of(
+                                "refreshToken", initial.path("data").path("refreshToken").asText()))))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode tokens = objectMapper.readTree(refreshed).path("data");
+        String accessToken = tokens.path("accessToken").asText();
+        mockMvc.perform(post("/api/v1/auth/logout").header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isOk());
+        mockMvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(java.util.Map.of(
+                                "refreshToken", tokens.path("refreshToken").asText()))))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("AUTH_1006"));
+        mockMvc.perform(get("/api/v1/products").header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void newLogin_RevokesPreviousRefreshToken() throws Exception {
+        String previous = login("staff@example.com", "Staff@123")
+                .path("data").path("refreshToken").asText();
+        login("staff@example.com", "Staff@123");
+        mockMvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(java.util.Map.of("refreshToken", previous))))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("AUTH_1006"));
+    }
+
+    @Test
+    @org.junit.jupiter.api.extension.ExtendWith(org.springframework.boot.test.system.OutputCaptureExtension.class)
+    void invalidRegistration_DoesNotLogRejectedPassword(
+            org.springframework.boot.test.system.CapturedOutput output) throws Exception {
+        String rejectedPassword = "private-password-marker-".repeat(7);
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(java.util.Map.of(
+                                "email", "invalid-length@example.com", "password", rejectedPassword,
+                                "fullName", "Validation Test"))))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.password").exists());
+        org.junit.jupiter.api.Assertions.assertFalse(output.getAll().contains(rejectedPassword));
+    }
+
+    @Test
+    void createOrder_WithNullItem_ReturnsValidationErrorWithoutChangingStock() throws Exception {
+        String accessToken = loginAndGetAccessToken("user@example.com", "User@123");
+        Integer stockBefore = jdbcTemplate.queryForObject(
+                "SELECT stock_quantity FROM products WHERE id = 1", Integer.class);
+        mockMvc.perform(post("/api/v1/orders")
+                        .header("Authorization", "Bearer " + accessToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"shippingAddress":"123 Test Street","items":[null]}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("SYS_4000"))
+                .andExpect(jsonPath("$.fieldErrors").isNotEmpty());
+        org.junit.jupiter.api.Assertions.assertEquals(stockBefore, jdbcTemplate.queryForObject(
+                "SELECT stock_quantity FROM products WHERE id = 1", Integer.class));
+    }
+
     @Autowired
     private MockMvc mockMvc;
 
@@ -190,6 +258,8 @@ class IntegrationTest {
                 .andReturn().getResponse().getContentAsString();
 
         long orderId = objectMapper.readTree(createResponse).path("data").path("id").asLong();
+        org.junit.jupiter.api.Assertions.assertEquals(email, jdbcTemplate.queryForObject(
+                "SELECT created_by FROM orders WHERE id = ?", String.class, orderId));
         String adminToken = loginAndGetAccessToken("admin@example.com", "Admin@123");
         mockMvc.perform(patch("/api/v1/orders/{id}/status", orderId)
                         .queryParam("status", "CANCELLED")

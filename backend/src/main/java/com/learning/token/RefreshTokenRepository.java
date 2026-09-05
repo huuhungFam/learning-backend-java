@@ -40,6 +40,10 @@ import java.util.Optional;
  */
 
 public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long> {
+    // Chỉ đọc ID để xác định dòng User cần khóa; không tải entity token cũ vào persistence context.
+    @Query("SELECT r.user.id FROM RefreshToken r WHERE r.token = :token")
+    Optional<Long> findUserIdByToken(@Param("token") String token);
+
     /**
      * PESSIMISTIC_WRITE khiến hai request đồng thời không thể cùng đổi một
      * refresh token thành hai cặp token mới.

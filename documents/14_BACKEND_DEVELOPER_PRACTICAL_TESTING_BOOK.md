@@ -48,7 +48,8 @@ Khi team yêu cầu cả tài liệu test lẫn automation, hai loại đầu ra
 - **Acceptance criteria:** điều kiện cụ thể để task được chấp nhận.
 - **Contract:** thỏa thuận quan sát được của API, gồm request, response, HTTP status và error code.
 - **Regression test:** chạy lại test cũ sau khi code thay đổi để phát hiện chức năng đang tốt bị hỏng.
-- **Sanity test:** nhóm kiểm tra nhanh các luồng chính để quyết định build có đủ ổn định cho kiểm tra sâu hơn hay không.
+- **Smoke test:** kiểm tra nhanh các luồng chính để quyết định build có đủ ổn định cho kiểm tra sâu hơn hay không.
+- **Sanity test:** kiểm tra tập trung chức năng vừa sửa/thêm cùng phần liên quan trực tiếp. Tên gọi có thể khác giữa các team, nên thống nhất phạm vi cụ thể.
 - **Mock:** dependency giả có hành vi do test thiết lập, giúp cô lập class đang test.
 
 ---
@@ -240,7 +241,7 @@ Contract hiện tại đã phân biệt rõ: sai email/mật khẩu tại endpoi
 |---|---|
 | `name` | Không null, không rỗng, không chỉ có khoảng trắng, tối đa 200 ký tự |
 | `description` | Có thể null, tối đa 1000 ký tự |
-| `price` | Không null, không âm; giá 0 được chấp nhận theo annotation hiện tại |
+| `price` | Không null, không âm; tối đa 13 chữ số nguyên và 2 chữ số thập phân; giá 0 hợp lệ |
 | `stockQuantity` | Không null, không âm; số lượng 0 hợp lệ |
 | `categoryId` | Không null và phải lớn hơn 0 |
 
@@ -251,6 +252,8 @@ name dài 200 ký tự → hợp lệ
 name dài 201 ký tự → không hợp lệ
 price = 0          → hợp lệ
 price = -0.01      → không hợp lệ
+price = 0.001      → không hợp lệ (quá 2 chữ số thập phân)
+price = 10000000000000 → không hợp lệ (quá 13 chữ số nguyên)
 stockQuantity = 0  → hợp lệ
 stockQuantity = -1 → không hợp lệ
 ```
@@ -306,7 +309,7 @@ Không tạo một scenario cho từng giá trị nhỏ. Nhóm theo mục đích
 | Scenario ID | Description | Priority | Số TC |
 |---|---|---:|---:|
 | `TS_PRODUCT_CREATE_01` | Tạo sản phẩm với dữ liệu hợp lệ | P1 | 3 |
-| `TS_PRODUCT_CREATE_02` | Kiểm tra validation của request | P1 | 12 |
+| `TS_PRODUCT_CREATE_02` | Kiểm tra validation của request | P1 | 14 |
 | `TS_PRODUCT_CREATE_03` | Kiểm tra trạng thái category | P1 | 2 |
 | `TS_PRODUCT_CREATE_04` | Kiểm tra authentication và permission | P1 | 2 |
 | `TS_PRODUCT_CREATE_05` | Kiểm tra dữ liệu được lưu và response | P2 | 2 |
@@ -324,12 +327,12 @@ Mỗi test case chỉ nên có một lý do chính để Fail.
 | Scenario ID | Requirement/Source | Description | Priority | Number of Test Cases |
 |---|---|---|---|---:|
 | `TS_PRODUCT_CREATE_01` | `ProductController#create`, `ProductService#create` | Tạo sản phẩm bằng dữ liệu hợp lệ | P1 | 3 |
-| `TS_PRODUCT_CREATE_02` | `ProductRequest` | Từ chối dữ liệu vi phạm validation | P1 | 12 |
+| `TS_PRODUCT_CREATE_02` | `ProductRequest` | Từ chối dữ liệu vi phạm validation | P1 | 14 |
 | `TS_PRODUCT_CREATE_03` | `ProductService#create` | Xử lý category không tồn tại hoặc inactive | P1 | 2 |
 | `TS_PRODUCT_CREATE_04` | `ProductController#create` | Chặn request chưa đăng nhập hoặc thiếu permission | P1 | 2 |
 | `TS_PRODUCT_CREATE_05` | `ProductService#create` | Lưu đúng quan hệ Product–Category và trả đúng response | P2 | 2 |
 
-### 5.2 Danh mục đầy đủ 21 test case
+### 5.2 Bộ 23 test case khởi đầu
 
 Đây là danh sách đủ để điền vào cột ID, Scenario, Title và Expected Result chính. Các cột Preconditions, Steps, Test Data, Actual Result, Evidence và Defect ID được viết chi tiết cho các case đại diện ở mục 5.3.
 
@@ -356,6 +359,10 @@ Mỗi test case chỉ nên có một lý do chính để Fail.
 | `TC_PRODUCT_CREATE_019` | `TS_PRODUCT_CREATE_04` | Có JWT nhưng thiếu `PRODUCT_WRITE` | HTTP 403; code `AUTH_1009`; không lưu product |
 | `TC_PRODUCT_CREATE_020` | `TS_PRODUCT_CREATE_05` | Kiểm tra quan hệ Product–Category sau khi lưu | `products.category_id` đúng category gửi lên |
 | `TC_PRODUCT_CREATE_021` | `TS_PRODUCT_CREATE_05` | Kiểm tra response được map từ entity đã lưu | Response chứa ID và dữ liệu product đã lưu |
+| `TC_PRODUCT_CREATE_022` | `TS_PRODUCT_CREATE_02` | Price bằng 0.001 | HTTP 400; `fieldErrors.price` tồn tại; không lưu product |
+| `TC_PRODUCT_CREATE_023` | `TS_PRODUCT_CREATE_02` | Price bằng 10000000000000 | HTTP 400; `fieldErrors.price` tồn tại; không lưu product |
+
+Đây là bộ khởi đầu theo phạm vi bài học, không phải bằng chứng đã bao phủ mọi input. Khi nhận task thật, bổ sung trường hợp JSON sai kiểu, boundary giá tối đa `9999999999999.99`, tài khoản bị khóa hoặc điều kiện khác từ acceptance criteria của team.
 
 `TC_PRODUCT_CREATE_003` gom nhiều boundary hợp lệ để giữ bộ manual test gọn. Khi một boundary có rủi ro cao hoặc case này Fail, tách nó thành test case riêng để xác định chính xác nguyên nhân.
 
@@ -694,6 +701,8 @@ Dùng khi cần kiểm tra:
 Khi test Controller độc lập, mock `ProductService`; không mock `ProductRepository` vì Controller không gọi Repository trực tiếp.
 
 Ví dụ validation dưới đây là fragment đặt bên trong class `@WebMvcTest` đã cấu hình `MockMvc` và mock `ProductService` như hướng dẫn trong `08_TESTING_GUIDE.md`:
+
+Source chạy được nằm ở [ProductControllerTest.java](../backend/src/test/java/com/learning/product/ProductControllerTest.java). Phải import SecurityConfig/JWT filter/entry point và mock các dependency được chỉ rõ trong sách `08`; nếu dùng security mặc định của MVC slice, POST có thể bị CSRF trả 403 trước khi tới validation.
 
 ```java
 mockMvc.perform(post("/api/v1/products")

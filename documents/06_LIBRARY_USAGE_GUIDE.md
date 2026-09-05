@@ -294,10 +294,14 @@ private List<OrderDetailRequest> items;
 ```java
 @Valid
 @NotEmpty
-private List<OrderDetailRequest> items;
+private List<@NotNull OrderDetailRequest> items;
 ```
 
 Nếu thiếu `@Valid`, validation bên trong từng `OrderDetailRequest` có thể không chạy.
+
+`@NotEmpty` kiểm tra list có phần tử; `@NotNull` ở type argument kiểm tra từng phần tử không null; `@Valid` mới đi sâu kiểm tra `productId` và `quantity`. Ba việc khác nhau: `[null]` không rỗng nhưng vẫn phải bị từ chối. Tham khảo [Hibernate Validator: container element constraints](https://docs.hibernate.org/validator/8.0/reference/en-US/html_single/#section-container-element-constraints).
+
+Với giá tiền, source còn dùng `@Digits(integer = 13, fraction = 2)` cùng `@NotNull` và `@DecimalMin` để khớp `DECIMAL(15,2)`. `@Digits` giới hạn số chữ số; nó không thay điều kiện không âm hoặc không null.
 
 ### 2.10. Validation lỗi thì đi đâu?
 
@@ -1075,7 +1079,7 @@ Kiểm tra response:
 
 ### 10.7. H2 database
 
-H2 là database chạy trong RAM, dùng cho test.
+H2 hỗ trợ cả in-memory và lưu file. Project chọn chế độ in-memory (`jdbc:h2:mem:`) cho test.
 
 Trong `application-test.yml`:
 

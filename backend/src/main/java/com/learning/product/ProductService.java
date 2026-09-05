@@ -104,8 +104,8 @@ public class ProductService {
      */
     @Transactional
     public ProductResponse update(Long id, ProductRequest request) {
-        // Tìm sản phẩm gốc
-        Product product = productRepository.findById(id)
+        // Dùng cùng khóa với OrderService để không đọc tồn kho cũ trong lúc đặt/hủy đơn.
+        Product product = productRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
 
         // Logic đổi Category: Nếu khách đổi ID Danh mục, ta phải đi tìm lại Danh mục mới đó trong DB
@@ -136,7 +136,9 @@ public class ProductService {
      */
     @Transactional
     public void delete(Long id) {
-        Product product = productRepository.findById(id)
+        // Hibernate có thể UPDATE cả stock_quantity khi save entity. Phải khóa trước khi đọc
+        // để soft delete không ghi đè tồn kho mà một đơn hàng vừa thay đổi.
+        Product product = productRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
         
         product.setActive(false); // Chuyển trạng thái sang Ngừng kinh doanh

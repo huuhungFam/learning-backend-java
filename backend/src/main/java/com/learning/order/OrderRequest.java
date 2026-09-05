@@ -3,6 +3,7 @@ package com.learning.order;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -27,5 +28,5 @@ public class OrderRequest {
     @NotEmpty(message = "Danh sách sản phẩm không được rỗng")
     @Size(max = 100, message = "Một đơn hàng không được vượt quá 100 dòng sản phẩm")
     @Valid // Yêu cầu Validate luôn cả các item bên trong list
-    private List<OrderDetailRequest> items;
+    private List<@NotNull(message = "Dòng sản phẩm không được null") OrderDetailRequest> items;
 }

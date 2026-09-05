@@ -324,7 +324,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/mini_order_db
       DB_USERNAME: admin
       DB_PASSWORD: admin_password
-      JWT_SECRET: ${JWT_SECRET:-local-default-value}
+      JWT_SECRET: ${JWT_SECRET:-LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
     ports:
       - "8080:8080"
@@ -445,10 +445,10 @@ Docker quản lý vị trí vật lý. Xem volume:
 
 ```powershell
 docker volume ls
-docker volume inspect learning_spring_codedoc_pgdata
+docker volume inspect backend_pgdata
 ```
 
-Tên thực tế thường có project prefix do Compose tạo.
+Với terminal tại `backend/` và không override project name, tên thường là `backend_pgdata`. Nếu dùng `-p`, `COMPOSE_PROJECT_NAME` hoặc volume cũ từ trước khi đổi cấu trúc thư mục, hãy lấy đúng tên từ `docker volume ls` rồi mới inspect.
 
 ### Vòng đời
 
@@ -492,7 +492,7 @@ spring:
     password: ${DB_PASSWORD:admin_password}
 
 jwt:
-  secret: ${JWT_SECRET:local-dev-default}
+  secret: ${JWT_SECRET:LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=}
 ```
 
 Cách đọc `${DB_URL:giá-trị-mặc-định}`:
@@ -516,7 +516,7 @@ Một app image
 Hai việc dễ nhầm:
 
 ```yaml
-JWT_SECRET: ${JWT_SECRET:-local-default}
+JWT_SECRET: ${JWT_SECRET:-LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=}
 ```
 
 Compose lấy `JWT_SECRET` từ môi trường host hoặc `.env`; nếu thiếu dùng default, rồi truyền kết quả vào container.
@@ -526,11 +526,13 @@ Compose lấy `JWT_SECRET` từ môi trường host hoặc `.env`; nếu thiếu
 Ví dụ minh họa, không commit secret thật:
 
 ```dotenv
-JWT_SECRET=mot-secret-local-dai-va-ngau-nhien
+JWT_SECRET=LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=
 CORS_ALLOWED_ORIGINS=http://localhost:5173
 ```
 
 Kiểm tra `.gitignore` trước khi tạo file chứa secret. Production nên dùng secret manager của nền tảng thay vì file `.env` nằm cạnh source.
+
+Giá trị trên là khóa demo công khai của project, chỉ dùng local. `JwtTokenProvider` giải mã Base64 rồi tạo HMAC key, nên một câu chữ tùy ý không phải secret hợp lệ. Khi tự tạo khóa, dùng ít nhất 32 byte ngẫu nhiên an toàn rồi mã hóa Base64; không dùng lại khóa demo khi triển khai.
 
 ### Xem biến trong container
 
@@ -656,7 +658,7 @@ Image cuối chỉ cần JRE để chạy, không cần Maven và source. Đây 
 ### User không phải root
 
 ```dockerfile
-RUN useradd --system --uid 10001 spring
+RUN useradd --no-create-home --uid 10001 --shell /usr/sbin/nologin spring
 USER spring
 ```
 
@@ -723,7 +725,6 @@ target
 .git
 .idea
 .vscode
-frontend/node_modules
 *.log
 ```
 
@@ -731,7 +732,7 @@ Lợi ích:
 
 - Build context nhỏ hơn.
 - Tránh copy artifact cũ.
-- Không gửi lịch sử Git, IDE config, log và dependency frontend.
+- Không gửi lịch sử Git, IDE config hoặc log. Frontend nằm ngoài build context `backend/` nên không được gửi vào build này.
 - Giảm nguy cơ vô tình đưa file nhạy cảm vào build context.
 
 `.dockerignore` không phải cơ chế quản lý secret hoàn chỉnh. Không đặt secret trong source/context ngay từ đầu.
@@ -964,9 +965,10 @@ Project hiện chưa chạy frontend trong Compose; frontend chạy bằng Vite 
 ### Build frontend
 
 ```powershell
-cd frontend
+cd ..\frontend
 npm ci
 npm run build
+cd ..\backend
 ```
 
 Vite tạo file tĩnh trong `frontend/dist`.
@@ -985,7 +987,7 @@ Nginx/static hosting
 Dockerfile minh họa, chưa được thêm vào project:
 
 ```dockerfile
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /frontend
 COPY package.json package-lock.json ./
 RUN npm ci

@@ -7,6 +7,7 @@ import com.learning.customer.CustomerRepository;
 import com.learning.security.CustomUserDetails;
 import com.learning.security.JwtTokenProvider;
 import com.learning.token.RefreshTokenRepository;
+import com.learning.token.RefreshToken;
 import com.learning.user.Role;
 import com.learning.user.RoleRepository;
 import com.learning.user.User;
@@ -24,6 +25,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -32,6 +34,76 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
+
+    @Test
+    void refresh_ValidToken_LocksUserBeforeRotationAndStoresOnlyHash() {
+        User user = new User();
+        user.setId(9L);
+        user.setEmail("refresh@example.com");
+        user.setPassword("hash");
+        user.setActive(true);
+        RefreshToken oldToken = new RefreshToken();
+        oldToken.setUser(user);
+        oldToken.setExpiryDate(LocalDateTime.now().plusDays(1));
+        when(refreshTokenRepository.findUserIdByToken(anyString())).thenReturn(Optional.of(9L));
+        when(userRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(user));
+        when(refreshTokenRepository.findByTokenForUpdate(anyString())).thenReturn(Optional.of(oldToken));
+        when(tokenProvider.generateToken(any(Authentication.class))).thenReturn("new-access");
+        TokenRefreshRequest request = new TokenRefreshRequest();
+        request.setRefreshToken("raw-old-token");
+
+        TokenResponse result = authService.refreshToken(request);
+
+        assertEquals("new-access", result.getAccessToken());
+        assertNotEquals(request.getRefreshToken(), result.getRefreshToken());
+        assertTrue(oldToken.isRevoked());
+        var stored = org.mockito.ArgumentCaptor.forClass(RefreshToken.class);
+        var locks = inOrder(userRepository, refreshTokenRepository);
+        locks.verify(refreshTokenRepository).findUserIdByToken(anyString());
+        locks.verify(userRepository).findByIdForUpdate(9L);
+        locks.verify(refreshTokenRepository).findByTokenForUpdate(anyString());
+        locks.verify(refreshTokenRepository).save(stored.capture());
+        assertNotEquals(result.getRefreshToken(), stored.getValue().getToken());
+        assertTrue(stored.getValue().getToken().matches("[a-f0-9]{64}"));
+    }
+
+    @Test
+    void refresh_TokenRevokedWhileWaitingForUserLock_DoesNotIssueNewSession() {
+        User user = new User();
+        user.setId(9L);
+        RefreshToken revoked = new RefreshToken();
+        revoked.setRevoked(true);
+        when(refreshTokenRepository.findUserIdByToken(anyString())).thenReturn(Optional.of(9L));
+        when(userRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(user));
+        when(refreshTokenRepository.findByTokenForUpdate(anyString())).thenReturn(Optional.of(revoked));
+        TokenRefreshRequest request = new TokenRefreshRequest();
+        request.setRefreshToken("old-session");
+
+        AppException error = assertThrows(AppException.class, () -> authService.refreshToken(request));
+
+        assertEquals(ErrorCode.REFRESH_TOKEN_REVOKED, error.getErrorCode());
+        verifyNoInteractions(tokenProvider);
+        verify(refreshTokenRepository, never()).save(any());
+    }
+
+    @Test
+    void refresh_ExpiredToken_DoesNotIssueOrPretendToDeleteToken() {
+        User user = new User();
+        RefreshToken expired = new RefreshToken();
+        expired.setExpiryDate(LocalDateTime.now().minusDays(1));
+        when(refreshTokenRepository.findUserIdByToken(anyString())).thenReturn(Optional.of(9L));
+        when(userRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(user));
+        when(refreshTokenRepository.findByTokenForUpdate(anyString())).thenReturn(Optional.of(expired));
+        TokenRefreshRequest request = new TokenRefreshRequest();
+        request.setRefreshToken("expired-token");
+
+        AppException error = assertThrows(AppException.class, () -> authService.refreshToken(request));
+
+        assertEquals(ErrorCode.REFRESH_TOKEN_EXPIRED, error.getErrorCode());
+        verifyNoInteractions(tokenProvider);
+        verify(refreshTokenRepository, never()).save(any());
+        verify(refreshTokenRepository, never()).delete(any());
+    }
 
     @Mock private AuthenticationManager authenticationManager;
     @Mock private UserRepository userRepository;

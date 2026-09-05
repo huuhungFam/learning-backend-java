@@ -35,6 +35,8 @@ Thay vì class nào cũng phải khai báo lại 4 trường trên, giờ đây 
 Ngày giờ thì máy tính tự lấy được, nhưng làm sao Spring biết "Ai" đang là người tạo/sửa để điền vào `@CreatedBy`?
 Hãy mở file `com.learning.config.AuditConfig.java`. File này đóng vai trò như một tên "Chỉ điểm". Nó lục lọi trong `SecurityContextHolder` (nơi lưu trữ thông tin Đăng nhập bằng JWT) để bóc ra cái Email của người dùng hiện tại, rồi đưa cho JPA Auditing để ghi xuống Database.
 
+`AuditConfig` cũng đặt `@EnableJpaAuditing(auditorAwareRef = "auditorProvider")` để kích hoạt auditing. Đặt ở cấu hình JPA riêng giúp `@WebMvcTest` không phải khởi tạo persistence layer chỉ vì dùng chung lớp khởi động ứng dụng.
+
 🌟 **Kết quả:** Code của bạn ở các Service trở nên cực kỳ sạch sẽ. Bạn cứ vô tư gọi `repository.save()`, mọi thủ tục hành chính liên quan đến ngày tháng và người sửa đã có JPA Auditing lo hết dưới gầm xe!
 
 ## 2. Flyway (Công cụ Quản lý phiên bản Database)
@@ -75,7 +77,11 @@ Format bắt buộc: `V<Version>__<Tên_Mô_Tả>.sql`
 
 `@Transactional` bảo đảm các thay đổi trong một transaction cùng commit hoặc cùng rollback. Nó không tự ngăn hai request cùng đọc tồn kho bằng 10 rồi cùng bán 8 sản phẩm.
 
-Project dùng `PESSIMISTIC_WRITE` cho Product trong luồng đặt hàng, Order khi đổi trạng thái, User khi thay đổi phiên đăng nhập và RefreshToken khi rotation. Database giữ khóa đến cuối transaction; request cạnh tranh phải chờ rồi đọc trạng thái mới nhất.
+Project dùng `PESSIMISTIC_WRITE` cho Product trong luồng đặt/hủy/khôi phục đơn và cập nhật/xóa mềm sản phẩm, Order khi đổi trạng thái, User khi login/logout/refresh và RefreshToken khi rotation. Các luồng thay đổi phiên cùng khóa User trước rồi mới khóa/sửa token. Chỉ khóa token riêng lẻ chưa ngăn được refresh tạo token mới lọt qua thao tác revoke-all của logout.
+
+Database giữ khóa đến cuối transaction; các thao tác ghi/khóa cạnh tranh phải chờ. Một SELECT thông thường vẫn có thể đọc phiên bản đã commit theo MVCC; row lock không chặn mọi lượt đọc. Entity đã tải trước đó vào persistence context cũng không tự được refresh chỉ vì sau đó lấy lock. Vì vậy phải lấy khóa trước khi đọc state dùng để quyết định ghi. Xem [PostgreSQL: Explicit Locking](https://www.postgresql.org/docs/15/explicit-locking.html).
+
+`AppException` là RuntimeException nên mặc định gây rollback. Ví dụ `delete(expiredToken)` rồi `throw AppException` trong cùng transaction sẽ hoàn tác cả delete; source hiện chỉ từ chối token hết hạn và để việc dọn dữ liệu cho job riêng chưa triển khai. Xem [Spring: rollback rules](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html).
 
 Khi khóa nhiều Product, query sắp xếp theo ID để các transaction lấy khóa cùng thứ tự. Cách này giảm deadlock nhưng không thay thế việc giữ transaction ngắn và xử lý lỗi deadlock/retry ở hệ thống lớn.
 
@@ -103,3 +109,5 @@ Migration V5 bổ sung lớp bảo vệ khi dữ liệu không đi qua DTO/API:
 - Giá sản phẩm, tồn kho, tổng tiền và đơn giá không được âm.
 - Số lượng trong chi tiết đơn phải lớn hơn 0.
 - Trạng thái đơn chỉ nhận các giá trị có trong `OrderStatus`.
+
+Cột giá dùng `DECIMAL(15,2)`: tối đa 13 chữ số phần nguyên và 2 chữ số thập phân. `ProductRequest.price` kết hợp `@NotNull`, `@DecimalMin` và `@Digits(integer = 13, fraction = 2)` để từ chối dữ liệu vượt giới hạn trước khi DB làm tròn hoặc báo lỗi. `BigDecimal` chính xác về phép tính thập phân nhưng không tự giới hạn theo schema.

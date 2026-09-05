@@ -30,7 +30,7 @@ public class Product extends BaseAuditEntity {
     @Column(length = 1000)
     private String description;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal price;
 
     // Số lượng tồn kho. Rất quan trọng, phải lớn hơn 0 mới cho đặt hàng.

@@ -36,7 +36,7 @@ Trước khi đọc sâu vào code, hãy nắm ba khái niệm nền tảng sau:
 - `@Transactional` = bảo vệ một nhóm thao tác DB bằng commit/rollback.
 ### Khái niệm 3: Dependency Injection (Tiêm Phụ Thuộc)
 - Trong Spring Boot, bạn hiếm khi thấy chữ `new CategoryService()`. Tại sao?
-- Spring hoạt động như một "Bà quản gia" (IoC Container). Khi khởi động, nó lùng sục tất cả những class có đánh dấu `@Service`, `@RestController`, `@Component`... đẻ ra một bản gốc duy nhất (Singleton) rồi nhét sẵn vào kho.
+- Spring hoạt động như một "Bà quản gia" (IoC Container). Component scan đăng ký các class phù hợp trong phạm vi quét thành bean. Scope mặc định là singleton theo từng bean definition trong mỗi container; vẫn có scope khác và bean lazy không nhất thiết được tạo ngay khi khởi động.
 - Khi một Controller cần dùng Service, ta chỉ cần khai báo biến `private final CategoryService categoryService;` và dùng `@RequiredArgsConstructor`. Bà quản gia sẽ tự động lấy cái Service trong kho "tiêm" thẳng vào Controller cho ta dùng. Đây là lý do code cực kỳ sạch và dễ test!
 
 ---

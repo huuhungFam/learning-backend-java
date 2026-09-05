@@ -26,7 +26,8 @@ import java.util.Map;
 
 /**
  * [TẦNG EXCEPTION - BỆNH VIỆN TRUNG ƯƠNG]
- * Bắt và xử lý TẤT CẢ các lỗi văng ra từ mọi nơi trong hệ thống, chuyển đổi chúng thành cục JSON (ApiResponse) gọn gàng.
+ * Chuẩn hóa exception trong luồng Spring MVC thành JSON ApiResponse.
+ * Lỗi trong Filter phải được chuyển qua HandlerExceptionResolver; lỗi job/background không tự đi vào đây.
  *
  * Câu hỏi: Được sử dụng ở đâu và khi nào?
  * Trả lời:
@@ -114,7 +115,9 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Map<String, String>>> handleValidationException(MethodArgumentNotValidException e, HttpServletRequest request) {
-        log.warn("Validation Error tại [{}]: {}", request.getRequestURI(), e.getMessage());
+        // Không log e.getMessage(): binding error có thể chứa rejectedValue như password/raw token.
+        log.warn("Validation Error tại [{}]: {} field error(s)",
+                request.getRequestURI(), e.getBindingResult().getFieldErrorCount());
 
         // Gom tất cả các lỗi Validation (VD: name bị trống, giá bị âm) vào một cái Map (Từ điển)
         Map<String, String> errors = new HashMap<>();
@@ -122,7 +125,7 @@ public class GlobalExceptionHandler {
             errors.put(fieldError.getField(), fieldError.getDefaultMessage());
         }
 
-        // Trả về kèm danh sách lỗi đó trong lõi data
+        // Trả danh sách lỗi trong fieldErrors để frontend gắn lỗi vào đúng input.
         ApiResponse<Map<String, String>> response = ApiResponse.<Map<String, String>>builder()
                 .status(HttpStatus.BAD_REQUEST.value()) // HTTP 400: Lỗi do phía Client gửi bậy
                 .code(ErrorCode.INVALID_INPUT.getCode())
@@ -169,7 +172,7 @@ public class GlobalExceptionHandler {
             MissingServletRequestParameterException.class
     })
     public ResponseEntity<ApiResponse<Void>> handleInvalidRequest(Exception e, HttpServletRequest request) {
-        log.warn("Invalid request at [{}]: {}", request.getRequestURI(), e.getMessage());
+        log.warn("Invalid request at [{}]: {}", request.getRequestURI(), e.getClass().getSimpleName());
         ApiResponse<Void> response = ApiResponse.<Void>builder()
                 .status(ErrorCode.INVALID_REQUEST.getStatusCode())
                 .code(ErrorCode.INVALID_REQUEST.getCode())
@@ -260,7 +263,7 @@ public class GlobalExceptionHandler {
      * Trường hợp: lỗi kết nối, NullPointerException hoặc Exception chưa có handler riêng.
      * Các JVM Error nghiêm trọng như OutOfMemoryError không thuộc Exception và
      * không nên được coi là lỗi HTTP thông thường có thể tiếp tục xử lý an toàn.
-     * Lưu ý: Hàm này luôn để ở cuối cùng, đóng vai trò như lưới vớt rác chót.
+     * Đặt cuối để dễ đọc; Spring chọn handler theo loại exception, không theo thứ tự method trong file.
      */
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGlobalException(Exception e, HttpServletRequest request) {

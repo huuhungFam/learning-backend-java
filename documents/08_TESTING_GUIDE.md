@@ -11,7 +11,7 @@ Nếu code xong mà không viết Test, khi Sếp yêu cầu bạn "Sửa tính 
 
 Project ưu tiên automated test để có thể chạy lặp lại. Manual/exploratory test bằng Swagger hoặc frontend vẫn hữu ích để kiểm tra trải nghiệm và tình huống chưa nghĩ tới; nó không thay thế automated test và ngược lại.
 
-Dự án áp dụng 2 loại Test kinh điển nhất: **Unit Test** và **Integration Test**.
+Dự án có unit test bằng Mockito, MVC slice test bằng `@WebMvcTest` và integration test toàn ứng dụng bằng `@SpringBootTest`.
 
 ---
 
@@ -142,9 +142,12 @@ Ví dụ `@WithMockUser` bên dưới cần dependency test `org.springframework
 
 ```java
 @WebMvcTest(ProductController.class)
+@Import({SecurityConfig.class, JwtAuthenticationFilter.class, JwtAuthenticationEntryPoint.class})
 class ProductControllerTest {
     @Autowired MockMvc mockMvc;
     @MockitoBean ProductService productService;
+    @MockitoBean JwtTokenProvider tokenProvider;
+    @MockitoBean CustomUserDetailsService userDetailsService;
 
     @Test
     @WithMockUser(authorities = "PRODUCT_READ")
@@ -158,6 +161,10 @@ class ProductControllerTest {
     }
 }
 ```
+
+Đây là bản rút gọn của [ProductControllerTest.java](../backend/src/test/java/com/learning/product/ProductControllerTest.java), nơi có đủ import và các test 200/400/401/403. `@MockitoBean` thuộc `org.springframework.test.context.bean.override.mockito`. Import SecurityConfig thật giúp giữ `@PreAuthorize` và chính sách CSRF của project; mock hai dependency của JWT filter để MVC slice không cần database. `@WithMockUser` chỉ tạo Authentication giả, không chứng minh việc ký/xác minh JWT; phần đó nằm trong integration test.
+
+`@EnableJpaAuditing` đặt trong `AuditConfig`, không đặt trên `MiniOrderManagementApplication`: nếu bật auditing ngay trên lớp khởi động, MVC slice có thể lỗi thiếu `jpaMappingContext` dù không cần JPA.
 
 Chọn loại test:
 
@@ -264,6 +271,10 @@ Kết quả cần chứng minh bằng PostgreSQL thật:
 4. Không có order/detail dở dang do transaction rollback.
 
 Không khẳng định test tạo ra “đồng thời tuyệt đối”; latch chỉ tăng khả năng tranh chấp có kiểm soát. Có thể cần lặp test hoặc điểm đồng bộ ở ranh giới transaction để test ổn định.
+
+Đoạn trên là khung minh họa: phải tự định nghĩa `Result`/`placeOrderThroughApi()`, lấy kết quả bằng `Future.get(timeout, unit)`, assert database và đóng executor trong `finally`. Đừng để executor hoặc latch chờ vô hạn trong test thật.
+
+Các regression hiện có cần đọc thêm: `items: [null]` trả 400 và không đổi kho; giá sai precision/scale trả field error; Product update/delete lấy khóa trước khi ghi; refresh lấy khóa User trước token rồi kiểm tra lại revoked. Test Mockito chỉ kiểm tra giao thức gọi và logic; chưa chứng minh lịch chạy đồng thời của PostgreSQL.
 
 ## 11. Test pyramid và lỗi thường gặp
 

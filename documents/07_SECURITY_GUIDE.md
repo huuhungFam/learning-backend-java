@@ -44,13 +44,17 @@ login
 
 refresh
 -> hash token client gửi lên
--> tìm hash trong DB
+-> tìm userId bằng hash (chỉ đọc ID)
+-> khóa dòng User, cùng thứ tự với login/logout
+-> khóa và đọc lại RefreshToken
 -> kiểm tra revoked, expiry và user.active
 -> revoke token cũ
 -> sinh access token + refresh token mới
 ```
 
 Việc đổi refresh token sau mỗi lần sử dụng gọi là **rotation**. Token cũ không thể dùng lại, giảm rủi ro replay attack.
+
+Login thu hồi các refresh token cũ rồi cấp cặp mới; logout thu hồi toàn bộ refresh token của tài khoản. Ba luồng login/logout/refresh cùng khóa User trước token để tránh refresh cấp phiên mới sau khi logout vừa thu hồi xong. Token hết hạn bị từ chối; project chưa có job xóa định kỳ token expired/revoked. Không hiểu `revoke` là xóa bản ghi, hoặc gọi `delete` rồi throw trong transaction là đã dọn được dữ liệu.
 
 ### 2.3. Client nên lưu token ở đâu?
 
@@ -119,7 +123,7 @@ JWT userId -> Customer.user.id -> Order.customer.id
 
 Trong `OrderService`:
 
-- Người có `ORDER_VIEW_ALL` được thao tác mọi customer.
+- Người có `ORDER_VIEW_ALL` vượt kiểm tra ownership khi đọc/tạo order cho khách hàng bất kỳ; vẫn cần permission của endpoint. Quyền này không tự cấp quyền quản trị Customer.
 - USER chỉ được tạo/xem order nếu `customer.user.id` bằng userId trong SecurityContext.
 - Khi đăng ký, User và Customer tối thiểu được tạo trong cùng transaction để ownership dùng được ngay.
 - USER tạo đơn có thể bỏ `customerId`; service tự tìm Customer bằng userId trong token. Điều này giảm IDOR do client tự chọn ID.

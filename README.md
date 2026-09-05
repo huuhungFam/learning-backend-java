@@ -25,7 +25,7 @@ Tech stack đang chạy trong project:
 
 - Java 21, Spring Boot 3.5.16 và Maven Wrapper
 - Spring Web, Spring Data JPA/Hibernate và Bean Validation
-- PostgreSQL 15 và Flyway V1–V4
+- PostgreSQL 15 và Flyway V1–V5
 - Spring Security, JWT access token, refresh-token rotation
 - Role, Permission, Ownership và Argon2
 - JUnit, Mockito, MockMvc và H2 cho test hiện tại
@@ -63,7 +63,7 @@ cd backend
 .\mvnw.cmd clean test
 ```
 
-Test suite hiện kiểm tra unit test và integration test cho đăng nhập, JWT/refresh token, permission, ownership, order, migration và error contract.
+Test suite có unit test, MVC slice test và integration test cho đăng nhập, JWT/refresh token, permission, ownership, order, migration và error contract. MVC slice giữ SecurityConfig thật; integration test chạy Flyway trên H2. Lock/concurrency trên PostgreSQL thật cần kiểm chứng riêng.
 
 ### Tài khoản mẫu
 

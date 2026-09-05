@@ -660,13 +660,13 @@ Bài two-sum O(n):
 
 ```java
 static int[] twoSum(int[] nums, int target) {
-    Map<Integer, Integer> indexByValue = new HashMap<>();
+    Map<Long, Integer> indexByValue = new HashMap<>();
     for (int i = 0; i < nums.length; i++) {
-        int complement = target - nums[i];
+        long complement = (long) target - nums[i];
         if (indexByValue.containsKey(complement)) {
             return new int[]{indexByValue.get(complement), i};
         }
-        indexByValue.put(nums[i], i);
+        indexByValue.put((long) nums[i], i);
     }
     return new int[0];
 }
@@ -759,7 +759,7 @@ Mỗi recursion cần base case và tiến gần base case:
 
 ```java
 static long factorial(int n) {
-    if (n < 0) throw new IllegalArgumentException();
+    if (n < 0 || n > 20) throw new IllegalArgumentException("long chỉ chứa được 0! đến 20!");
     if (n <= 1) return 1;
     return n * factorial(n - 1);
 }
@@ -794,13 +794,13 @@ Luôn có `visited` với graph có cycle.
 Tìm tổng lớn nhất của `k` phần tử liên tiếp O(n):
 
 ```java
-static int maxWindowSum(int[] nums, int k) {
+static long maxWindowSum(int[] nums, int k) {
     if (k <= 0 || k > nums.length) throw new IllegalArgumentException();
-    int window = 0;
+    long window = 0;
     for (int i = 0; i < k; i++) window += nums[i];
-    int best = window;
+    long best = window;
     for (int right = k; right < nums.length; right++) {
-        window += nums[right] - nums[right - k];
+        window += (long) nums[right] - nums[right - k];
         best = Math.max(best, window);
     }
     return best;
@@ -814,7 +814,7 @@ Array đã sort, tìm cặp có tổng target:
 ```java
 int left = 0, right = nums.length - 1;
 while (left < right) {
-    int sum = nums[left] + nums[right];
+    long sum = (long) nums[left] + nums[right];
     if (sum == target) return true;
     if (sum < target) left++;
     else right--;
@@ -837,7 +837,7 @@ Tiền xử lý O(n), mỗi range query O(1). Dùng `long` nếu tổng có th�
 
 ## 14. Lộ trình DSA 16 ngày
 
-Mục tiêu hợp lý là 3–5 bài/ngày, tổng 60–80 bài gồm cả bài làm lại. Chất lượng giải thích quan trọng hơn số lượng.
+Mục tiêu tham khảo là khoảng 4–5 bài/ngày trong 16 ngày, tổng 64–80 lượt giải gồm cả bài làm lại. Người mới có thể học chậm hơn; chất lượng giải thích quan trọng hơn số lượng.
 
 | Ngày | Chủ đề | Bài bắt buộc tự cài |
 |---:|---|---|

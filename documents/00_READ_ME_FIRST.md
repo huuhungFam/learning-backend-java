@@ -96,6 +96,16 @@ Chỉ đọc sau khi đã hiểu API và Security:
 
 ## Cách học để không bị ngợp
 
+Kết quả kiểm duyệt bổ sung ngày 05/09/2026:
+
+- `backend/mvnw.cmd clean verify`: 40 test đạt, gồm unit, MVC slice và integration test trên H2; tạo JAR thành công.
+- Chạy riêng 19 test của `IntegrationTest` với datasource trỏ tới PostgreSQL 15 tạm: tất cả đạt, Flyway V1–V5 chạy thành công.
+- Chạy JAR với PostgreSQL thật và thử request HTTP đồng thời: hai lượt mua hàng tồn kho 1 cho kết quả 201/409 và kho còn 0; hai lượt hủy cùng đơn chỉ hoàn kho một lần; 5 lượt refresh cùng logout không để lại refresh token còn dùng được sau logout.
+- Những kiểm tra PostgreSQL trên là kiểm chứng riêng cho lần review này, chưa phải Testcontainers/concurrency suite tự chạy trong CI. `09_JOB_READY_ROADMAP.md` vẫn giữ đúng phần cần nâng cấp.
+- Các lỗi đã sửa gồm phần tử null trong Order.items, giới hạn giá theo schema, thứ tự khóa phiên/tồn kho, log validation lộ giá trị nhập và ví dụ MVC test thiếu cấu hình. Sách `14` có bộ 23 test case khởi đầu đã đồng bộ với validation mới.
+
+Bạn có thể bắt đầu học theo lộ trình ở đầu file. Kết quả test xác nhận các trường hợp đã kiểm chứng, không có nghĩa hệ thống không thể còn lỗi hoặc đã đủ mọi yêu cầu production.
+
 - Đọc một mục, sau đó mở đúng file Java được nhắc đến.
 - Tự nói lại luồng bằng lời của mình trước khi xem tiếp.
 - Với comment dài, đọc theo bốn câu hỏi: nó là gì, vì sao cần, chạy lúc nào, sai thì hậu quả gì.

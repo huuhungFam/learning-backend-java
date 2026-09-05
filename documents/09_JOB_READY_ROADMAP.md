@@ -28,6 +28,8 @@ File này trả lời thẳng câu hỏi: project hiện đủ học đến đâ
 - Đăng ký tạo hồ sơ Customer tối thiểu; USER tự tạo đơn không cần biết customerId và chỉ xem dữ liệu của mình.
 - Bổ sung luật chuyển trạng thái Order; khóa pessimistic Product theo thứ tự ID và khóa Order để chống hoàn kho hai lần.
 - Refresh token chỉ lưu hash, được rotate dưới row lock và có API logout.
+- Login/logout/refresh cùng khóa User trước token; update/delete Product dùng cùng row lock với luồng thay đổi kho.
+- Chặn phần tử null trong Order.items, giới hạn giá theo `DECIMAL(15,2)` và có MVC slice test chạy cùng SecurityConfig thật.
 - Access token của tài khoản bị khóa bị chặn ngay khi filter tải lại trạng thái User.
 - Chuẩn hóa lỗi 400/401/403/404/405/409/415; validate page, size, sort allowlist và sort direction.
 - Cấu hình database, JWT secret và CORS qua environment variable.
@@ -44,6 +46,8 @@ Lý thuyết và code mẫu cho Testcontainers/observability nằm trong các s�
 - Structured JSON logging và log level riêng theo profile.
 - Đưa refresh token vào Secure/HttpOnly cookie và hoàn thiện CSRF strategy cho web production.
 - Test concurrency thật bằng PostgreSQL/Testcontainers cho cơ chế locking tồn kho.
+- Phát hiện form cập nhật tồn kho đã cũ bằng version/If-Match hoặc API điều chỉnh kho riêng; row lock không tự phát hiện dữ liệu client đọc từ trước.
+- Job dọn refresh token expired/revoked và chính sách lưu lịch sử phiên.
 - Redis cache cho dữ liệu đọc nhiều.
 - Message queue như RabbitMQ/Kafka cho email, thông báo, xử lý đơn hàng bất đồng bộ.
 - Upload file, gửi email, search/filter nâng cao bằng Specification hoặc Criteria API.

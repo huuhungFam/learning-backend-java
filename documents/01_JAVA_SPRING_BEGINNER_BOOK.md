@@ -502,7 +502,7 @@ Project ưu tiên dependency dạng `private final` để constructor injection 
 
 #### Bất biến và defensive thinking
 
-Object bất biến dễ suy luận và an toàn hơn khi có nhiều luồng. DTO request của project cần setter để framework bind JSON, nhưng các giá trị nghiệp vụ quan trọng vẫn phải được kiểm tra trước khi thay đổi Entity.
+Object bất biến dễ suy luận và an toàn hơn khi có nhiều luồng. DTO request của project chọn dùng setter để Jackson bind JSON; setter không phải yêu cầu bắt buộc vì Jackson cũng có thể bind qua constructor/record. Các giá trị nghiệp vụ vẫn phải được kiểm tra trước khi thay đổi Entity. Record chỉ bất biến ở reference các component; nếu giữ một List mutable thì nội dung List vẫn đổi được.
 
 #### Date/time API
 
@@ -955,7 +955,7 @@ public class Product extends BaseAuditEntity {
     @Column(nullable = false, length = 200)
     private String name;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal price;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -1044,13 +1044,15 @@ Project dùng `active = false` thay vì xóa vật lý sản phẩm. Hóa đơn 
 ```java
 @Transactional
 public void delete(Long id) {
-    Product product = productRepository.findById(id)
+    Product product = productRepository.findByIdForUpdate(id)
             .orElseThrow(() -> new AppException(ErrorCode.PRODUCT_NOT_FOUND));
     product.setActive(false);
 }
 ```
 
 Trong transaction, entity đã được quản lý có thể được cập nhật bằng dirty checking khi commit. Project vẫn gọi `save` để người mới nhìn rõ ý định lưu.
+
+`findByIdForUpdate` lấy khóa trước khi đọc Product, giống luồng đặt/hủy đơn. Nếu soft delete đọc entity cũ rồi save, Hibernate có thể ghi lại cả tồn kho cũ và làm mất lần trừ kho của request khác. Luồng update cũng dùng khóa này; `stockQuantity` trong PUT vẫn là số tồn kho tuyệt đối do quản trị viên nhập, chưa có `@Version` để phát hiện form đã cũ từ phía client.
 
 ---
 
@@ -1356,7 +1358,8 @@ public class ProductRequest {
     private String name;
 
     @NotNull(message = "Giá không được để trống")
-    @Min(value = 0, message = "Giá không được âm")
+    @DecimalMin(value = "0.0", inclusive = true, message = "Giá không được âm")
+    @Digits(integer = 13, fraction = 2)
     private BigDecimal price;
 }
 ```
@@ -1370,6 +1373,8 @@ public ResponseEntity<?> create(
 ```
 
 Validation cấu trúc không thay thế validation nghiệp vụ. Ví dụ `categoryId` không null là validation cấu trúc; category đó có tồn tại hay không là nghiệp vụ và phải kiểm tra ở Service.
+
+`@Digits` khớp giới hạn cột `DECIMAL(15,2)`, tránh DB âm thầm làm tròn giá. Với Order, `@Valid` trên list chưa cấm `[null]`: cần thêm `@NotNull` ở từng phần tử như `List<@NotNull OrderDetailRequest>`.
 
 ### 11.3 MapStruct
 
@@ -1609,6 +1614,8 @@ SecurityConfig / @PreAuthorize kiểm tra quyền
   ↓
 Controller
 ```
+
+Refresh token được lưu dạng hash và rotate trong transaction. Login/logout/refresh cùng khóa User trước khi khóa hoặc sửa token. Token hết hạn bị từ chối; project chưa triển khai job dọn token cũ. Đọc `07_SECURITY_GUIDE.md` để phân biệt thu hồi token, xóa bản ghi và rollback khi ném `AppException`.
 
 ### 14.4 401 và 403
 
@@ -2643,7 +2650,7 @@ Trong tọa độ Maven, `groupId` định danh tổ chức/namespace, `artifact
 | Scope | Có khi compile | Có khi chạy | Ví dụ |
 |---|---:|---:|---|
 | `compile` | Có | Có | Spring Web |
-| `runtime` | Không bắt buộc | Có | PostgreSQL driver, JJWT impl |
+| `runtime` | Không trong compile classpath chính | Có | PostgreSQL driver, JJWT impl |
 | `test` | Chỉ test | Chỉ test | H2, starter-test |
 | `provided` | Có | Do môi trường cung cấp | Một số servlet container cũ |
 
@@ -2679,7 +2686,7 @@ validate → compile → test → package → verify → install → deploy
 | `LinkedHashMap` | giữ thứ tự chèn/truy cập | kết quả ổn định, LRU đơn giản |
 | `TreeMap` | key được sắp xếp | range query trên key trong bộ nhớ |
 | `ArrayDeque` | queue/stack hai đầu | thay `Stack` và đa số trường hợp `LinkedList` queue |
-| `PriorityQueue` | lấy phần tử ưu tiên O(log n) | scheduler, top-k, heap |
+| `PriorityQueue` | xem đầu bằng peek O(1); thêm/lấy ra bằng offer/poll O(log n) | scheduler, top-k, heap |
 
 Big-O là mô hình tăng trưởng, không phải thời gian tuyệt đối. Dữ liệu nhỏ, cache CPU và cách dùng thực tế vẫn quan trọng.
 

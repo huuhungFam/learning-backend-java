@@ -35,7 +35,7 @@ Frontend sẽ phải viết hàng tá lệnh `if/else` để dò xem Backend tr�
   "timestamp": "2026-08-28T10:00:00",
   "status": 200,
   "message": "Lấy thành công",
-  "data": { ... }
+  "data": { "id": 1, "name": "Sản phẩm mẫu" }
 }
 ```
 Frontend vẫn phải dựa trước hết vào HTTP status thực tế. Trường `code` như `AUTH_1010` giúp xử lý/i18n ổn định hơn việc so sánh nguyên câu message.
@@ -58,6 +58,8 @@ Swagger không thay hoàn toàn Postman/Bruno/cURL. Swagger phù hợp đọc co
 - `@Validated` cho phép kiểm tra `@RequestParam` như page và size.
 - JSON sai cú pháp, enum không tồn tại hoặc tham số sai kiểu phải trả `400`, không phải `500`.
 - Vi phạm unique/foreign key được chuyển thành `409 Conflict` trong project.
+
+`@Valid` kiểm tra field trong object con nhưng bỏ qua phần tử null. Vì thế `OrderRequest.items` dùng `List<@NotNull OrderDetailRequest>` cùng `@Valid` và `@NotEmpty`: cả `items: []` lẫn `items: [null]` đều bị từ chối với HTTP 400. Giá Product được giới hạn bởi `@Digits(integer = 13, fraction = 2)` theo cột `DECIMAL(15,2)`; `0.001` và `10000000000000` không hợp lệ.
 
 Ví dụ lỗi field:
 

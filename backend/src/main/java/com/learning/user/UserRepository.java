@@ -17,7 +17,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findWithRolesAndPermissionsById(Long id);
 
     /**
-     * Khóa dòng user để các thao tác login/logout thay đổi phiên đăng nhập
+     * Khóa dòng user để các thao tác login/logout/refresh thay đổi phiên đăng nhập
      * của cùng một tài khoản không chạy chồng lên nhau.
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)

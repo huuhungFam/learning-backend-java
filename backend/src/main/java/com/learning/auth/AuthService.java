@@ -124,6 +124,9 @@ public class AuthService {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         User user = userRepository.findByIdForUpdate(userDetails.getId())
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+        if (!user.isActive()) {
+            throw new AppException(ErrorCode.ACCOUNT_DISABLED);
+        }
 
         // BƯỚC 3: XÓA CÁC PHIÊN ĐĂNG NHẬP CŨ.
         // Tại sao phải làm vậy? Tránh việc 1 user đăng nhập ở 100 máy khác nhau tạo ra 100 cái RefreshToken làm rác Database.
@@ -171,8 +174,15 @@ public class AuthService {
     public TokenResponse refreshToken(TokenRefreshRequest request) {
         String requestRefreshToken = request.getRefreshToken();
 
-        // 1. Kiểm tra xem thẻ gia hạn này có thật sự tồn tại trong DB của chúng ta không?
-        RefreshToken token = refreshTokenRepository.findByTokenForUpdate(hashToken(requestRefreshToken))
+        String tokenHash = hashToken(requestRefreshToken);
+        Long userId = refreshTokenRepository.findUserIdByToken(tokenHash)
+                .orElseThrow(() -> new AppException(ErrorCode.REFRESH_TOKEN_NOT_FOUND));
+
+        // Login, logout và refresh cùng khóa User trước rồi mới khóa/sửa token.
+        // Nếu chỉ khóa token, refresh có thể sinh token mới sau khi logout đã revoke xong.
+        User user = userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+        RefreshToken token = refreshTokenRepository.findByTokenForUpdate(tokenHash)
                 .orElseThrow(() -> new AppException(ErrorCode.REFRESH_TOKEN_NOT_FOUND));
 
         // 2. Kiểm tra thẻ này đã bị "Thu hồi" (Revoke) chưa?
@@ -184,12 +194,12 @@ public class AuthService {
         // 3. Kiểm tra Thời gian sống của thẻ (Hạn sử dụng).
         // Nếu refresh token 7 ngày cũng hết hạn, người dùng phải đăng nhập lại bằng mật khẩu.
         if (!token.getExpiryDate().isAfter(LocalDateTime.now())) {
-            refreshTokenRepository.delete(token); // Tiện tay dọn dẹp rác luôn
+            // Không delete rồi throw: AppException làm transaction rollback nên delete cũng bị hoàn tác.
+            // Dọn token expired/revoked là trách nhiệm của job riêng (chưa triển khai).
             throw new AppException(ErrorCode.REFRESH_TOKEN_EXPIRED);
         }
 
         // 4. Nếu thẻ hợp lệ, tiến hành tạo một Access Token mới tinh.
-        User user = token.getUser();
         if (!user.isActive()) {
             throw new AppException(ErrorCode.ACCOUNT_DISABLED);
         }

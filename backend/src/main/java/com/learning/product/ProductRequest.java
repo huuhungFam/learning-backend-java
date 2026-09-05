@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -21,6 +22,7 @@ public class ProductRequest {
 
     @NotNull(message = "Giá không được để trống")
     @DecimalMin(value = "0.0", inclusive = true, message = "Giá không được âm")
+    @Digits(integer = 13, fraction = 2, message = "Giá tối đa 13 chữ số nguyên và 2 chữ số thập phân")
     private BigDecimal price;
 
     @NotNull(message = "Số lượng tồn kho không được để trống")
