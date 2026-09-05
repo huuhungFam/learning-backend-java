@@ -1,5 +1,7 @@
 # Hướng dẫn kiểm thử Backend
 
+Nếu mục tiêu trước mắt là nhận một function trong Service/Controller rồi viết hai file Excel Test Scenario và Test Case, hãy đọc [14_BACKEND_DEVELOPER_PRACTICAL_TESTING_BOOK.md](14_BACKEND_DEVELOPER_PRACTICAL_TESTING_BOOK.md) trước. File này tập trung vào automated testing với JUnit, Mockito, MockMvc, Testcontainers và concurrency để dùng khi team yêu cầu chuyển test case thành code hoặc cần regression tự động.
+
 Nếu code xong mà không viết Test, khi Sếp yêu cầu bạn "Sửa tính năng giỏ hàng", làm sao bạn dám chắc việc sửa đó không vô tình làm hỏng "Tính năng thanh toán" đã viết cách đây 3 tháng?
 Đó là lý do **Testing** là kỹ năng rất quan trọng nếu bạn muốn viết backend có thể bảo trì khi đi làm.
 
@@ -96,28 +98,41 @@ class PriceCalculatorTest {
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
     @Mock ProductRepository productRepository;
+    @Mock CategoryRepository categoryRepository;
     @Mock ProductMapper productMapper;
     @InjectMocks ProductService productService;
 
     @Test
-    void create_SavesNormalizedProduct() {
+    void create_SavesProductWithResolvedCategory() {
         ProductRequest request = new ProductRequest();
-        request.setName("  Keyboard  ");
+        request.setCategoryId(1L);
+
+        Category category = new Category();
+        category.setId(1L);
+        category.setActive(true);
+
+        Product mappedProduct = new Product();
+
+        when(categoryRepository.findById(1L))
+                .thenReturn(Optional.of(category));
+        when(productMapper.toEntity(request))
+                .thenReturn(mappedProduct);
 
         when(productRepository.save(any(Product.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
+        when(productMapper.toResponse(any(Product.class)))
+                .thenReturn(new ProductResponse());
 
         productService.create(request);
 
         ArgumentCaptor<Product> captor = ArgumentCaptor.forClass(Product.class);
         verify(productRepository).save(captor.capture());
-        assertEquals("Keyboard", captor.getValue().getName());
-        verifyNoMoreInteractions(productRepository);
+        assertSame(category, captor.getValue().getCategory());
     }
 }
 ```
 
-`when(...).thenReturn(...)` định nghĩa hành vi dependency giả. `verify` chứng minh interaction có ý nghĩa. `ArgumentCaptor` kiểm tra object đã truyền sang dependency. Không mock value object đơn giản; hãy tạo object thật. Tránh verify mọi getter/setter vì test sẽ giòn khi refactor.
+Ví dụ phải stub đủ dependency mà nhánh đang test thực sự gọi: `CategoryRepository`, mapper và `ProductRepository`. `when(...).thenReturn(...)` định nghĩa hành vi dependency giả; `ArgumentCaptor` kiểm tra object đã truyền sang dependency. Không mock value object đơn giản; hãy tạo object thật. Tránh verify mọi getter/setter hoặc dùng `verifyNoMoreInteractions` không có mục đích nghiệp vụ vì test sẽ giòn khi refactor.
 
 ## 8. Controller slice với `@WebMvcTest`
 

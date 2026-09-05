@@ -10,13 +10,23 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -36,6 +46,9 @@ class IntegrationTest {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Test
     void login_WithSeededAdmin_ReturnsTokenPair() throws Exception {
@@ -64,6 +77,25 @@ class IntegrationTest {
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("AUTH_1010"));
+    }
+
+    @Test
+    void protectedEndpoint_WithoutToken_ReturnsUnauthorizedContract() throws Exception {
+        mockMvc.perform(get("/api/v1/products")
+                        .header("X-Request-Id", "client-401-test"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.code").value("AUTH_1008"))
+                .andExpect(header().string("X-Request-Id", "client-401-test"));
+    }
+
+    @Test
+    void protectedEndpoint_WithInvalidToken_ReturnsUnauthorizedContract() throws Exception {
+        mockMvc.perform(get("/api/v1/products")
+                        .header("Authorization", "Bearer invalid.jwt.token"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.code").value("AUTH_1008"));
     }
 
     @Test
@@ -192,6 +224,47 @@ class IntegrationTest {
                         .header("Authorization", "Bearer " + accessToken))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("SYS_4001"));
+    }
+
+    @Test
+    void nonPositivePathId_Returns400InsteadOfNotFound() throws Exception {
+        String accessToken = loginAndGetAccessToken("admin@example.com", "Admin@123");
+
+        mockMvc.perform(get("/api/v1/products/0")
+                        .header("Authorization", "Bearer " + accessToken))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("SYS_4000"));
+    }
+
+    @Test
+    void unsafeRequestId_IsReplacedWithServerGeneratedUuid() throws Exception {
+        String responseRequestId = mockMvc.perform(get("/actuator/health")
+                        .header("X-Request-Id", "unsafe request id"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getHeader("X-Request-Id");
+
+        assertNotEquals("unsafe request id", responseRequestId);
+        assertDoesNotThrow(() -> UUID.fromString(responseRequestId));
+    }
+
+    @Test
+    void corsPreflight_AllowsAndExposesRequestIdHeader() throws Exception {
+        mockMvc.perform(options("/api/v1/products")
+                        .header("Origin", "http://localhost:5173")
+                        .header("Access-Control-Request-Method", "GET")
+                        .header("Access-Control-Request-Headers", "X-Request-Id"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"))
+                .andExpect(header().string("Access-Control-Allow-Headers", containsString("X-Request-Id")))
+                .andExpect(header().string("Access-Control-Expose-Headers", containsString("X-Request-Id")));
+    }
+
+    @Test
+    void databaseConstraint_RejectsNegativeProductStock() {
+        assertThrows(DataIntegrityViolationException.class, () -> jdbcTemplate.update("""
+                INSERT INTO products (category_id, name, price, stock_quantity, active)
+                VALUES (1, 'Invalid negative stock', 100, -1, true)
+                """));
     }
 
     @Test

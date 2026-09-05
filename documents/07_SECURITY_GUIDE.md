@@ -134,6 +134,14 @@ Trong `OrderService`:
 
 Project có handler riêng để không biến lỗi xác thực thành `500`.
 
+Contract của project đã tách rõ ba trường hợp:
+
+- Sai email/mật khẩu tại `POST /api/v1/auth/login` → HTTP 401, code `AUTH_1010`.
+- Thiếu hoặc access token không hợp lệ khi gọi API protected → HTTP 401, code `AUTH_1008`.
+- Access token còn hạn nhưng tài khoản đã bị khóa → HTTP 403, code `AUTH_1011`.
+
+`JwtAuthenticationEntryPoint` chuyển lỗi của API protected thành `AUTH_1008`; riêng `DisabledException` được giữ lại để `GlobalExceptionHandler` trả `AUTH_1011`. Bộ integration test khóa ba nhánh này để tránh vô tình làm lệch contract khi sửa Security.
+
 JWT filter tải lại User cùng Role/Permission từ database ở mỗi request. Vì vậy access token của tài khoản vừa bị khóa sẽ bị chặn ngay, dù chữ ký và thời hạn token vẫn hợp lệ. Đổi lại, cách này phát sinh một database query mỗi request; hệ thống lớn có thể cân nhắc token version/cache tùy yêu cầu thu hồi quyền.
 
 ## 8. Logout thực sự làm gì?

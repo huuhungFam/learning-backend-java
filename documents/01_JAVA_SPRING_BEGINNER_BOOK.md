@@ -43,7 +43,7 @@ learning_spring_code+doc/
 │   │   └── common/                     # Thành phần dùng chung
 │   ├── src/main/resources/
 │   │   ├── application.yml             # Cấu hình ứng dụng
-│   │   └── db/migration/               # Migration V1 đến V4
+│   │   └── db/migration/               # Migration V1 đến V5
 │   └── src/test/java/com/learning/      # Unit test và integration test
 ├── frontend/                            # TypeScript/React tùy chọn
 └── documents/                           # Giáo trình đang đọc
@@ -878,7 +878,7 @@ Nếu một method trong object gọi method `@Transactional` khác của chính
 ### 7.10 Filter, Request ID, CORS và Actuator
 
 - `JwtAuthenticationFilter`: đọc JWT và xây Authentication.
-- `RequestIdFilter`: gắn request ID vào response/log để truy vết.
+- `RequestIdFilter`: chấp nhận ID client chỉ khi khớp tập ký tự an toàn, nếu không tự sinh UUID; filter chạy trước Security để cả lỗi 401/403 cũng có request ID.
 - CORS: quyết định origin frontend nào được trình duyệt cho phép gọi API.
 - Actuator: cung cấp health/info phục vụ vận hành.
 
@@ -888,7 +888,7 @@ Project mở health endpoint:
 GET /actuator/health
 ```
 
-CORS là cơ chế của trình duyệt, không phải authentication. Postman không bị CORS bảo vệ. CORS đúng không thay thế JWT hay permission.
+CORS là cơ chế của trình duyệt, không phải authentication. Postman không bị CORS bảo vệ. CORS đúng không thay thế JWT hay permission. Project cho phép frontend gửi `X-Request-Id` và expose header này để JavaScript đọc được từ response.
 
 ### 7.11 Vì sao project đặt `open-in-view: false`?
 
@@ -1295,12 +1295,13 @@ V1__init_schema.sql
 V2__insert_data.sql
 V3__add_permissions_and_business_constraints.sql
 V4__support_self_service_registration.sql
+V5__strengthen_data_integrity.sql
 ```
 
 Quy tắc:
 
 - Không sửa migration đã chạy ở môi trường dùng chung.
-- Tạo file phiên bản mới tiếp theo, ví dụ `V5__add_product_sku.sql`.
+- Tạo file phiên bản mới tiếp theo, ví dụ `V6__add_product_sku.sql`.
 - Code Entity và schema phải đồng bộ.
 - Project dùng `ddl-auto: validate`, để Hibernate kiểm tra thay vì tự ý sửa schema.
 
@@ -1694,7 +1695,7 @@ Servlet filters (RequestId và Security/JWT chain)
   → Service ownership/business rules
 ```
 
-Thứ tự servlet filter chính xác phụ thuộc registration/order. Nếu nghiệp vụ yêu cầu Request ID luôn có trước log Security, cần cấu hình order tường minh và có test thay vì chỉ dựa vào việc class cùng là `OncePerRequestFilter`.
+Thứ tự servlet filter chính xác phụ thuộc registration/order. Project đặt `RequestIdFilter` ở `Ordered.HIGHEST_PRECEDENCE` và có integration test, nên cả request bị Security chặn sớm cũng nhận `X-Request-Id` và log cùng mã truy vết.
 
 Các endpoint POST `register`, `login`, `refresh`, Swagger và health được `permitAll`. Những endpoint còn lại cần Authentication. Stateless nghĩa là server không dùng HTTP session để nhớ đăng nhập; nó không có nghĩa server không lưu bất kỳ trạng thái nào—project vẫn lưu user, permission và refresh token trong database.
 
@@ -1865,7 +1866,7 @@ Với một Service tạo dữ liệu, tối thiểu kiểm tra:
 - Thiếu tồn kho.
 - Repository `save` được gọi hoặc không được gọi đúng tình huống.
 
-Đừng chỉ chạy test từ IDE. Hãy chạy `mvnw.cmd test` để mô phỏng cách CI kiểm tra project.
+Đừng chỉ chạy test từ IDE. Trên Windows, hãy chạy `.\mvnw.cmd test` từ thư mục `backend/` để gần với cách CI kiểm tra project.
 
 ### 15.6 Test matrix của project hiện tại
 
@@ -1880,7 +1881,7 @@ Integration test hiện kiểm tra các contract đáng nói khi bảo vệ thes
 - Thiếu request parameter trả 400 thay vì 500.
 - Endpoint không tồn tại trả error contract nhất quán.
 
-Unit test kiểm tra Service với mock; integration test bật Spring Context, Security filter, Flyway V1–V4, JPA và MockMvc trên H2 chế độ PostgreSQL.
+Unit test kiểm tra Service với mock; integration test bật Spring Context, Security filter, Flyway V1–V5, JPA và MockMvc trên H2 chế độ PostgreSQL.
 
 H2 giúp test nhanh nhưng không thay PostgreSQL thật 100%. Lock, isolation, SQL dialect và concurrency quan trọng nên được nâng cấp bằng Testcontainers PostgreSQL.
 
@@ -1999,7 +2000,7 @@ Yêu cầu:
 
 Thứ tự làm:
 
-1. Tạo `V5__add_product_sku.sql` vì project hiện đã có migration V1–V4.
+1. Tạo `V6__add_product_sku.sql` vì project hiện đã có migration V1–V5.
 2. Thêm field vào `Product`.
 3. Thêm field và validation vào `ProductRequest`.
 4. Thêm field vào `ProductResponse`.
@@ -2087,7 +2088,7 @@ SupplierServiceTest.java
 ### Tuần 4: Database và CRUD
 
 - SQL cơ bản, khóa chính/ngoại, join.
-- JPA Entity lifecycle, Repository, EntityGraph, locking và Flyway V1–V4.
+- JPA Entity lifecycle, Repository, EntityGraph, locking và Flyway V1–V5.
 - PostgreSQL constraint, composite index và `EXPLAIN ANALYZE`.
 - Đọc module `product`, làm bài SKU và search.
 
@@ -2178,7 +2179,7 @@ Bạn đã nắm nền tảng khi có thể tự trả lời và minh họa bằ
 - [ ] Pessimistic lock chống overselling ra sao và có trade-off gì?
 - [ ] PostgreSQL constraint khác Java validation thế nào?
 - [ ] Cách dùng `EXPLAIN ANALYZE` để đánh giá index?
-- [ ] V1–V4 thay đổi schema theo thứ tự nào và migration tiếp theo mang version gì?
+- [ ] V1–V5 thay đổi schema theo thứ tự nào và migration tiếp theo mang version gì?
 - [ ] Unit test khác integration test ra sao?
 - [ ] Bạn có thể tự thêm một field từ migration đến API và test không?
 
@@ -2356,8 +2357,9 @@ Flyway lưu checksum. Sửa file làm lịch sử source khác database đã tri
 - V2: role, user, category, product và customer mẫu.
 - V3: Permission, bảng Role–Permission, ownership constraint và unique order item.
 - V4: cho phép phone của customer mới đăng ký chưa có ngay.
+- V5: siết cờ boolean `NOT NULL` và thêm check constraint cho tiền, tồn kho, số lượng, đơn giá và trạng thái đơn hàng.
 
-Migration tiếp theo phải là V5 hoặc version cao hơn chưa dùng.
+Migration tiếp theo phải là V6 hoặc version cao hơn chưa dùng.
 
 #### `baseline-on-migrate` dùng khi nào?
 
@@ -2463,7 +2465,7 @@ Với mỗi công nghệ, bạn phải làm được ít nhất bốn việc:
 | Spring Boot | main class, `application.yml` | starter, auto-config, DI, profile |
 | Spring Security | `SecurityConfig`, controllers | filter chain, permission, ownership, 401/403 |
 | Spring Data JPA | repositories, entities | query, fetch, transaction, lock, N+1 |
-| PostgreSQL | V1–V4 migrations | constraint, index, lock, transaction |
+| PostgreSQL | V1–V5 migrations | constraint, index, lock, transaction |
 | Flyway | migration folder | history, checksum, forward-fix |
 | REST API | controllers, DTO, handler | method/status/validation/error contract |
 | JWT | provider, filter, AuthService | sign/validate/refresh/rotate/revoke |
@@ -2477,7 +2479,7 @@ Không nhìn tài liệu, hãy thực hiện:
 3. Chỉ ra ba vị trí có validation/authorization.
 4. Giải thích hai transaction có thể tranh chấp stock thế nào.
 5. Viết SQL JOIN xem một order.
-6. Nói cách V1–V4 tạo schema hiện tại.
+6. Nói cách V1–V5 tạo schema hiện tại.
 7. Mô tả test chứng minh refresh token cũ không dùng lại.
 8. Nêu ba giới hạn và hướng nâng cấp.
 

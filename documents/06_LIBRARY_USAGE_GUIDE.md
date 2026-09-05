@@ -118,6 +118,7 @@ Sinh constructor cho các field `final` hoặc field có `@NonNull`.
 @RequiredArgsConstructor
 public class ProductService {
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
 }
 ```

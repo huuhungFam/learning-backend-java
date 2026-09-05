@@ -112,7 +112,7 @@ Khi mở `http://127.0.0.1:5173`, trình duyệt:
 
 ### Chạy toàn bộ hệ thống
 
-Trước lần chạy đầu, kiểm tra công cụ. Nếu lệnh `node` hoặc `npm` không tồn tại, hãy cài Node.js 20 LTS rồi mở terminal mới:
+Trước lần chạy đầu, kiểm tra công cụ. Nếu lệnh `node` hoặc `npm` không tồn tại, hãy cài Node.js 24 LTS rồi mở terminal mới. Node.js 20 đã hết vòng đời hỗ trợ nên không phù hợp để bắt đầu môi trường học mới:
 
 ```powershell
 node --version
@@ -999,6 +999,32 @@ const response = await fetch("/api/v1/products?page=1&size=10", {
 
 ### 12.2 Wrapper generic của project
 
+Source thật dùng helper đọc JSON có fallback để proxy/gateway trả HTML không làm mất HTTP status:
+
+```ts
+async function readApiResponse<T>(
+  response: Response
+): Promise<ApiResponse<T>> {
+  try {
+    const parsed = await response.json() as Partial<ApiResponse<T>>;
+    return {
+      ...parsed,
+      status: typeof parsed.status === "number"
+        ? parsed.status
+        : response.status,
+      message: parsed.message
+        || response.statusText
+        || `HTTP ${response.status}`
+    };
+  } catch {
+    return {
+      status: response.status,
+      message: response.statusText || `HTTP ${response.status}`
+    };
+  }
+}
+```
+
 ```ts
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -1015,8 +1041,16 @@ async function request<T>(
     : options.token;
 
   const headers: Record<string, string> = {
-    "Content-Type": "application/json"
+    Accept: "application/json"
   };
+
+  const body = options.body === undefined
+    ? undefined
+    : JSON.stringify(options.body);
+
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
 
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -1025,22 +1059,25 @@ async function request<T>(
   const response = await fetch(`/api/v1${path}`, {
     method: options.method ?? "GET",
     headers,
-    body: options.body
-      ? JSON.stringify(options.body)
-      : undefined
+    body
   });
 
-  const json = (await response.json()) as ApiResponse<T>;
+  const json = await readApiResponse<T>(response);
 
   if (!response.ok) {
-    throw new ApiError(json);
+    throw new ApiError(
+      json,
+      response.headers.get("X-Request-Id") ?? undefined
+    );
   }
 
   return json.data as T;
 }
 ```
 
-Wrapper gom các việc lặp lại: URL prefix, JSON, token, mở `data` và chuyển lỗi.
+Wrapper gom các việc lặp lại: URL prefix, JSON, token, mở `data`, giữ request ID và chuyển lỗi. Chỉ gắn `Content-Type: application/json` khi thật sự có body; GET/DELETE không body không cần header này và tránh được preflight CORS thừa trong một số cách triển khai.
+
+Source lấy prefix từ `import.meta.env.VITE_API_BASE_URL`, mặc định `/api/v1`. Dev dùng Vite proxy; production nên reverse-proxy `/api` cùng origin hoặc đặt URL public của backend khi build. Mọi biến `VITE_*` đều có thể đọc trong bundle phía trình duyệt, vì vậy không được đặt JWT secret, database password hay API key bí mật vào đó.
 
 ### 12.3 Module API theo tài nguyên
 
@@ -1089,7 +1126,7 @@ return request<PageResponse<Product>>(`/products/search?${params}`);
 
 ### 12.5 Các trường hợp response đặc biệt
 
-Wrapper hiện giả định backend luôn trả JSON theo `ApiResponse<T>`. Nếu endpoint trả `204 No Content`, file hoặc text, cần xử lý riêng trước `response.json()`.
+`readApiResponse()` của project bắt lỗi parse JSON. Nếu proxy/gateway trả HTML hoặc text, frontend vẫn giữ HTTP status và `X-Request-Id` để báo lỗi hữu ích. Với endpoint trả file/stream thì vẫn phải có wrapper riêng; không nên ép mọi response qua JSON.
 
 ---
 
@@ -1144,7 +1181,7 @@ Chỉ xóa `localStorage` là logout phía giao diện. Project còn gọi `/aut
 
 ### 13.4 Access token hết hạn và refresh token
 
-`api.ts` hiện thử refresh khi API nghiệp vụ trả `401`, lưu cặp token mới rồi gọi lại request cũ đúng một lần. Cờ retry là bắt buộc để tránh vòng lặp vô hạn nếu token mới vẫn không hợp lệ.
+`api.ts` hiện thử refresh khi API nghiệp vụ trả `401`, lưu cặp token mới rồi gọi lại request cũ đúng một lần. Cờ retry chặn vòng lặp vô hạn. Biến Promise dùng chung tạo cơ chế **single-flight**: nếu nhiều request cùng nhận 401, tất cả chờ một refresh request thay vì đồng thời dùng cùng refresh token. Điều này đặc biệt quan trọng vì backend dùng token rotation; refresh token cũ bị thu hồi ngay sau lần đổi đầu tiên.
 
 ### 13.5 Rủi ro localStorage
 
@@ -1436,7 +1473,7 @@ Token hợp lệ nhưng thiếu permission hoặc request vi phạm ownership. X
 
 ## 18. Testing frontend nên học gì tiếp?
 
-Project đã cấu hình Vitest và có các test đầu tiên trong `src/lib/*.test.ts`. Các bước tiếp theo phù hợp:
+Project đã cấu hình Vitest và có test cho format, error helper và API wrapper trong `src/lib/*.test.ts`. `api.test.ts` chứng minh refresh single-flight và fallback khi upstream không trả JSON. Các bước tiếp theo phù hợp:
 
 - **Vitest**: test runner tích hợp tốt với Vite.
 - **React Testing Library**: test theo cách người dùng tương tác.
@@ -1529,9 +1566,9 @@ Bản cơ bản dùng `window.confirm`. Bản tốt hơn tạo modal có focus m
 - Hiển thị thành tiền từng dòng và tổng tạm tính.
 - Backend vẫn tính lại tổng tiền, không tin số frontend gửi.
 
-### Bài 7: Tự refresh access token
+### Bài 7: Đọc và mở rộng cơ chế tự refresh access token
 
-Khi API trả 401 do access token hết hạn:
+Project đã thực hiện luồng sau. Hãy đọc `api.ts`, lần từng bước và mở rộng test trước khi sửa hành vi:
 
 1. Chỉ cho một request refresh chạy tại một thời điểm.
 2. Gửi refresh token tới backend.
@@ -1539,7 +1576,7 @@ Khi API trả 401 do access token hết hạn:
 4. Gọi lại request cũ một lần.
 5. Nếu refresh thất bại, xóa token và đưa người dùng về trạng thái đăng nhập.
 
-Tránh vòng lặp refresh vô hạn và không refresh cho chính endpoint login/refresh.
+Tránh vòng lặp refresh vô hạn, không refresh cho chính endpoint login/refresh và luôn dùng access token mới khi retry. Bài thực hành: thêm test refresh thất bại phải xóa token, sau đó thêm thông báo “phiên đã hết hạn” ở component.
 
 ### Bài 8: Tạo màn hình Product Detail
 

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
 
 /**
  * [TẦNG CONTROLLER - ĐƠN HÀNG]
@@ -41,7 +42,9 @@ public class OrderController {
 
     @PreAuthorize("hasAnyAuthority('ORDER_VIEW_ALL', 'ORDER_VIEW_OWN')")
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<OrderResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<OrderResponse>> getById(
+            @PathVariable @Positive(message = "ID đơn hàng phải lớn hơn 0") Long id
+    ) {
         return ResponseEntity.ok(ApiResponse.<OrderResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Lấy đơn hàng thành công")
@@ -52,7 +55,7 @@ public class OrderController {
     @PreAuthorize("hasAuthority('ORDER_VIEW_ALL')")
     @GetMapping("/customer/{customerId}")
     public ResponseEntity<ApiResponse<PageResponse<OrderResponse>>> getByCustomer(
-            @PathVariable Long customerId,
+            @PathVariable @Positive(message = "ID khách hàng phải lớn hơn 0") Long customerId,
             @RequestParam(defaultValue = "1") @Min(1) int page,
             @RequestParam(defaultValue = "10") @Min(1) @Max(100) int size
     ) {
@@ -97,7 +100,7 @@ public class OrderController {
     @PreAuthorize("hasAuthority('ORDER_STATUS_UPDATE')")
     @PatchMapping("/{id}/status")
     public ResponseEntity<ApiResponse<OrderResponse>> updateStatus(
-            @PathVariable Long id,
+            @PathVariable @Positive(message = "ID đơn hàng phải lớn hơn 0") Long id,
             @RequestParam OrderStatus status
     ) {
         return ResponseEntity.ok(ApiResponse.<OrderResponse>builder()

@@ -158,7 +158,8 @@ public class AuthService {
         refreshToken.setExpiryDate(LocalDateTime.now().plusNanos(Math.multiplyExact(refreshTokenDurationMs, 1_000_000)));
         // Chỉ lưu hash. Nếu DB bị lộ, attacker không thể dùng trực tiếp giá trị trong cột token.
         refreshToken.setToken(hashToken(rawToken));
-        return new CreatedRefreshToken(refreshTokenRepository.save(refreshToken), rawToken);
+        refreshTokenRepository.save(refreshToken);
+        return new CreatedRefreshToken(rawToken);
     }
 
     /**
@@ -242,6 +243,6 @@ public class AuthService {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
-    private record CreatedRefreshToken(RefreshToken entity, String rawToken) {
+    private record CreatedRefreshToken(String rawToken) {
     }
 }

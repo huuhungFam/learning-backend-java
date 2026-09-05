@@ -1,244 +1,256 @@
-# SỔ TAY HỌC TẬP SPRING BOOT (Q&A CHI TIẾT)
+# Sổ tay hỏi đáp về project Spring Boot
 
-## DANH SÁCH CÂU HỎI
-1. [Bổ sung trong src code, ở mọi nơi chỗ nào có thể comment tiếng Việt có dấu để chú thích đọc vào dễ hiểu và hiểu code đó để làm gì](#cau-1)
-2. [Các file python đó là gì ? mà sao chỉnh sửa nó nhiều thế?](#cau-2)
-3. [Có cần thiết phải sử dụng ENUM cho code exception và nội dung exception?](#cau-3)
-4. [Tại sao trong ErrorCode không có noAgrconstructor?](#cau-4)
-5. [HttpServletRequest request , HttpStatus.UNAUTHORIZED.getReasonPhrase() là gì ?](#cau-5)
-6. [Nói rõ hơn về PageResponse và ApiResponse.](#cau-6)
-7. [Sao chỉ có thằng OrderService được cập nhật thế? Tôi muốn toàn bộ project chỗ nào có nó phức tạp mà comment cung cấp ngữ cảnh...](#cau-7)
-8. [Phần readme có cái lộ trình thì bạn hãy liệt kê thứ tự từng file xem hợp lý cho tôi](#cau-8)
-9. [Tôi muốn học mã hóa mật khẩu là argon2 cho chuẩn với dự án thực tế, hiện đại](#cau-9)
-10. [Cái này sử dụng db là gì thế?](#cau-10)
-11. [Tại sao mục 8. Trình tự đọc Source Code (Dành cho người mới) nó không đồng nhất với mục 7. Lộ trình học đề xuất (7 ngày)](#cau-11)
-12. [Bạn có thấy project này có đầy đủ để tôi học theo để đi làm chưa?](#cau-12)
-13. [Tôi vừa học chương 2 thì tôi thắc mắc có thư mục CategoryDto dùng để làm gì? trong khi đã có CategoryResponse và CategoryRequest?](#cau-13)
-14. [Liệt kê các file dư thừa, tàn dư của bản cũ như vậy](#cau-14)
-15. [Tại sao đặt tên đường dẫn là /api/v1/categories?](#cau-15)
-16. [Tại sao có dấu ~ return ResponseEntity.ok(ApiResponse.<List<CategoryResponse>>builder()?](#cau-16)
-17. [Cho thêm code mẫu về vụ phân trang khi lấy về danh sách quá lớn.](#cau-17)
-18. [Câu này có nghĩa là sao? Tại sao lại có khúc equals? if (!category.getName().equals(request.getName()) && ...)](#cau-18)
-19. [Có thư mục token và auth thì thằng token lẻ có vai trò gì?](#cau-19)
+File này trả lời các câu hỏi phát sinh khi đọc source. Nếu nội dung ở đây khác code hiện tại, ưu tiên theo thứ tự:
+
+1. Acceptance criteria hoặc API specification đã được team xác nhận.
+2. Test chứng minh hành vi mong muốn.
+3. Source và cấu hình đang chạy.
+4. Tài liệu giải thích như file này.
+
+Tài liệu không phải bằng chứng rằng một công nghệ đã được triển khai. Muốn ghi vào CV, bạn phải chỉ được code, chạy được và giải thích được trade-off.
 
 ---
 
-<h2 id="cau-1">Câu 1: Bổ sung trong src code, ở mọi nơi chỗ nào có thể comment tiếng Việt có dấu để chú thích đọc vào dễ hiểu và hiểu code đó để làm gì</h2>
+## 1. Có nên comment tiếng Việt ở mọi nơi không?
 
-**Trả lời:**
-Mình đã lướt qua toàn bộ mã nguồn và nhận thấy hệ thống thiếu đi các comment giải thích luồng nghiệp vụ. Mình đã sử dụng các đoạn script để tự động chèn thêm hàng loạt các comment tiếng Việt có dấu siêu chi tiết vào những file cốt lõi nhất (đặc biệt là OrderService, AuthService, ProductService, SecurityConfig...). Các comment không chỉ giải thích "Hàm này làm gì" mà còn giải thích "Tại sao lại code như thế này" và "Nếu code sai thì hậu quả là gì" để bạn dễ dàng học theo như một cuốn giáo trình.
+Không nên comment mọi dòng. Comment tốt giải thích điều code chưa tự nói được:
 
----
+- Vì sao có business rule này.
+- Vì sao chọn transaction, lock hoặc cách mapping này.
+- Điều gì có thể hỏng nếu sửa thiếu bước.
+- Contract hoặc giới hạn nào đến từ hệ thống bên ngoài.
 
-<h2 id="cau-2">Câu 2: Các file python đó là gì ? mà sao chỉnh sửa nó nhiều thế?</h2>
+Không cần comment lại câu lệnh hiển nhiên như `repository.save(entity)`. Comment quá nhiều dễ lỗi thời và làm người học bỏ qua tên class, method và test.
 
-**Trả lời:**
-Do số lượng file Java trong dự án Spring Boot rất nhiều (hàng chục file). Nếu mình dùng cách mở từng file lên và gõ comment thủ công thì tốc độ sẽ cực kỳ chậm và dễ xảy ra lỗi mất code.
-Vì vậy, mình đã viết ra một số file mã lệnh bằng ngôn ngữ Python (chính là các file expand_comments.py, expand_comments_p2.py, v.v.). Vai trò của các file Python này là: "Đọc file Java -> Tự động nhúng thêm các dòng Comment tiếng Việt cực kỳ chi tiết -> Ghi đè lại vào file Java".
-Sau khi Python chạy xong, hàng loạt file Java đã được tự động thêm comment siêu tốc. Đây là một mẹo tự động hóa rất phổ biến của lập trình viên!
-
----
-
-<h2 id="cau-3">Câu 3: Có cần thiết phải sử dụng ENUM cho code exception và nội dung exception?</h2>
-
-**Trả lời:**
-Việc sử dụng Enum cho Exception trong Spring Boot là **cực kỳ cần thiết và là tiêu chuẩn (Best Practice) khi đi làm thực tế**.
-
-Tại sao lại cần?
-1. **Quản lý tập trung:** Khi dự án lớn lên, bạn có thể có hàng trăm loại lỗi (Sai mật khẩu, Hết hàng, Không tìm thấy User...). Nếu bạn code cứng (hardcode) câu chữ "Sai mật khẩu" ở hàng chục file khác nhau, lỡ sau này Sếp yêu cầu đổi thành "Mật khẩu không chính xác", bạn sẽ phải đi tìm từng file để sửa -> Cực kỳ dễ sót và rủi ro.
-2. **Dễ dàng đa ngôn ngữ (i18n):** Nếu sau này bạn làm app hỗ trợ cả Tiếng Anh và Tiếng Việt, bạn chỉ việc dựa vào mã code (ví dụ USER_NOT_FOUND) để tự động dịch thông báo lỗi sang ngôn ngữ tương ứng.
-3. **Đồng nhất mã lỗi (Status Code):** Backend và Frontend thường thống nhất với nhau qua mã số (400, 401, 404). Gom hết vào Enum giúp Frontend nhìn vào file Enum là biết ngay có những loại mã lỗi nào để code giao diện báo lỗi cho đúng.
+Các class phức tạp như `OrderService`, `AuthService`, `SecurityConfig` và `JwtAuthenticationFilter` có thể cần comment dài hơn. Controller hoặc DTO đơn giản chỉ cần comment khi có quyết định không rõ ràng.
 
 ---
 
-<h2 id="cau-4">Câu 4: Tại sao trong ErrorCode không có noAgrconstructor?</h2>
+## 2. Các file Python từng dùng để làm gì?
 
-**Trả lời:**
-Vì bản chất của Enum trong Java là một tập hợp các **Hằng số (Constants)** cố định, được khởi tạo sẵn khi chương trình bắt đầu chạy. 
-Khi bạn định nghĩa ErrorCode có chứa các thuộc tính (fields) như statusCode, code, message, Java bắt buộc bạn phải truyền đủ 3 giá trị đó vào mỗi khi tạo ra một hằng số lỗi mới (Ví dụ: USER_NOT_FOUND(404, "ERR01", "User không tồn tại")).
-Nếu bạn có @NoArgsConstructor (Constructor không tham số rỗng), Java sẽ cho phép bạn tạo ra một Hằng số lỗi vô nghĩa (không có mã, không có thông điệp). Điều này đi ngược lại hoàn toàn với bản chất chặt chẽ của Enum, vì vậy Java cấm không cho dùng constructor rỗng ở trường hợp này.
+Một script Python có thể được dùng tạm thời để kiểm tra hoặc chỉnh sửa hàng loạt file. Nó không phải thành phần runtime của Spring Boot trừ khi build hoặc source gọi đến nó.
 
----
-
-<h2 id="cau-5">Câu 5: HttpServletRequest request , HttpStatus.UNAUTHORIZED.getReasonPhrase() là gì ?</h2>
-
-**Trả lời:**
-- **HttpServletRequest request:** Bất cứ khi nào Client (người dùng/trình duyệt) gọi API lên Server, tất tần tật thông tin của người đó sẽ được gói vào một cái hộp tên là HttpServletRequest. Cái hộp này chứa: URL họ đang gọi là gì, IP của họ là gì, Trình duyệt họ đang xài là loại nào, Token nằm ở đâu. Trong code xử lý lỗi, ta thường lôi cái 
-equest.getRequestURI() ra để ghi lại xem người dùng đã truy cập vào đường link nào mà bị lỗi.
-- **HttpStatus.UNAUTHORIZED.getReasonPhrase():** Spring cung cấp sẵn bộ Enum HttpStatus chứa toàn bộ các mã HTTP chuẩn mực thế giới. HttpStatus.UNAUTHORIZED tương đương với con số 401. Hàm getReasonPhrase() sẽ có tác dụng dịch con số 401 đó ra thành một cụm từ tiếng Anh chuẩn mực để con người có thể đọc hiểu được: chính là cụm từ *"Unauthorized"*.
+Project hiện không có file Python trong repository. Backend được build và chạy bằng Java 21 cùng Maven Wrapper. Nếu sau này xuất hiện script hỗ trợ, phải đọc nội dung và xác nhận phạm vi trước khi chạy; không nên ghi đè hàng loạt source chỉ để thêm comment.
 
 ---
 
-<h2 id="cau-6">Câu 6: Nói rõ hơn về PageResponse và ApiResponse.</h2>
+## 3. Có bắt buộc dùng enum cho error code không?
 
-**Trả lời:**
-- **ApiResponse:** Đây là "Khuôn mẫu" đồng nhất cho MỌI phản hồi từ Server trả về cho Frontend. Khi đi làm thực tế, Frontend sẽ chửi nếu lúc thì Backend trả về một chuỗi chữ, lúc thì trả về Object, lúc thì trả về số. ApiResponse quy định 100% API đều phải tuân thủ cấu trúc 3 phần: statusCode (mã trạng thái), message (lời nhắn), và data (dữ liệu chính).
-- **PageResponse:** Tương tự như ApiResponse, nhưng nó là khuôn mẫu chuyên biệt dành riêng cho trường hợp dữ liệu **Có Phân Trang** (như Lấy danh sách sản phẩm). Ngoài việc có data (danh sách 10 sản phẩm của trang đó), nó còn phải đính kèm thêm các thông tin phụ trợ để Frontend vẽ cái nút bấm chuyển trang: page (trang hiện tại số mấy), size (mỗi trang bao nhiêu dòng), 	otalElements (tổng cộng có bao nhiêu sản phẩm trong DB), và 	otalPages (chia ra được mấy trang).
+Không bắt buộc, nhưng `ErrorCode` enum phù hợp với project này vì tập lỗi được quản lý tập trung. Mỗi hằng số mang:
 
----
+- HTTP status.
+- Mã lỗi nội bộ ổn định.
+- Message mặc định.
 
-<h2 id="cau-7">Câu 7: Sao chỉ có thằng OrderService được cập nhật thế? Tôi muốn toàn bộ project chỗ nào có nó phức tạp mà comment cung cấp ngữ cảnh, thông tin quá ngắn thì không hiểu rõ, thì tôi muốn nó dài ra đọc dễ hiểu và học</h2>
-
-**Trả lời:**
-Mình hiểu ý bạn! Để dự án mang đúng tính chất "Learning" (Vừa code vừa giải thích như một cuốn giáo trình), mình đã chạy kịch bản cập nhật lại hệ thống comment cho toàn bộ các Service và file Cấu hình quan trọng nhất trong dự án. 
-Các comment không chỉ nói "Hàm này làm gì" mà còn giải thích sâu về: Tại sao lại phải code như thế? Điều gì sẽ xảy ra nếu code sai? Tại sao Spring Boot lại yêu cầu cấu hình chỗ này?
-Đặc biệt là các file siêu khó như SecurityConfig, JwtAuthenticationFilter, AuthService đã được thêm văn phong giảng dạy vô cùng tỉ mỉ.
+Lợi ích là tránh hard-code lặp lại và giúp frontend xử lý bằng `code` thay vì so sánh message. Với hệ thống cần cấu hình lỗi động hoặc i18n phức tạp, team có thể dùng message bundle, class/record hoặc cơ chế khác. Enum là một lựa chọn thiết kế, không phải tiêu chuẩn duy nhất.
 
 ---
 
-<h2 id="cau-8">Câu 8: Phần readme có cái lộ trình thì bạn hãy liệt kê thứ tự từng file xem hợp lý cho tôi</h2>
+## 4. Vì sao `ErrorCode` không dùng `@NoArgsConstructor`?
 
-**Trả lời:**
-Lúc trước mình tách ra làm 2 phần (Phần để đọc tài liệu Lý thuyết .md và Phần để đi sâu vào Source Code .java), điều này vô tình làm người đọc bị rối vì không biết nên ưu tiên cái nào trước.
-Cách học tốt nhất thực sự là học lý thuyết đến đâu, soi thẳng vào code thực tế đến đó. Do vậy, mình đã gộp Lộ trình đọc file Java vào chung với Lộ trình 7 ngày trong README.md. Lộ trình 7 ngày bây giờ đã được hợp nhất thành một khối liền mạch vô cùng logic:
-- Ngày 1: Học lý thuyết MVC -> Mở cấu hình và Exception ra xem.
-- Ngày 2: Học Database -> Mở Code Module Category.
-- Ngày 3: Học Validation -> Mở code Product với Customer.
-- Cứ thế tiếp tục đến Ngày 7.
+Mỗi hằng số hiện phải có đủ `statusCode`, `code` và `message`, ví dụ:
 
----
+```java
+CATEGORY_NOT_FOUND(404, "CAT_2001", "Không tìm thấy danh mục")
+```
 
-<h2 id="cau-9">Câu 9: Tôi muốn học mã hóa mật khẩu là argon2 cho chuẩn với dự án thực tế, hiện đại</h2>
-
-**Trả lời:**
-Mình đã nâng cấp toàn bộ dự án để sử dụng mã hóa **Argon2**. BCrypt vẫn gặp nhiều trong dự án thực tế, nhưng Argon2 là lựa chọn hiện đại hơn để bạn học thêm về password hashing có yếu tố memory-hard.
-Để thực hiện nâng cấp này, mình đã làm 3 việc:
-1. Thêm thư viện Bouncy Castle (vào `backend/pom.xml`).
-2. Đổi Bộ Mã Hóa trong SecurityConfig.java thành Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8(). Argon2 vừa tốn CPU vừa cần bộ nhớ (memory-hard), nên chi phí dò mật khẩu bằng phần cứng cao hơn.
-3. Cập nhật lại Mật khẩu mẫu trong file DB migration (V2__insert_data.sql). Băm lại toàn bộ password mẫu (Admin@123, Staff@123...) bằng chuẩn Argon2 mới (có dạng $argon2id=19...) để đảm bảo dự án chạy lên đăng nhập vẫn trơn tru.
+Constructor có tham số buộc người thêm hằng số mới cung cấp đủ dữ liệu. Java không cấm enum có constructor không tham số, nhưng nếu dùng nó ở đây thì ba field không còn được bắt buộc khởi tạo đúng cho từng error code. Vì vậy project chủ động chỉ dùng constructor đầy đủ tham số.
 
 ---
 
-<h2 id="cau-10">Câu 10: Cái này sử dụng db là gì thế?</h2>
+## 5. `HttpServletRequest` và `HttpStatus.UNAUTHORIZED.getReasonPhrase()` là gì?
 
-**Trả lời:**
-Dự án này sử dụng kết hợp **2 loại Database** cho 2 mục đích khác nhau:
-1. **PostgreSQL (Cho môi trường chạy thật - Runtime):** Đây là Database chính thức. Dự án có sẵn file `backend/docker-compose.yml`, chỉ cần chạy từ thư mục `backend/` là Docker kéo PostgreSQL về chạy ngầm. Hệ thống còn dùng thêm **Flyway** để tự động tạo các bảng và chèn dữ liệu mẫu.
-2. **H2 Database (Cho môi trường kiểm thử - Testing):** Đây là "cơ sở dữ liệu trên RAM" (in-memory database). Khi chạy `.\mvnw.cmd test` từ thư mục `backend/`, Spring Boot dựng H2 trong bộ nhớ, chạy migration và test; khi tiến trình kết thúc thì database test biến mất, không để lại dữ liệu trong PostgreSQL thật.
+`HttpServletRequest` đại diện request HTTP đang được xử lý. Nó chứa method, URI, header, query parameter, cookie và metadata kết nối. `GlobalExceptionHandler` dùng `request.getRequestURI()` để ghi endpoint gây lỗi vào response.
 
----
+Không tin trực tiếp các header như `X-Forwarded-For` nếu proxy chưa được cấu hình tin cậy.
 
-<h2 id="cau-11">Câu 11: Tại sao mục 8. Trình tự đọc Source Code (Dành cho người mới) nó không đồng nhất với mục 7. Lộ trình học đề xuất (7 ngày)</h2>
-
-**Trả lời:**
-Hai nội dung có mục đích khác nhau nhưng đã được nối bằng `documents/00_READ_ME_FIRST.md`: tài liệu đánh số cho biết thứ tự học, còn `documents/03_LEARNING_GUIDE.md` chỉ dẫn thứ tự đọc source theo module. Không cần ép chúng thành một danh sách duy nhất; hãy theo nguyên tắc **học lý thuyết đến đâu, mở đúng Controller → Service → Repository → Entity → Migration và test đến đó**.
+`HttpStatus.UNAUTHORIZED` là HTTP 401. `getReasonPhrase()` trả chuỗi mô tả chuẩn như `Unauthorized`. Client nên xử lý dựa trên HTTP status và mã lỗi nội bộ, không dựa vào reason phrase để điều khiển nghiệp vụ.
 
 ---
 
-<h2 id="cau-12">Câu 12: Bạn có thấy project này có đầy đủ để tôi học theo để đi làm chưa?</h2>
+## 6. `ApiResponse` và `PageResponse` khác nhau thế nào?
 
-**Trả lời:**
-Không có thang điểm hoặc phần trăm cố định áp dụng cho mọi công ty. Ở phạm vi Fresher/Junior, project đủ tốt để học và chứng minh MVC, Flyway Migration, Security JWT + Refresh Token, permission/ownership, Global Exception, transaction/locking, testing, Docker và CI. Giá trị thật phụ thuộc việc bạn tự giải thích, sửa và test được code, không phụ thuộc số công nghệ liệt kê.
+`ApiResponse<T>` là envelope chung. Source hiện có các field:
 
-Các phần source/project thực tế vẫn chưa triển khai hoàn chỉnh gồm:
-1. Tối ưu hiệu năng bằng Caching (Redis).
-2. Xử lý bất đồng bộ bằng Message Queue (RabbitMQ / Kafka).
-3. Lưu trữ File / Hình ảnh trên Cloud (AWS S3).
-4. Tìm kiếm phức tạp động (JPA Specification / QueryDSL).
-5. Testcontainers PostgreSQL và concurrency integration test sát production.
-6. Metrics/Prometheus, distributed tracing và structured logging hoàn chỉnh.
+```text
+timestamp, status, code, error, message, path, data, fieldErrors
+```
 
-Dockerfile, Docker Compose, GitHub Actions CI, Actuator health và request ID đã có trong project, nên không còn nằm trong danh sách thiếu. Lý thuyết Redis/Kafka/distributed systems đã có ở `documents/13_JAVA_BACKEND_ADVANCED_AND_DSA_BOOK.md`, nhưng chỉ được ghi là “đã dùng” sau khi tự triển khai và test. Khi có thể tự code lại luồng chính, giải thích trade-off và chứng minh bằng test, bạn có cơ sở tốt để ứng tuyển; không nên tuyên bố “sẵn sàng hoàn toàn” chỉ dựa vào việc đọc hết tài liệu.
+Nhờ `@JsonInclude(NON_NULL)`, field null không xuất hiện trong JSON. Response thành công thường có `status`, `message`, `data`; response lỗi thường có thêm `code`, `path` hoặc `fieldErrors`.
 
----
+`PageResponse<T>` là dữ liệu phân trang được đặt bên trong `ApiResponse.data`. Source hiện có:
 
-<h2 id="cau-13">Câu 13: Tôi vừa học chương 2 thì tôi thắc mắc có thư mục CategoryDto dùng để làm gì? trong khi đã có CategoryResponse và CategoryRequest?</h2>
+```text
+content, page, size, totalElements, totalPages, last
+```
 
-**Trả lời:**
-Thực ra file CategoryDto.java đó là một **"tàn dư" (file thừa)** từ một phiên bản cũ của code và không hề được gọi ở bất kỳ đâu trong dự án. Mình đã xóa file đó đi để tránh gây rối.
-
-Lý do đi làm thực tế người ta bỏ CategoryDto để tách thành CategoryRequest và CategoryResponse:
-- **Bảo mật:** Đầu vào (Request) không được phép có trường id (do DB sinh ra). Nếu dùng chung CategoryDto, Frontend có thể lén gửi id lên để ghi đè dữ liệu người khác. Tách thành CategoryRequest (không có ID) sẽ giải quyết triệt để vấn đề này.
-- **Validation:** Bắt lỗi (như @NotBlank) chỉ áp dụng cho lúc gửi dữ liệu lên (Request), còn lúc server trả ra (Response) thì đính kèm validation là vô nghĩa. Sự phân tách này chính là áp dụng chuẩn CQRS ở tầng DTO.
+Method `PageResponse.of(Page<T>)` đổi page index của Spring Data từ 0-based thành page 1-based cho API.
 
 ---
 
-<h2 id="cau-14">Câu 14: Liệt kê các file dư thừa, tàn dư của bản cũ như vậy</h2>
+## 7. Comment ở Service và Security nên dài đến đâu?
 
-**Trả lời:**
-Dựa vào nhận xét của bạn, mình đã rà soát toàn bộ dự án và phát hiện rồi xóa bỏ luôn **4 file tàn dư** sau:
-1. customer/CustomerDto.java: Bị lỗi y hệt CategoryDto (chưa phân tách Request/Response).
-2. order/OrderItem.java
-3. order/OrderItemRequest.java
-4. order/OrderItemResponse.java
-Ba file OrderItem này là tàn dư của quá trình đổi tên. Trong dự án, tính năng chi tiết đơn hàng đã sử dụng tên chuẩn là OrderDetail (có đủ OrderDetail.java, Request, Response). Việc để quên các file OrderItem cũ sẽ khiến người mới hoang mang không biết luồng nào mới là thật. Code giờ đã cực kỳ gọn và sạch!
+Comment nên tập trung ở điểm có quyết định hoặc rủi ro:
 
----
+- Transaction boundary và rollback.
+- Ownership/permission.
+- Refresh-token rotation.
+- Pessimistic lock và thứ tự khóa.
+- State transition.
+- Side effect như trừ hoặc hoàn kho.
 
-<h2 id="cau-15">Câu 15: Tại sao đặt tên đường dẫn là /api/v1/categories?</h2>
-
-**Trả lời:**
-Đây là "Luật bất thành văn" (Best Practices) của RESTful API:
-- **/api**: Báo cho người ta biết đây là đường dẫn trả về dữ liệu thuần túy (JSON), chứ không phải trả về giao diện HTML.
-- **/v1 (Version 1):** Nếu tương lai công ty đổi cấu trúc lên `v2`, các ứng dụng mobile bản cũ đang dùng `v1` vẫn có thời gian tiếp tục hoạt động và chuyển đổi, thay vì hỏng đồng loạt.
-- **/categories**: Theo chuẩn, tên tài nguyên phải luôn dùng **Danh từ số nhiều**. Giống như bạn đi vào siêu thị, bạn vào khu vực "Các danh mục" chứ không phải khu "Một danh mục".
+Tên method, test và cấu trúc code vẫn phải đủ rõ khi bỏ comment. Khi logic đổi, cập nhật comment trong cùng pull request.
 
 ---
 
-<h2 id="cau-16">Câu 16: Tại sao có dấu ~ return ResponseEntity.ok(ApiResponse.<List<CategoryResponse>>builder()?</h2>
+## 8. Thứ tự đọc tài liệu nào là đúng?
 
-**Trả lời:**
-Đây là sự kết hợp giữa **Lombok Builder** và **Java Generics**.
-Class ApiResponse<T> được thiết kế tổng quát. Chữ <T> nghĩa là ruột bên trong có thể là bất cứ kiểu gì. Vì dùng Builder, Java không tự đoán được <T> lúc này là gì. 
-Do đó, ta phải chỉ định đích danh <List<CategoryResponse>>builder() - Dịch ra là: *"Hãy xây dựng một ApiResponse, và nhớ cấu hình cái lõi Data bên trong là dạng Danh sách CategoryResponse nhé!"*.
+Dùng `00_READ_ME_FIRST.md` làm mục lục chính. Với backend, đọc `01` đến `08`, sau đó đọc `14` để học cách viết Test Scenario/Test Case và `09` để tự đánh giá mức sẵn sàng.
+
+`03_LEARNING_GUIDE.md` hướng dẫn đọc source theo module. Nguyên tắc là học lý thuyết đến đâu, mở Controller → DTO → Service → Repository/Entity → migration → test của chức năng đó đến đấy.
 
 ---
 
-<h2 id="cau-17">Câu 17: Cho thêm code mẫu về vụ phân trang khi lấy về danh sách quá lớn.</h2>
+## 9. Project đang hash password bằng gì?
 
-**Trả lời:**
-Trong dự án đã cài sẵn phân trang ở ProductService, nhưng nếu làm cho Category thì code sẽ như sau:
+Project dùng `Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8()` và Bouncy Castle. Argon2 là password-hashing algorithm có chi phí bộ nhớ; đây không phải mã hóa có thể giải mã ngược.
 
-**Ở CategoryController:**
-`java
+Hash Argon2id có dạng gần như:
+
+```text
+$argon2id$v=19$m=...,t=...,p=...$salt$hash
+```
+
+Không tự giảm cost chỉ để test chạy nhanh trong production. Khi thay cấu hình encoder, cần chiến lược nâng cấp hash và kiểm tra khả năng đăng nhập của dữ liệu cũ.
+
+---
+
+## 10. Project dùng database nào?
+
+- Runtime/local: PostgreSQL 15 từ `backend/docker-compose.yml`.
+- Automated test hiện tại: H2 in-memory với profile `test`, chạy Flyway V1–V5.
+
+H2 giúp test nhanh nhưng không thay thế PostgreSQL thật cho dialect, lock, isolation và concurrency. Các trường hợp đó nên dùng Testcontainers PostgreSQL.
+
+---
+
+## 11. Lộ trình tài liệu và lộ trình đọc source có mâu thuẫn không?
+
+Không. `00_READ_ME_FIRST.md` trả lời “đọc tài liệu nào trước”; `03_LEARNING_GUIDE.md` trả lời “mở source nào theo từng ngày”. Chúng là hai lớp của cùng một lộ trình, không cần có danh sách giống hệt nhau.
+
+---
+
+## 12. Project đã đủ để học và ứng tuyển chưa?
+
+Ở phạm vi Fresher/Junior, project đủ để học và chứng minh:
+
+- MVC, REST, DTO và validation.
+- JPA, PostgreSQL và Flyway.
+- JWT, refresh-token rotation, permission và ownership.
+- Transaction, pessimistic lock và chống overselling.
+- Unit/integration test, Docker, CI và Actuator.
+
+Source chưa triển khai hoàn chỉnh Redis, message queue, cloud file storage, dynamic search, Testcontainers/concurrency integration test và observability nâng cao. Tài liệu có lý thuyết về một công nghệ không có nghĩa project đã dùng công nghệ đó.
+
+---
+
+## 13. Vì sao tách `CategoryRequest` và `CategoryResponse`?
+
+Input và output thường có nhu cầu khác nhau:
+
+- Request chỉ chứa field client được phép gửi và đặt validation cho use case ghi dữ liệu.
+- Response chứa ID, trạng thái hoặc audit data mà server muốn công bố.
+- Tách DTO giảm nguy cơ mass assignment, nhưng Service/Mapper vẫn phải kiểm soát field được cập nhật; riêng việc tách class không tự tạo ra bảo mật.
+
+Đây là tách command model và response model ở biên API. Nó có nét gần với command/query separation nhưng không đủ để khẳng định toàn hệ thống đang áp dụng CQRS.
+
+---
+
+## 14. Các file DTO cũ còn tồn tại không?
+
+Source hiện không có `CategoryDto`, `CustomerDto`, `OrderItem`, `OrderItemRequest` hoặc `OrderItemResponse`. Module Order đang dùng `OrderDetail`, `OrderDetailRequest` và `OrderDetailResponse`.
+
+Khi nghi một class là tàn dư, dùng tìm kiếm reference và chạy toàn bộ test trước khi xóa. Không kết luận file thừa chỉ dựa vào tên gần giống.
+
+---
+
+## 15. Vì sao endpoint là `/api/v1/categories`?
+
+- `/api`: namespace do project chọn cho API.
+- `/v1`: URL versioning, giúp duy trì contract cũ khi cần thay đổi không tương thích.
+- `/categories`: tên resource dạng danh từ số nhiều, một convention REST phổ biến.
+
+Đây là convention hợp lý, không phải quy tắc bắt buộc của giao thức HTTP. Điều quan trọng là URL nhất quán, dùng đúng HTTP method/status và có chiến lược versioning rõ ràng.
+
+---
+
+## 16. `ApiResponse.<List<CategoryResponse>>builder()` có ý nghĩa gì?
+
+Phần `<List<CategoryResponse>>` là explicit type witness cho method generic `builder()`. Nó nói rõ `T` của `ApiResponse<T>` là `List<CategoryResponse>`:
+
+```java
+ApiResponse.<List<CategoryResponse>>builder()
+```
+
+Trong một số ngữ cảnh Java có thể tự suy luận kiểu, nhưng viết rõ type witness giúp chuỗi builder ổn định và dễ đọc khi inference không đủ thông tin. Dấu cần chú ý là `<...>`, không phải dấu `~`.
+
+---
+
+## 17. Nếu muốn thêm phân trang cho Category thì viết thế nào?
+
+Source hiện tại trả toàn bộ category bằng `List<CategoryResponse>`; đoạn dưới là bài mở rộng, chưa phải implementation đang có.
+
+Controller nhận page 1-based:
+
+```java
 @GetMapping
-public ResponseEntity<PageResponse<CategoryResponse>> getAllCategories(
-        // Mặc định lấy trang 0, mỗi trang 10 phần tử
-        @RequestParam(defaultValue = "0") int page, 
+public ResponseEntity<ApiResponse<PageResponse<CategoryResponse>>> getAll(
+        @RequestParam(defaultValue = "1") int page,
         @RequestParam(defaultValue = "10") int size
 ) {
-    Pageable pageable = PageRequest.of(page, size);
-    return ResponseEntity.ok(categoryService.getAllCategories(pageable));
+    return ResponseEntity.ok(ApiResponse.<PageResponse<CategoryResponse>>builder()
+            .status(HttpStatus.OK.value())
+            .message("Lấy danh sách danh mục thành công")
+            .data(categoryService.getAll(page, size))
+            .build());
 }
-`
+```
 
-**Ở CategoryService:**
-`java
-public PageResponse<CategoryResponse> getAllCategories(Pageable pageable) {
-    // Truyền pageable vào, Spring tự sinh ra "LIMIT 10 OFFSET 0" ở SQL
-    Page<Category> categoryPage = categoryRepository.findAll(pageable);
+Service đổi về page index 0-based trước khi gọi Spring Data:
 
-    List<CategoryResponse> responseList = categoryPage.getContent().stream()
-            .map(categoryMapper::toResponse)
-            .toList();
-
-    return PageResponse.<CategoryResponse>builder()
-            .page(categoryPage.getNumber())
-            .size(categoryPage.getSize())
-            .totalElements(categoryPage.getTotalElements()) // Đếm tổng số dòng
-            .totalPages(categoryPage.getTotalPages())
-            .data(responseList)
-            .build();
+```java
+public PageResponse<CategoryResponse> getAll(int page, int size) {
+    Pageable pageable = PageRequest.of(page - 1, size);
+    Page<CategoryResponse> mappedPage = categoryRepository.findAll(pageable)
+            .map(categoryMapper::toResponse);
+    return PageResponse.of(mappedPage);
 }
-`
+```
+
+Trước khi dùng cần validation `page >= 1`, giới hạn `size` và quy định sort field được phép để tránh request quá lớn hoặc sort theo field không hợp lệ.
 
 ---
 
-<h2 id="cau-18">Câu 18: Câu này có nghĩa là sao? Tại sao lại có khúc equals? if (!category.getName().equals(request.getName()) && categoryRepository.existsByName(request.getName())) { throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS); }</h2>
+## 18. Vì sao update Category phải so sánh tên cũ và tên mới?
 
-**Trả lời:**
-Đoạn code này xử lý một bài toán bảo mật cực hay (Chống trùng tên khi Update).
-Khi cập nhật, có 2 trường hợp:
-- **Trường hợp 1 (Sửa Tên):** Đổi từ "Điện thoại" sang "Laptop". Tên mới khác tên cũ (!equals là True). Nó nhảy qua vế 2 kiểm tra xem chữ "Laptop" có ai dùng chưa, nếu có thì ném lỗi.
-- **Trường hợp 2 (Chỉ sửa Mô tả, Tên giữ nguyên):** Tên cũ và Tên mới đều là "Điện thoại". Lúc này !equals là False, Java bỏ qua luôn không thèm kiểm tra vế 2 nữa. (Bởi vì nếu đi kiểm tra, hệ thống sẽ phát hiện ra chữ "Điện thoại" ĐÃ CÓ trong DB rồi - chính là bản ghi hiện tại - và vô tình báo lỗi, khiến bạn vĩnh viễn không thể bấm sửa nổi cái mô tả). Khúc !equals ở đây là chốt chặn khôn ngoan để khắc phục điều đó!
+Đoạn code:
+
+```java
+if (!category.getName().equals(request.getName())
+        && categoryRepository.existsByName(request.getName())) {
+    throw new AppException(ErrorCode.CATEGORY_ALREADY_EXISTS);
+}
+```
+
+Nếu tên không đổi, bản ghi hiện tại đương nhiên đã sở hữu tên đó nên không cần query kiểm tra trùng. Nếu tên đổi, Service mới kiểm tra tên mới có thuộc bản ghi khác hay không.
+
+Đây là validation nghiệp vụ và tối ưu một query, không phải cơ chế bảo mật. Unique constraint trong database vẫn cần thiết để chặn race condition giữa hai request đồng thời.
 
 ---
 
-<h2 id="cau-19">Câu 19: Có thư mục token và auth thì thằng token lẻ có vai trò gì?</h2>
+## 19. Vì sao có package `auth` và `token`?
 
-**Trả lời:**
-Đây là cách phân tách theo chuẩn **Domain-Driven Design (Thiết kế hướng nghiệp vụ)**:
-- **Thư mục `auth` (hành động):** Xử lý quy trình đăng ký, đăng nhập và refresh token qua Controller/Service; nó không trực tiếp đại diện cho một bảng dữ liệu vật lý.
-- **Thư mục 	oken (Dữ liệu/Entity):** Đại diện trực tiếp cho cái bảng 
-efresh_tokens lưu dưới Database. Nó chứa Entity và Repository để Query DB.
-Phân chia như vậy giúp trách nhiệm rõ ràng. Nếu sau này có tính năng "đăng xuất khỏi mọi thiết bị", phần nghiệp vụ xác thực trong gói `auth` có thể gọi repository thuộc gói `token` để thu hồi refresh token mà không trộn lẫn trách nhiệm của Entity và Controller.
+- `auth`: request/response và quy trình đăng ký, đăng nhập, refresh token.
+- `token`: entity `RefreshToken` và repository lưu token trong database.
+
+Tách package giúp trách nhiệm rõ hơn: `AuthService` điều phối use case và gọi `RefreshTokenRepository` khi cần. Đây là package-by-feature kết hợp tách persistence concern; không cần gọi nó là Domain-Driven Design đầy đủ nếu project chưa áp dụng các thành phần DDD khác.

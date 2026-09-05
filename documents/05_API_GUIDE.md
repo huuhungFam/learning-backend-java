@@ -7,13 +7,13 @@ Tài liệu này giải thích các convention phổ biến để Frontend và B
 ## 1. RESTful API là gì?
 RESTful API là một tập hợp các quy tắc thiết kế đường dẫn (URL) để Frontend và Backend "nói chuyện" mượt mà.
 
-**Quy tắc đặt tên đường dẫn trong dự án:**
-- Bắt buộc phải có chữ `/api/v1/` để phân biệt version. Nếu tương lai code đổi mới cấu trúc, ta xây `/api/v2/`. Các ứng dụng cũ gọi `/v1` vẫn chạy bình thường, không bị sập.
-- Tên tài nguyên **luôn là danh từ SỐ NHIỀU** (Ví dụ: `/categories`, `/products`, `/orders`). Không dùng động từ (không viết `/get-all-product`).
+**Convention đặt đường dẫn trong dự án:**
+- Project dùng prefix `/api/v1/` để version contract. `/v2` chỉ cần khi có thay đổi không tương thích; API cũ tiếp tục chạy hay không còn phụ thuộc chính sách hỗ trợ của team.
+- Tài nguyên dùng danh từ số nhiều như `/categories`, `/products`, `/orders`. Đây là convention nhất quán của project, không phải yêu cầu bắt buộc của HTTP.
 
 **Quy tắc dùng HTTP Method:**
 Thay vì dùng chung 1 chữ `POST` cho mọi thứ, ta dùng HTTP Method để thể hiện "Hành động":
-- **`GET`**: Chỉ để XEM, LẤY dữ liệu (Ví dụ: `GET /api/v1/products` - Lấy DS sản phẩm).
+- **`GET`**: Lấy dữ liệu và phải có safe semantics; không dùng để tạo, cập nhật hoặc xóa resource nghiệp vụ.
 - **`POST`**: Để TẠO MỚI (Ví dụ: `POST /api/v1/orders` - Đặt 1 đơn hàng mới).
 - **`PUT`**: Để CẬP NHẬT TOÀN BỘ (Ví dụ: `PUT /api/v1/products/5` - Đè thông tin mới lên sản phẩm số 5).
 - **`PATCH`**: Để CẬP NHẬT MỘT PHẦN nhỏ (Ví dụ: `PATCH /api/v1/orders/1/status` - Chỉ sửa trạng thái đơn).

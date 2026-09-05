@@ -2,10 +2,12 @@ package com.learning.category;
 
 import com.learning.common.dto.ApiResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +25,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/categories")
 @RequiredArgsConstructor
+@Validated
 public class CategoryController {
 
     private final CategoryService categoryService;
@@ -60,7 +63,9 @@ public class CategoryController {
      */
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('CATEGORY_READ')")
-    public ResponseEntity<ApiResponse<CategoryResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<CategoryResponse>> getById(
+            @PathVariable @Positive(message = "ID danh mục phải lớn hơn 0") Long id
+    ) {
         return ResponseEntity.ok(ApiResponse.<CategoryResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Lấy danh mục thành công")
@@ -90,7 +95,10 @@ public class CategoryController {
      */
     @PreAuthorize("hasAuthority('CATEGORY_WRITE')")
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<CategoryResponse>> update(@PathVariable Long id, @Valid @RequestBody CategoryRequest request) {
+    public ResponseEntity<ApiResponse<CategoryResponse>> update(
+            @PathVariable @Positive(message = "ID danh mục phải lớn hơn 0") Long id,
+            @Valid @RequestBody CategoryRequest request
+    ) {
         return ResponseEntity.ok(ApiResponse.<CategoryResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Cập nhật danh mục thành công")
@@ -103,7 +111,9 @@ public class CategoryController {
      */
     @PreAuthorize("hasAuthority('CATEGORY_WRITE')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> delete(
+            @PathVariable @Positive(message = "ID danh mục phải lớn hơn 0") Long id
+    ) {
         categoryService.delete(id);
         return ResponseEntity.ok(ApiResponse.<Void>builder()
                 .status(HttpStatus.OK.value())

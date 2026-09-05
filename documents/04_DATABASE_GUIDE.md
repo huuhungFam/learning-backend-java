@@ -3,7 +3,7 @@
 ## 1. JPA Auditing (Tự động ghi log Hệ thống)
 
 ### 1.1. Vấn đề thực tế (Why?)
-Khi đi làm thực tế, ở bất kỳ bảng dữ liệu nào (như bảng `users`, `products`, `orders`), sếp hoặc khách hàng luôn yêu cầu bạn phải trả lời được 4 câu hỏi:
+Với nhiều bảng nghiệp vụ quan trọng như `users`, `products` và `orders`, team thường cần trả lời bốn câu hỏi:
 1. **Dòng dữ liệu này được tạo ra lúc nào?** (`created_at`)
 2. **Ai là người đã tạo ra nó?** (`created_by`)
 3. **Nó được sửa lần cuối vào lúc nào?** (`updated_at`)
@@ -17,7 +17,7 @@ category.setCreatedBy(userDangDangNhap);
 ```
 
 ### 1.2. Giải pháp: Phép thuật của JPA Auditing
-Spring Boot cung cấp **JPA Auditing** để làm việc này **hoàn toàn tự động**. Cứ mỗi khi bạn lưu (Insert) hoặc sửa (Update) bất kỳ cái gì xuống Database, Spring sẽ ngầm tự động điền 4 thông tin trên cho bạn.
+Spring Data JPA cung cấp **JPA Auditing** để tự động điền các field audit cho Entity đã cấu hình auditing listener và annotation tương ứng. Nó không tự áp dụng cho mọi bảng hoặc mọi câu SQL nằm ngoài JPA.
 
 Để sử dụng phép thuật này, dự án đã thiết lập 3 bước cực kỳ chuẩn chỉ:
 
@@ -47,9 +47,9 @@ Nhưng khi đi làm thực tế trong 1 Team có 10 người, vấn đề thảm
 - Khi dự án đẩy lên Server thật (Production), ai sẽ là người vào Server để tạo bảng? Rất nguy hiểm nếu làm thủ công.
 
 ### 2.2. Giải pháp: Flyway - "Git" dành cho Database
-Để giải quyết bài toán trên, người ta dùng **Flyway**. Flyway hoạt động giống hệt như Git (lưu lại lịch sử thay đổi), nhưng là dành cho Database.
+Để giải quyết bài toán trên, project dùng **Flyway**. Có thể hình dung nó giống version history cho schema, nhưng Flyway không thay thế Git: Git lưu source, còn Flyway ghi lịch sử migration đã áp dụng trong chính database.
 
-Thay vì tạo bảng bằng chuột, bạn bắt buộc phải viết câu lệnh SQL tạo bảng ra một file text, và lưu file đó chung với code Java. Bất cứ ai tải code Java về chạy, Flyway sẽ tự động đọc file SQL đó và chạy lệnh tạo bảng giùm họ. **Đảm bảo 100% mọi máy dev và Server đều có cấu trúc Database giống hệt nhau.**
+Theo convention của project, thay đổi schema được viết thành migration SQL và commit cùng code thay vì chỉnh thủ công bằng PgAdmin. Flyway chạy các migration chưa áp dụng theo thứ tự, giúp các môi trường có lịch sử schema có thể kiểm tra và tái tạo. Kết quả vẫn phụ thuộc đúng database engine, quyền, extension, cấu hình và việc migration chạy thành công; không nên tuyên bố Flyway tự bảo đảm mọi môi trường giống nhau 100%.
 
 ### 2.3. Quy tắc của Flyway trong dự án này
 **1. Vị trí đặt file:**
@@ -61,14 +61,14 @@ Format bắt buộc: `V<Version>__<Tên_Mô_Tả>.sql`
 - Kế tiếp là số Version (Ví dụ: `1`, `2`, `3` hoặc `1.1`).
 - Bắt buộc phải có **2 DẤU GẠCH DƯỚI (`__`)**. Nhớ kỹ: 2 dấu gạch chứ không phải 1.
 - Cuối cùng là tên mô tả (Ví dụ: `init`, `insert_data`).
-- *Ví dụ chuẩn trong dự án:* `V1__init_schema.sql` (tạo schema), `V2__insert_data.sql` (seed data), `V3__add_permissions_and_business_constraints.sql` (permission/constraint) và `V4__support_self_service_registration.sql` (cho phép hồ sơ đăng ký ban đầu chưa có phone).
+- *Ví dụ chuẩn trong dự án:* `V1__init_schema.sql` (tạo schema), `V2__insert_data.sql` (seed data), `V3__add_permissions_and_business_constraints.sql` (permission/constraint), `V4__support_self_service_registration.sql` (cho phép hồ sơ đăng ký ban đầu chưa có phone) và `V5__strengthen_data_integrity.sql` (siết toàn vẹn dữ liệu).
 
 **3. Cách Flyway hoạt động dưới gầm xe:**
-- Lần đầu bạn chạy Spring Boot, Flyway chạy tuần tự `V1 -> V2 -> V3 -> V4`.
+- Lần đầu bạn chạy Spring Boot, Flyway chạy tuần tự `V1 -> V2 -> V3 -> V4 -> V5`.
 - Nó tự tạo bảng `flyway_schema_history` để ghi version, checksum và trạng thái từng migration.
 - Lần sau, Flyway bỏ qua migration đã chạy và chỉ thực hiện version mới hơn.
-- **LƯU Ý CỰC KỲ QUAN TRỌNG KHI ĐI LÀM:** Một khi file `V1__init.sql` đã được chạy và commit lên Git, **bạn TUYỆT ĐỐI KHÔNG ĐƯỢC PHÉP mở file đó ra để sửa lại**. Nếu bạn lén sửa chữ bên trong, Flyway phát hiện file bị thay đổi (sai mã checksum) nó sẽ văng lỗi đỏ lòm và sập server ngay! 
-- Nếu hiện tại project đã tới V4 và muốn thêm một cột vào `users`, bạn tạo file mới `V5__add_column_phone.sql` chứa `ALTER TABLE...`. Đó chính là cách quản lý lịch sử (Version Control) của Database.
+- Khi migration như `V1__init_schema.sql` đã chạy trên môi trường dùng chung, không sửa nội dung rồi coi như chưa có gì xảy ra. Flyway validation sẽ phát hiện checksum lệch và thường làm ứng dụng thất bại khi khởi động. Cách thông thường là tạo migration mới để forward-fix; `repair` chỉ dùng khi team hiểu rõ lịch sử và chủ động xử lý trường hợp đặc biệt.
+- Nếu hiện tại project đã tới V5 và muốn thêm một cột vào `users`, bạn tạo file mới `V6__add_column_phone.sql` chứa `ALTER TABLE...`. Đó chính là cách quản lý lịch sử (Version Control) của Database.
 - `baseline-on-migrate` đang để `false`: project sở hữu schema từ V1. Chỉ bật baseline khi tiếp quản database cũ đã tồn tại trước Flyway và đã kiểm tra schema thật sự tương thích.
 
 ## 3. Transaction không đồng nghĩa với khóa đồng thời
@@ -96,3 +96,10 @@ Migration V3 bổ sung:
 - Unique `(order_id, product_id)` để một sản phẩm không xuất hiện hai dòng trong cùng đơn.
 
 Migration V4 cho phép `customers.phone` tạm thời null vì đăng ký chỉ tạo hồ sơ tối thiểu. `CustomerRequest` của API quản trị vẫn bắt buộc phone; đây là ví dụ cho việc validation theo từng use case có thể chặt hơn constraint dùng chung của bảng.
+
+Migration V5 bổ sung lớp bảo vệ khi dữ liệu không đi qua DTO/API:
+
+- Các cờ `active` và `revoked` không được null.
+- Giá sản phẩm, tồn kho, tổng tiền và đơn giá không được âm.
+- Số lượng trong chi tiết đơn phải lớn hơn 0.
+- Trạng thái đơn chỉ nhận các giá trị có trong `OrderStatus`.

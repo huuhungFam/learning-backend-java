@@ -1,9 +1,12 @@
 package com.learning.security;
 
+import com.learning.exception.AppException;
+import com.learning.exception.ErrorCode;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
@@ -28,8 +31,14 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException)
             throws IOException, ServletException {
-        // Chuyển lỗi sang GlobalExceptionHandler để dùng chung JSON contract.
-        // Phần lớn AuthenticationException trả 401; DisabledException được tách riêng thành 403.
-        resolver.resolveException(request, response, null, authException);
+        // Tài khoản bị khóa là trường hợp riêng: giữ nguyên exception để handler trả 403/AUTH_1011.
+        if (authException instanceof DisabledException) {
+            resolver.resolveException(request, response, null, authException);
+            return;
+        }
+
+        // Entry point bảo vệ API, không phải endpoint đăng nhập. Vì vậy thiếu/sai access token
+        // phải là AUTH_1008; AUTH_1010 chỉ dành cho email/mật khẩu sai tại /auth/login.
+        resolver.resolveException(request, response, null, new AppException(ErrorCode.UNAUTHORIZED));
     }
 }

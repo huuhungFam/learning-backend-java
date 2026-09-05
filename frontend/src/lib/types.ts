@@ -80,7 +80,8 @@ export type Customer = {
   id: number;
   fullName: string;
   email?: string;
-  phone: string;
+  // Customer tạo khi self-register chưa bắt buộc có phone; API quản trị sẽ bổ sung sau.
+  phone?: string | null;
   address?: string;
   userId?: number;
   createdAt?: string;

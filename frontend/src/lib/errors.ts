@@ -5,7 +5,9 @@ import { FieldErrors } from "./types";
 // Ta phải thu hẹp kiểu trước khi đọc .message để TypeScript bảo vệ mình.
 export function getErrorMessage(error: unknown) {
   if (error instanceof ApiError) {
-    return error.fieldErrors ? `${error.message} - ${JSON.stringify(error.fieldErrors)}` : error.message;
+    const firstFieldError = error.fieldErrors ? Object.values(error.fieldErrors)[0] : undefined;
+    const details = firstFieldError ? `${error.message}: ${firstFieldError}` : error.message;
+    return error.requestId ? `${details} (requestId: ${error.requestId})` : details;
   }
 
   if (error instanceof Error) {

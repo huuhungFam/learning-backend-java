@@ -35,14 +35,12 @@ public enum ErrorCode {
     // Dùng ở AuthService (hàm register) khi email đã có người đăng ký
     EMAIL_ALREADY_EXISTS(409, "AUTH_1002", "Email đã được sử dụng"),
     ROLE_NOT_FOUND(404, "AUTH_1003", "Role không tồn tại trong DB"),
-    // Dùng ở JwtAuthenticationFilter khi token gửi lên bị sai chữ ký hoặc rỗng
-    INVALID_TOKEN(401, "AUTH_1004", "Xác thực thất bại. Vui lòng kiểm tra lại token."),
     // Dùng ở AuthService (hàm refreshToken)
     REFRESH_TOKEN_NOT_FOUND(401, "AUTH_1005", "Refresh token không tồn tại trong hệ thống!"),
     REFRESH_TOKEN_REVOKED(401, "AUTH_1006", "Refresh token đã bị thu hồi. Vui lòng đăng nhập lại."),
     REFRESH_TOKEN_EXPIRED(401, "AUTH_1007", "Refresh token đã hết hạn. Vui lòng đăng nhập lại"),
-    // Dùng ở JwtAuthenticationEntryPoint khi user gọi API nội bộ mà quên đính kèm Token
-    UNAUTHORIZED(401, "AUTH_1008", "Không có quyền truy cập (Chưa đăng nhập)"),
+    // Dùng ở JwtAuthenticationEntryPoint khi API protected thiếu access token hoặc token không hợp lệ
+    UNAUTHORIZED(401, "AUTH_1008", "Thiếu hoặc access token không hợp lệ"),
     // Dùng mặc định bởi Spring Security khi một USER bình thường cố tình gọi API của ADMIN
     FORBIDDEN(403, "AUTH_1009", "Không có quyền truy cập tài nguyên này (Sai Role)"),
     INVALID_CREDENTIALS(401, "AUTH_1010", "Email hoặc mật khẩu không chính xác"),

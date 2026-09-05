@@ -54,7 +54,7 @@ public class JwtTokenProvider {
         // Cho nên ta chỉ nhét mỗi cái ID của user vào để nhận diện là đủ.
         return Jwts.builder()
                 .subject(Long.toString(userPrincipal.getId())) // subject chứa ID người dùng
-                .issuedAt(new Date()) // Thời điểm phát hành
+                .issuedAt(now) // Dùng cùng một mốc thời gian để tránh sai lệch mili-giây không cần thiết
                 .expiration(expiryDate) // Thời điểm hết hạn (VD: 15 phút sau)
                 .signWith(getSigningKey()) // Rập con dấu mộc đỏ lên
                 .compact(); // Nén lại thành 1 chuỗi string

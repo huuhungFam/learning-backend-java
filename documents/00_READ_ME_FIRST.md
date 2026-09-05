@@ -22,26 +22,31 @@ Bạn có thể đọc Markdown ngay trong `documents/`; không cần chạy l�
 6. `06_LIBRARY_USAGE_GUIDE.md`: các annotation/method phổ biến của Lombok, Validation, JPA, MapStruct, Security, JJWT và test.
 7. `07_SECURITY_GUIDE.md`: authentication, JWT, refresh-token rotation, Role, Permission và ownership.
 8. `08_TESTING_GUIDE.md`: unit test, integration test và các test case cần có.
-9. `09_JOB_READY_ROADMAP.md`: project đã đạt mức nào và nên nâng cấp gì để đi phỏng vấn.
+9. `14_BACKEND_DEVELOPER_PRACTICAL_TESTING_BOOK.md`: cách Backend Developer đọc một function, viết hai file Excel Test Scenario/Test Case và chuyển case quan trọng thành automated test khi cần.
+10. `09_JOB_READY_ROADMAP.md`: project đã đạt mức nào và nên nâng cấp gì để đi phỏng vấn.
 
 ## Nhánh Frontend tùy chọn
 
 Chỉ đọc sau khi đã hiểu API và Security:
 
-10. `10_TYPESCRIPT_FRONTEND_BEGINNER_BOOK.md`: JavaScript/TypeScript/React từ nền tảng.
-11. `11_FRONTEND_LEARNING_GUIDE.md`: cách đọc frontend đang gọi backend của project.
+- `10_TYPESCRIPT_FRONTEND_BEGINNER_BOOK.md`: JavaScript/TypeScript/React từ nền tảng.
+- `11_FRONTEND_LEARNING_GUIDE.md`: cách đọc frontend đang gọi backend của project.
 
 ## Nhánh Docker và vận hành tùy chọn
 
 Đọc sau khi đã chạy backend trực tiếp thành công:
 
-12. `12_DOCKER_BEGINNER_BOOK.md`: Docker từ số 0, image, container, volume, network và cách đóng gói project hiện tại.
+- `12_DOCKER_BEGINNER_BOOK.md`: Docker từ số 0, image, container, volume, network và cách đóng gói project hiện tại.
 
 ## Nhánh kiến thức Backend bổ sung
 
 Đọc sau khi đã nắm cuốn Java–Spring chính. Đây là phần kiến thức phỏng vấn/mở rộng, không đồng nghĩa source hiện tại đã triển khai Redis hoặc Kafka:
 
-13. `13_JAVA_BACKEND_ADVANCED_AND_DSA_BOOK.md`: JVM, memory, concurrency, Virtual Threads, Redis/cache/rate limit, Kafka/distributed systems và lộ trình DSA 16 ngày.
+- `13_JAVA_BACKEND_ADVANCED_AND_DSA_BOOK.md`: JVM, memory, concurrency, Virtual Threads, Redis/cache/rate limit, Kafka/distributed systems và lộ trình DSA 16 ngày.
+
+## Sổ tay tra cứu
+
+- `NOTE.md`: câu trả lời ngắn cho các thắc mắc từng phát sinh khi đọc project. Dùng để tra cứu, không thay thế lộ trình chính và không phải bằng chứng rằng một công nghệ đã được triển khai.
 
 ## Bản đồ đối chiếu lộ trình Backend 16 ngày
 
@@ -57,7 +62,7 @@ Chỉ đọc sau khi đã hiểu API và Security:
 | 8 | JPA, Hibernate, relationship, repository | `01` chương 10 và 26; `06` |
 | 9 | Persistence Context, N+1, Transaction, Flyway | `01` mục 10.5–10.10 và 26; `04` |
 | 10 | Spring Security, JWT, Refresh Token | `01` chương 14 và 26; `07` |
-| 11 | JUnit, Mockito, MockMvc, Testcontainers | `01` chương 15; `08` |
+| 11 | Test Scenario, Test Case, JUnit, Mockito, MockMvc, Testcontainers | `14` để học quy trình thực tế; `01` chương 15 và `08` để học automation |
 | 12 | Docker, Linux, Git workflow | `12` chương 1–22 |
 | 13 | Redis, cache, rate limiting | `13` chương 6–7 |
 | 14 | Kafka, microservices, distributed systems | `13` chương 8–10 |
@@ -67,7 +72,7 @@ Chỉ đọc sau khi đã hiểu API và Security:
 
 “Có nơi học” nghĩa folder đã có lý thuyết, code mẫu, trade-off và checklist. Nó không tự động nghĩa source đã tích hợp Testcontainers, Redis, Kafka, Kubernetes hoặc cloud; `09_JOB_READY_ROADMAP.md` ghi rõ phần triển khai thực tế còn thiếu.
 
-### Ghi chú phiên bản sau kiểm duyệt ngày 30/08/2026
+### Ghi chú phiên bản sau kiểm duyệt ngày 05/09/2026
 
 - File lộ trình Word nhắc Spring Boot 4.1.0 là bản stable, nhưng thông tin “bản mới nhất” thay đổi theo thời gian; tại ngày kiểm duyệt, tài liệu Spring đã liệt kê 4.1.1 và 3.5.16 đều là các dòng stable.
 - Project và CV đang dùng Spring Boot 3, nên toàn bộ code/tài liệu trong folder bám chính xác `pom.xml`: Spring Boot 3.5.16. Kiến thức IoC, MVC, JPA, Security, REST và testing vẫn chuyển giao được, nhưng không được nói project đã chạy Spring Boot 4/Spring Framework 7.
@@ -76,6 +81,9 @@ Chỉ đọc sau khi đã hiểu API và Security:
 
 ### Nguồn chính thức dùng để kiểm duyệt
 
+- [Danh sách các dòng Spring Boot stable](https://docs.spring.io/spring-boot/)
+- [Yêu cầu hệ thống Spring Boot 3.5.16](https://docs.spring.io/spring-boot/3.5/system-requirements.html)
+- [Các bản Java SE LTS](https://www.oracle.com/java/technologies/)
 - [Java SE 21 language changes](https://docs.oracle.com/en/java/javase/21/language/java-language-changes-summary.html)
 - [Java SE 21 Virtual Threads](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
 - [Spring Boot 3.5 testing](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html)

@@ -35,7 +35,7 @@ Ba khái niệm không được trộn lẫn:
 
 - Authentication: “Bạn là ai?” Access token trả lời câu này.
 - Permission: “Bạn được thực hiện hành động nào?” `PRODUCT_WRITE` là một ví dụ.
-- Ownership: “Bản ghi này có thuộc về bạn không?” USER chỉ được thao tác Customer gắn với tài khoản đó.
+- Ownership: “Bản ghi này có thuộc về bạn không?” USER tạo/xem Order thông qua Customer gắn với tài khoản đó; USER không có permission quản trị Customer.
 
 Frontend không đọc email để đoán role. Nó thử API quản lý; nếu nhận `403`, nó gọi `/orders/me`. Đây là capability detection đơn giản cho project hiện tại. Dự án lớn thường có endpoint `/me` trả profile và permission để UI dựng menu chính xác hơn.
 
@@ -61,7 +61,7 @@ Móc nhớ: **input -> state -> API -> state -> UI**.
 2. `src/lib/format.ts`: hàm thuần dễ hiểu và dễ test.
 3. `src/lib/errors.ts`: thu hẹp `unknown`, lỗi chung và lỗi từng field.
 4. `src/lib/storage.ts`: access token, refresh token và rủi ro localStorage.
-5. `src/lib/api.ts`: wrapper fetch, 401, refresh một lần, 403.
+5. `src/lib/api.ts`: wrapper fetch, URL môi trường, 401, single-flight refresh một lần, request ID, lỗi non-JSON và 403.
 6. `src/main.tsx`: điểm React gắn vào `<div id="root">`.
 7. `App` trong `src/App.tsx`: state dùng chung và tải dữ liệu.
 8. `ProductsSection`: đọc mẫu CRUD hoàn chỉnh đầu tiên.
@@ -137,7 +137,7 @@ Nhìn một bảng trống mà không có lời giải thích là UX chưa hoàn
 - [ ] Biết `fetch` không tự throw khi HTTP 400/500.
 - [ ] Phân biệt 401 và 403.
 - [ ] Giải thích USER vì sao không cần gửi `customerId` khi tạo đơn.
-- [ ] Biết refresh request chỉ được retry hữu hạn.
+- [ ] Biết request gốc chỉ được retry hữu hạn và vì sao nhiều lỗi 401 đồng thời phải dùng một refresh Promise chung.
 - [ ] Hiển thị được loading, empty và field error.
 - [ ] Dùng Network tab tìm nguyên nhân request lỗi.
 - [ ] Chạy được `npm test`, `npm run build`, `npm audit`.

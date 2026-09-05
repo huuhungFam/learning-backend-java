@@ -56,6 +56,15 @@ const emptyOrder: OrderRequest = {
   items: [{ productId: 1, quantity: 1 }]
 };
 
+// Chỉ ẩn lựa chọn chắc chắn sai để UX dễ dùng; backend vẫn là nơi bảo vệ state machine cuối cùng.
+const ORDER_STATUS_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
+  PENDING: ["PROCESSING", "CANCELLED"],
+  PROCESSING: ["SHIPPED", "CANCELLED"],
+  SHIPPED: ["DELIVERED"],
+  DELIVERED: [],
+  CANCELLED: ["PENDING"]
+};
+
 export default function App() {
   // useState là "sổ tay hiện tại" của màn hình.
   // Mỗi lần setToken/setProducts/setMessage chạy, React sẽ vẽ lại giao diện theo dữ liệu mới.
@@ -86,6 +95,16 @@ export default function App() {
       setMessage(`${actionName} thành công.`);
     } catch (error) {
       setMessage(getErrorMessage(error));
+      if (error instanceof ApiError && error.status === 401) {
+        // api.ts đã thử refresh đúng một lần. Nếu vẫn 401, phiên cục bộ không còn dùng được.
+        clearTokens();
+        setToken(null);
+        setAccessMode("unknown");
+        setCategories([]);
+        setProducts([]);
+        setCustomers([]);
+        setOrders([]);
+      }
       onError?.(error);
     } finally {
       setLoading(false);
@@ -135,8 +154,10 @@ export default function App() {
   }
 
   useEffect(() => {
-    runAction("tải dữ liệu ban đầu", refreshAll);
-  }, [isLoggedIn]);
+    if (isLoggedIn) {
+      void runAction("tải dữ liệu ban đầu", refreshAll);
+    }
+  }, [token]);
 
   async function logout() {
     // Gọi Backend trước để thu hồi refresh token. Dù mạng lỗi, finally vẫn xóa token
@@ -290,9 +311,7 @@ function AuthPanel({
   const [fullName, setFullName] = useState("Frontend Learner");
   const [submitting, setSubmitting] = useState(false);
 
-  async function submitLogin(event: FormEvent) {
-    event.preventDefault();
-
+  async function submitLogin() {
     try {
       setSubmitting(true);
       const tokenResponse = await authApi.login({ email, password });
@@ -317,6 +336,16 @@ function AuthPanel({
     }
   }
 
+  async function submitAuth(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.value === "register") {
+      await submitRegister();
+      return;
+    }
+    await submitLogin();
+  }
+
   return (
     <section className="auth-panel">
       <div>
@@ -327,7 +356,7 @@ function AuthPanel({
         </p>
       </div>
 
-      <form className="inline-form" onSubmit={submitLogin}>
+      <form className="inline-form" onSubmit={submitAuth}>
         <label>
           Email
           <input
@@ -361,11 +390,11 @@ function AuthPanel({
             onChange={(event) => setFullName(event.target.value)}
           />
         </label>
-        <button type="submit" className="primary" disabled={submitting}>
+        <button type="submit" value="login" className="primary" disabled={submitting}>
           <LogIn size={18} />
           {isLoggedIn ? "Đăng nhập lại" : "Đăng nhập"}
         </button>
-        <button type="button" onClick={submitRegister} disabled={submitting}>
+        <button type="submit" value="register" disabled={submitting}>
           Tạo tài khoản USER
         </button>
       </form>
@@ -776,6 +805,9 @@ function CustomersSection({
           Số điện thoại
           <input
             required
+            minLength={8}
+            maxLength={20}
+            pattern="[0-9+() .-]{8,20}"
             aria-invalid={Boolean(fieldErrors.phone)}
             value={form.phone}
             onChange={(event) => setForm({ ...form, phone: event.target.value })}
@@ -818,7 +850,7 @@ function CustomersSection({
                 <tr key={customer.id}>
                   <td>{customer.id}</td>
                   <td>{customer.fullName}</td>
-                  <td>{customer.phone}</td>
+                  <td>{customer.phone ?? "—"}</td>
                   <td>{customer.address}</td>
                   <td className="actions">
                     <button
@@ -827,7 +859,7 @@ function CustomersSection({
                         setForm({
                           fullName: customer.fullName,
                           email: customer.email ?? "",
-                          phone: customer.phone,
+                          phone: customer.phone ?? "",
                           address: customer.address ?? "",
                           userId: customer.userId
                         });
@@ -880,8 +912,6 @@ function OrdersSection({
 }) {
   const [form, setForm] = useState<OrderRequest>(emptyOrder);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const statuses: OrderStatus[] = ["PENDING", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"];
-
   useEffect(() => {
     // ADMIN/STAFF phải chọn customerId thật. USER để undefined để Backend suy ra
     // Customer sở hữu từ access token; đây là ownership, không phải tin ID từ giao diện.
@@ -938,6 +968,7 @@ function OrdersSection({
             <select
               required
               value={form.customerId ?? ""}
+              aria-invalid={Boolean(fieldErrors.customerId)}
               onChange={(event) => setForm({ ...form, customerId: Number(event.target.value) })}
             >
               {customers.map((customer) => (
@@ -989,6 +1020,7 @@ function OrdersSection({
             value={form.shippingAddress}
             required
             maxLength={500}
+            aria-invalid={Boolean(fieldErrors.shippingAddress)}
             onChange={(event) => setForm({ ...form, shippingAddress: event.target.value })}
           />
           <FieldError message={fieldErrors.shippingAddress} />
@@ -998,8 +1030,10 @@ function OrdersSection({
           <input
             maxLength={500}
             value={form.note}
+            aria-invalid={Boolean(fieldErrors.note)}
             onChange={(event) => setForm({ ...form, note: event.target.value })}
           />
+          <FieldError message={fieldErrors.note} />
         </label>
         <button
           type="submit"
@@ -1045,7 +1079,7 @@ function OrdersSection({
                           })
                         }
                       >
-                        {statuses.map((status) => (
+                        {[order.status, ...ORDER_STATUS_TRANSITIONS[order.status]].map((status) => (
                           <option key={status} value={status}>
                             {status}
                           </option>

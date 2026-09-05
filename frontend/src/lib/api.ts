@@ -16,10 +16,11 @@ import {
 } from "./types";
 import { clearTokens, getAccessToken, getRefreshToken, saveTokens } from "./storage";
 
-// Backend Spring Boot đang chạy ở cổng 8080.
-// Nhưng trong môi trường dev, ta gọi đường dẫn tương đối "/api/v1".
-// Vite proxy trong vite.config.ts sẽ chuyển tiếp request sang http://localhost:8080.
-const API_PREFIX = "/api/v1";
+// Mặc định dùng cùng origin: dev server chuyển /api qua Vite proxy; production
+// nên cấu hình reverse proxy. Nếu frontend/backend khác origin, đặt URL công khai
+// qua VITE_API_BASE_URL lúc build, ví dụ https://api.example.com/api/v1.
+// Không bao giờ đặt secret vào biến VITE_* vì giá trị sẽ nằm trong bundle trình duyệt.
+const API_PREFIX = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/+$/, "");
 
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -29,12 +30,40 @@ type RequestOptions = {
 
 export class ApiError extends Error {
   status?: number;
+  code?: string;
+  requestId?: string;
   fieldErrors?: ApiResponse<unknown>["fieldErrors"];
 
-  constructor(response: ApiResponse<unknown>) {
+  constructor(response: ApiResponse<unknown>, requestId?: string) {
     super(response.message || response.error || "Có lỗi khi gọi API");
+    this.name = "ApiError";
     this.status = response.status;
+    this.code = response.code;
+    this.requestId = requestId;
     this.fieldErrors = response.fieldErrors;
+  }
+}
+
+let refreshInFlight: Promise<boolean> | null = null;
+
+async function readApiResponse<T>(response: Response): Promise<ApiResponse<T>> {
+  try {
+    const parsed = (await response.json()) as Partial<ApiResponse<T>>;
+    return {
+      ...parsed,
+      status: typeof parsed.status === "number" ? parsed.status : response.status,
+      message:
+        typeof parsed.message === "string" && parsed.message
+          ? parsed.message
+          : response.statusText || `HTTP ${response.status}`
+    };
+  } catch {
+    // Proxy, gateway hoặc web server có thể trả HTML/text thay vì JSON.
+    // Vẫn giữ HTTP status để UI báo lỗi có ích thay vì ném SyntaxError khó hiểu.
+    return {
+      status: response.status,
+      message: response.statusText || `HTTP ${response.status}`
+    };
   }
 }
 
@@ -48,9 +77,13 @@ async function request<T>(path: string, options: RequestOptions = {}, canRetry =
   // Headers là phần "ghi chú ngoài phong bì" của HTTP request.
   // Content-Type nói với Backend rằng body đang là JSON.
   // Authorization là nơi gửi JWT theo chuẩn: Bearer <accessToken>.
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json"
-  };
+  const headers: Record<string, string> = { Accept: "application/json" };
+
+  const body = options.body === undefined ? undefined : JSON.stringify(options.body);
+  if (body !== undefined) {
+    // Không gắn Content-Type cho GET/DELETE không có body để tránh preflight CORS không cần thiết.
+    headers["Content-Type"] = "application/json";
+  }
 
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -59,36 +92,47 @@ async function request<T>(path: string, options: RequestOptions = {}, canRetry =
   const response = await fetch(`${API_PREFIX}${path}`, {
     method: options.method ?? "GET",
     headers,
-    body: options.body ? JSON.stringify(options.body) : undefined
+    body
   });
 
-  // Backend của dự án luôn trả ApiResponse<T>. Vì vậy Frontend chỉ cần mở lớp vỏ
-  // responseJson.data là lấy được dữ liệu chính. Đây là lý do Backend chuẩn hóa DTO.
-  const responseJson = (await response.json()) as ApiResponse<T>;
+  // Backend nghiệp vụ chuẩn hóa response theo ApiResponse<T>. Helper vẫn có fallback
+  // vì proxy/gateway có thể trả HTML hoặc text khi hạ tầng gặp lỗi.
+  const responseJson = await readApiResponse<T>(response);
 
   // Access token của project chỉ sống trong thời gian ngắn. Khi nó hết hạn, Backend trả 401.
   // Frontend dùng refresh token đổi cặp token mới rồi gọi lại request cũ đúng MỘT lần.
   // Biến canRetry chặn vòng lặp vô hạn nếu refresh xong mà request vẫn tiếp tục lỗi 401.
   const isRefreshableRequest = !["/auth/login", "/auth/register", "/auth/refresh"].includes(path);
   if (response.status === 401 && canRetry && isRefreshableRequest) {
-    const refreshed = await refreshSession();
+    const refreshed = await refreshSessionOnce();
     if (refreshed) {
-      return request<T>(path, options, false);
+      // Luôn dùng access token vừa lưu; không tái sử dụng options.token cũ nếu caller truyền tường minh.
+      return request<T>(path, { ...options, token: undefined }, false);
     }
   }
 
   if (!response.ok) {
     // 401 thường nghĩa là chưa đăng nhập/token sai/token hết hạn.
     // 403 thường nghĩa là đã đăng nhập nhưng thiếu permission hoặc vi phạm ownership.
-    throw new ApiError(responseJson);
+    throw new ApiError(responseJson, response.headers.get("X-Request-Id") ?? undefined);
   }
 
   return responseJson.data as T;
 }
 
+function refreshSessionOnce(): Promise<boolean> {
+  if (!refreshInFlight) {
+    refreshInFlight = refreshSession().finally(() => {
+      refreshInFlight = null;
+    });
+  }
+  return refreshInFlight;
+}
+
 async function refreshSession(): Promise<boolean> {
   const refreshToken = getRefreshToken();
   if (!refreshToken) {
+    clearTokens();
     return false;
   }
 
@@ -103,7 +147,7 @@ async function refreshSession(): Promise<boolean> {
     return false;
   }
 
-  const responseJson = (await response.json()) as ApiResponse<TokenResponse>;
+  const responseJson = await readApiResponse<TokenResponse>(response);
   if (!responseJson.data) {
     clearTokens();
     return false;

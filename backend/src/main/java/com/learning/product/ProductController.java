@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.validation.annotation.Validated;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
 
 /**
  * [TẦNG CONTROLLER - SẢN PHẨM]
@@ -45,7 +46,9 @@ public class ProductController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('PRODUCT_READ')")
-    public ResponseEntity<ApiResponse<ProductResponse>> getById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<ProductResponse>> getById(
+            @PathVariable @Positive(message = "ID sản phẩm phải lớn hơn 0") Long id
+    ) {
         return ResponseEntity.ok(ApiResponse.<ProductResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Lấy sản phẩm thành công")
@@ -66,7 +69,10 @@ public class ProductController {
 
     @PreAuthorize("hasAuthority('PRODUCT_WRITE')")
     @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<ProductResponse>> update(@PathVariable Long id, @Valid @RequestBody ProductRequest request) {
+    public ResponseEntity<ApiResponse<ProductResponse>> update(
+            @PathVariable @Positive(message = "ID sản phẩm phải lớn hơn 0") Long id,
+            @Valid @RequestBody ProductRequest request
+    ) {
         return ResponseEntity.ok(ApiResponse.<ProductResponse>builder()
                 .status(HttpStatus.OK.value())
                 .message("Cập nhật sản phẩm thành công")
@@ -76,7 +82,9 @@ public class ProductController {
 
     @PreAuthorize("hasAuthority('PRODUCT_WRITE')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> delete(
+            @PathVariable @Positive(message = "ID sản phẩm phải lớn hơn 0") Long id
+    ) {
         productService.delete(id);
         return ResponseEntity.ok(ApiResponse.<Void>builder()
                 .status(HttpStatus.OK.value())
