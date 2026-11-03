@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD xác nhận các thẻ MyBatis XML. -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- Ghép SQL với interface ReportMapper. -->
+<mapper namespace="com.learning.mybatis.report.ReportMapper">
+    <!-- Alias camelCase giúp model thuần Java nhận cột mà không cần cấu hình map underscore. -->
+    <select id="summary" resultType="com.learning.mybatis.report.SalesSummary">
+        SELECT COUNT(*) AS "orderCount",COALESCE(SUM(total_amount),0) AS revenue FROM orders WHERE status='DELIVERED' AND created_at &gt;= #{from} AND created_at &lt; #{to}
+    </select> <!-- COALESCE biến SUM của tập rỗng thành 0. -->
+    <!-- GROUP BY dùng ngày tạo đơn UTC; ngày không có đơn sẽ không xuất hiện. -->
+    <select id="daily" resultType="com.learning.mybatis.report.DailySales">
+        SELECT CAST(created_at AS DATE) AS "day",COUNT(*) AS "orderCount",SUM(total_amount) AS revenue FROM orders WHERE status='DELIVERED' AND created_at &gt;= #{from} AND created_at &lt; #{to} GROUP BY CAST(created_at AS DATE) ORDER BY "day"
+    </select> <!-- Không coi đây là tiền thanh toán thật vì project chưa tích hợp payment. -->
+</mapper> <!-- Kết thúc mapper báo cáo. -->

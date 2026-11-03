@@ -8,14 +8,28 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: 01-springboot-jpa
+            java: "21"
+          - project: 02-springboot-mybatis
+            java: "17"
+    name: ${{ matrix.project }} (Java ${{ matrix.java }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: ${{ matrix.java }}
           cache: maven
-          cache-dependency-path: backend/pom.xml
+          cache-dependency-path: ${{ matrix.project }}/backend/pom.xml
       - name: Run backend tests
-        working-directory: backend
-        run: ./mvnw --batch-mode verify
+        if: matrix.project == '01-springboot-jpa'
+        working-directory: ${{ matrix.project }}/backend
+        run: sh ./mvnw --batch-mode verify
+      - name: Run MyBatis H2 and PostgreSQL tests
+        if: matrix.project == '02-springboot-mybatis'
+        working-directory: ${{ matrix.project }}/backend
+        run: sh ./mvnw --batch-mode verify -Ppostgres-it

@@ -1,0 +1,34 @@
+# Hai project có tên Compose khác nhau nên không dùng chung volume hay container.
+name: springboot-mybatis-learning # Namespace của tài nguyên Docker nhánh MyBatis.
+services: # Các tiến trình được Compose quản lý.
+  postgres: # Database dùng khi chạy local.
+    image: postgres:15-alpine # PostgreSQL major 15 giống môi trường test container.
+    environment: # Biến khởi tạo DB lần đầu khi volume còn trống.
+      POSTGRES_DB: mybatis_learning_db # Database của nhánh này.
+      POSTGRES_USER: learner # User local.
+      POSTGRES_PASSWORD: local_learning_password # Mật khẩu chỉ cho học tập.
+    ports: # Ánh xạ host/container.
+      - "127.0.0.1:5433:5432" # Host 5433 tránh xung đột JPA 5432.
+    volumes: # Dữ liệu sống qua các lần restart container.
+      - mybatis_pgdata:/var/lib/postgresql/data # Volume riêng, không chia sẻ với project cũ.
+    healthcheck: # App chỉ chạy sau khi PostgreSQL nhận kết nối.
+      test: ["CMD-SHELL", "pg_isready -U learner -d mybatis_learning_db"] # Kiểm DB đúng tên và user.
+      interval: 5s # Khoảng cách giữa hai lần probe.
+      timeout: 3s # Mỗi probe chờ tối đa 3 giây.
+      retries: 10 # Số lần thử trước unhealthy.
+  app: # Backend đóng thành JAR trong image.
+    profiles: ["full"] # Chỉ bật khi thêm --profile full.
+    build: . # Dockerfile cùng thư mục backend.
+    environment: # App chạy trong mạng Compose.
+      DB_URL: jdbc:postgresql://postgres:5432/mybatis_learning_db # Dùng service DNS, không dùng localhost bên trong container.
+      DB_USERNAME: learner # Khớp PostgreSQL local.
+      DB_PASSWORD: local_learning_password # Password local của Compose.
+      JWT_SECRET: ${JWT_SECRET:-LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=} # Chỉ default local.
+      SEED_ADMIN_ENABLED: "true" # Tạo admin mẫu để thực hành.
+    ports: # Cổng truy cập HTTP.
+      - "127.0.0.1:8081:8081" # Chỉ bind loopback cho môi trường học.
+    depends_on: # Thứ tự khởi động.
+      postgres: # Dependency database.
+        condition: service_healthy # Đợi healthcheck, không chỉ đợi container được tạo.
+volumes: # Khai báo named volume.
+  mybatis_pgdata: # Không xóa volume nếu muốn giữ dữ liệu đang học.

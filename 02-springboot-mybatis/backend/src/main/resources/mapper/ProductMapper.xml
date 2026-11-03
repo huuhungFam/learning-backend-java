@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD giúp MyBatis kiểm tra các thẻ mapper hợp lệ; không phải cấu hình Spring XML. -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace phải khớp tên đầy đủ của interface Java. -->
+<mapper namespace="com.learning.mybatis.product.ProductMapper">
+    <!-- product: chỉ rõ cột SQL được đưa vào property nào của product.Product. -->
+    <resultMap id="product" type="com.learning.mybatis.product.Product">
+        <!-- id là tên cột/alias trong SQL; id là property có getter/setter Java. -->
+        <id column="id" property="id"/>
+        <!-- category_id là tên cột/alias trong SQL; categoryId là property có getter/setter Java. -->
+        <result column="category_id" property="categoryId"/>
+        <!-- category_name là tên cột/alias trong SQL; categoryName là property có getter/setter Java. -->
+        <result column="category_name" property="categoryName"/>
+        <!-- name là tên cột/alias trong SQL; name là property có getter/setter Java. -->
+        <result column="name" property="name"/>
+        <!-- description là tên cột/alias trong SQL; description là property có getter/setter Java. -->
+        <result column="description" property="description"/>
+        <!-- price là tên cột/alias trong SQL; price là property có getter/setter Java. -->
+        <result column="price" property="price"/>
+        <!-- stock_quantity là tên cột/alias trong SQL; stockQuantity là property có getter/setter Java. -->
+        <result column="stock_quantity" property="stockQuantity"/>
+        <!-- active là tên cột/alias trong SQL; active là property có getter/setter Java. -->
+        <result column="active" property="active"/>
+    </resultMap> <!-- Kết thúc mapping một dòng kết quả. -->
+
+    <!-- Fragment dùng chung để query content và COUNT không lệch bộ lọc. -->
+    <sql id="filters">
+        p.active = TRUE AND c.active = TRUE
+        <!-- Chỉ thêm điều kiện khi keyword thực sự có giá trị; #{} bind dữ liệu an toàn. -->
+        <if test="keyword != null and keyword != ''">AND LOWER(p.name) LIKE CONCAT('%', LOWER(#{keyword}), '%')</if>
+        <!-- categoryId null nghĩa là không giới hạn danh mục. -->
+        <if test="categoryId != null">AND p.category_id = #{categoryId}</if>
+        <!-- Các mốc giá được service kiểm tra thứ tự trước khi query. -->
+        <if test="minPrice != null">AND p.price &gt;= #{minPrice}</if>
+        <!-- Trong XML, dấu nhỏ hơn phải viết bằng entity &amp;lt;. -->
+        <if test="maxPrice != null">AND p.price &lt;= #{maxPrice}</if>
+    </sql> <!-- Kết thúc fragment điều kiện. -->
+    <!-- Đọc sản phẩm bất kể active; service kiểm tra trạng thái khi cần. -->
+    <select id="findById" resultMap="product">
+        SELECT p.*, c.name AS category_name FROM products p JOIN categories c ON c.id=p.category_id WHERE p.id=#{id}
+    </select> <!-- Alias category_name đi vào property categoryName. -->
+    <!-- Khóa riêng dòng product để không gặp hạn chế lock với JOIN/outer join của từng DB. -->
+    <select id="lockById" resultMap="product">
+        SELECT * FROM products WHERE id=#{id} FOR UPDATE
+    </select> <!-- Khóa được giữ tới khi transaction commit/rollback. -->
+    <!-- Mọi luồng nhiều sản phẩm cùng dùng ID tăng dần để giảm deadlock. -->
+    <select id="lockAll" resultMap="product">
+        SELECT * FROM products WHERE id IN
+        <!-- foreach tạo danh sách placeholder, không nối raw ID vào SQL. -->
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+        ORDER BY id FOR UPDATE
+    </select> <!-- Service chỉ gọi khi ids không rỗng. -->
+    <!-- Query danh sách có JOIN để tránh một query danh mục cho từng sản phẩm. -->
+    <select id="search" resultMap="product">
+        SELECT p.*, c.name AS category_name FROM products p JOIN categories c ON c.id=p.category_id WHERE
+        <!-- Dùng lại toàn bộ filter đã định nghĩa. -->
+        <include refid="filters"/>
+        ORDER BY
+        <!-- Chọn cột từ các nhánh SQL cố định; không dùng thay thế chuỗi từ client. -->
+        <choose>
+            <when test="sort == 'price'">p.price</when> <!-- Cho phép sắp xếp giá. -->
+            <when test="sort == 'name'">p.name</when> <!-- Cho phép sắp xếp tên. -->
+            <otherwise>p.id</otherwise> <!-- ID là lựa chọn mặc định. -->
+        </choose> <!-- Kết thúc chọn cột. -->
+        <!-- desc là boolean do service tạo sau khi kiểm tra input asc/desc. -->
+        <choose><when test="desc">DESC</when><otherwise>ASC</otherwise></choose>
+        , p.id ASC LIMIT #{limit} OFFSET #{offset}
+    </select> <!-- ID phụ làm thứ tự ổn định khi nhiều sản phẩm cùng giá/tên. -->
+    <!-- Không LIMIT/OFFSET trong COUNT vì cần tổng toàn bộ tập phù hợp. -->
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM products p JOIN categories c ON c.id=p.category_id WHERE
+        <include refid="filters"/> <!-- Cùng filter với search. -->
+    </select> <!-- Kết quả dùng tính totalPages. -->
+    <!-- ID do DB sinh sẽ được gán trở lại product.id. -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO products(category_id,name,description,price,stock_quantity,active) VALUES(#{categoryId},#{name},#{description},#{price},#{stockQuantity},#{active})
+    </insert> <!-- Không nhận created_at từ client. -->
+    <!-- Service khóa product trước khi cho admin sửa, tránh ghi đè tồn kho của đơn hàng. -->
+    <update id="update">
+        UPDATE products SET category_id=#{categoryId},name=#{name},description=#{description},price=#{price},stock_quantity=#{stockQuantity},updated_at=CURRENT_TIMESTAMP WHERE id=#{id} AND active=TRUE
+    </update> <!-- Trả số dòng bị thay đổi. -->
+    <!-- Luồng Order chỉ thay tồn kho, không vô tình sửa tên/giá/danh mục. -->
+    <update id="updateStock">
+        UPDATE products SET stock_quantity=#{stock},updated_at=CURRENT_TIMESTAMP WHERE id=#{id}
+    </update> <!-- CHECK tại DB ngăn tồn kho âm kể cả khi service sai. -->
+    <!-- Soft delete giữ khóa ngoại và lịch sử đơn cũ. -->
+    <update id="deactivate">
+        UPDATE products SET active=FALSE,updated_at=CURRENT_TIMESTAMP WHERE id=#{id} AND active=TRUE
+    </update> <!-- Dòng inactive không được bán mới. -->
+</mapper> <!-- Kết thúc các câu SQL của mapper. -->

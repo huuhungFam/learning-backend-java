@@ -1,0 +1,10 @@
+# Profile chỉ dùng cho vòng test H2, không cần PostgreSQL/Docker.
+spring: # Ghi đè datasource của cấu hình chung.
+  datasource: # Mỗi ApplicationContext test có DB riêng.
+    url: jdbc:h2:mem:${random.uuid};MODE=PostgreSQL;DB_CLOSE_DELAY=-1 # H2 hỗ trợ cú pháp gần PostgreSQL nhưng không thay thế test DB thật.
+    username: sa # Tài khoản H2 cục bộ.
+    password: "" # Không phải mật khẩu PostgreSQL.
+    driver-class-name: org.h2.Driver # Chọn driver H2 cho profile test.
+app: # Ghi đè cấu hình project.
+  seed-admin: # Test tự tạo tài khoản để kiểm soát dữ liệu.
+    enabled: false # Không phụ thuộc admin local.

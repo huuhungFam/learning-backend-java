@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD khai báo các phần tử mapper hợp lệ. -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- Namespace khớp interface để MyBatis biết method nào gọi SQL nào. -->
+<mapper namespace="com.learning.mybatis.category.CategoryMapper">
+    <!-- Mỗi resultMap chuyển một dòng ResultSet thành một object Category. -->
+    <resultMap id="categoryResult" type="com.learning.mybatis.category.Category">
+        <id column="id" property="id"/> <!-- Cột định danh được gán vào field id. -->
+        <result column="name" property="name"/> <!-- Tên SQL chuyển vào property name. -->
+        <result column="description" property="description"/> <!-- Null description vẫn hợp lệ. -->
+        <result column="active" property="active"/> <!-- Boolean dùng cho soft delete. -->
+    </resultMap> <!-- Kết thúc mapping. -->
+    <!-- Cùng một bộ lọc cho query content và COUNT. -->
+    <sql id="filters">
+        active=TRUE
+        <if test="keyword != null and keyword != ''">AND LOWER(name) LIKE CONCAT('%',LOWER(#{keyword}),'%')</if> <!-- Bind keyword, không nối raw input. -->
+    </sql> <!-- Kết thúc fragment. -->
+    <!-- Service kiểm active sau khi tìm ID. -->
+    <select id="findById" resultMap="categoryResult">SELECT id,name,description,active FROM categories WHERE id=#{id}</select>
+    <!-- ORDER BY cố định để phân trang ổn định. -->
+    <select id="findActive" resultMap="categoryResult">SELECT id,name,description,active FROM categories WHERE <include refid="filters"/> ORDER BY id LIMIT #{limit} OFFSET #{offset}</select>
+    <!-- COUNT tổng dữ liệu phù hợp, không chịu LIMIT/OFFSET. -->
+    <select id="count" resultType="long">SELECT COUNT(*) FROM categories WHERE <include refid="filters"/></select>
+    <!-- ID do DB sinh được ghi trở lại category.id sau INSERT. -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO categories(name,description,active) VALUES(#{name},#{description},#{active})</insert>
+    <!-- Ghi cả timestamp sửa, không có dirty checking tự động. -->
+    <update id="update">UPDATE categories SET name=#{name},description=#{description},updated_at=CURRENT_TIMESTAMP WHERE id=#{id} AND active=TRUE</update>
+    <!-- Chỉ đổi active, không phá quan hệ khóa ngoại với products. -->
+    <update id="deactivate">UPDATE categories SET active=FALSE,updated_at=CURRENT_TIMESTAMP WHERE id=#{id} AND active=TRUE</update>
+</mapper> <!-- Kết thúc SQL Category. -->

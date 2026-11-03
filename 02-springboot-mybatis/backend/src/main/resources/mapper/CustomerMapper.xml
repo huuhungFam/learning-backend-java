@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD giúp MyBatis kiểm tra các thẻ mapper hợp lệ; không phải cấu hình Spring XML. -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace phải khớp tên đầy đủ của interface Java. -->
+<mapper namespace="com.learning.mybatis.customer.CustomerMapper">
+    <!-- customer: chỉ rõ cột SQL được đưa vào property nào của customer.Customer. -->
+    <resultMap id="customer" type="com.learning.mybatis.customer.Customer">
+        <!-- id là tên cột/alias trong SQL; id là property có getter/setter Java. -->
+        <id column="id" property="id"/>
+        <!-- user_id là tên cột/alias trong SQL; userId là property có getter/setter Java. -->
+        <result column="user_id" property="userId"/>
+        <!-- full_name là tên cột/alias trong SQL; fullName là property có getter/setter Java. -->
+        <result column="full_name" property="fullName"/>
+        <!-- email là tên cột/alias trong SQL; email là property có getter/setter Java. -->
+        <result column="email" property="email"/>
+        <!-- phone là tên cột/alias trong SQL; phone là property có getter/setter Java. -->
+        <result column="phone" property="phone"/>
+        <!-- address là tên cột/alias trong SQL; address là property có getter/setter Java. -->
+        <result column="address" property="address"/>
+        <!-- active là tên cột/alias trong SQL; active là property có getter/setter Java. -->
+        <result column="active" property="active"/>
+    </resultMap> <!-- Kết thúc mapping một dòng kết quả. -->
+
+    <!-- Điều kiện dùng chung cho danh sách khách và tổng số khách. -->
+    <sql id="filters">
+        active=TRUE
+        <if test="keyword != null and keyword != ''">AND (LOWER(full_name) LIKE CONCAT('%',LOWER(#{keyword}),'%') OR LOWER(email) LIKE CONCAT('%',LOWER(#{keyword}),'%'))</if> <!-- Tìm theo tên hoặc email. -->
+    </sql> <!-- Kết thúc filter. -->
+    <!-- ID hồ sơ được staff truyền hoặc lấy từ order. -->
+    <select id="findById" resultMap="customer">SELECT * FROM customers WHERE id=#{id}</select>
+    <!-- Tìm hồ sơ của user hiện tại; không tin customerId do client tự nhận. -->
+    <select id="findByUserId" resultMap="customer">SELECT * FROM customers WHERE user_id=#{userId}</select>
+    <!-- ID tăng dần tạo thứ tự phân trang ổn định. -->
+    <select id="search" resultMap="customer">SELECT * FROM customers WHERE <include refid="filters"/> ORDER BY id LIMIT #{limit} OFFSET #{offset}</select>
+    <!-- COUNT không có phân trang. -->
+    <select id="count" resultType="long">SELECT COUNT(*) FROM customers WHERE <include refid="filters"/></select>
+    <!-- user_id có thể null cho khách vãng lai. -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO customers(user_id,full_name,email,phone,address,active) VALUES(#{userId},#{fullName},#{email},#{phone},#{address},#{active})</insert>
+    <!-- Không cập nhật user_id qua request để tránh chiếm hồ sơ của người khác. -->
+    <update id="update">UPDATE customers SET full_name=#{fullName},email=#{email},phone=#{phone},address=#{address} WHERE id=#{id} AND active=TRUE</update>
+    <!-- Giữ hồ sơ cho lịch sử đơn nhưng không cho đặt mới. -->
+    <update id="deactivate">UPDATE customers SET active=FALSE WHERE id=#{id} AND active=TRUE</update>
+</mapper> <!-- Kết thúc các câu SQL của mapper. -->

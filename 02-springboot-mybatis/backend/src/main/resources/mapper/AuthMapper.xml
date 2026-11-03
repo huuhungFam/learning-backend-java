@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD giúp MyBatis kiểm tra các thẻ mapper hợp lệ; không phải cấu hình Spring XML. -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace phải khớp tên đầy đủ của interface Java. -->
+<mapper namespace="com.learning.mybatis.auth.AuthMapper">
+    <!-- user: chỉ rõ cột SQL được đưa vào property nào của auth.UserAccount. -->
+    <resultMap id="user" type="com.learning.mybatis.auth.UserAccount">
+        <!-- id là tên cột/alias trong SQL; id là property có getter/setter Java. -->
+        <id column="id" property="id"/>
+        <!-- email là tên cột/alias trong SQL; email là property có getter/setter Java. -->
+        <result column="email" property="email"/>
+        <!-- password_hash là tên cột/alias trong SQL; passwordHash là property có getter/setter Java. -->
+        <result column="password_hash" property="passwordHash"/>
+        <!-- full_name là tên cột/alias trong SQL; fullName là property có getter/setter Java. -->
+        <result column="full_name" property="fullName"/>
+        <!-- active là tên cột/alias trong SQL; active là property có getter/setter Java. -->
+        <result column="active" property="active"/>
+    </resultMap> <!-- Kết thúc mapping một dòng kết quả. -->
+    <!-- token: chỉ rõ cột SQL được đưa vào property nào của auth.RefreshTokenRow. -->
+    <resultMap id="token" type="com.learning.mybatis.auth.RefreshTokenRow">
+        <!-- id là tên cột/alias trong SQL; id là property có getter/setter Java. -->
+        <id column="id" property="id"/>
+        <!-- user_id là tên cột/alias trong SQL; userId là property có getter/setter Java. -->
+        <result column="user_id" property="userId"/>
+        <!-- token_hash là tên cột/alias trong SQL; tokenHash là property có getter/setter Java. -->
+        <result column="token_hash" property="tokenHash"/>
+        <!-- expires_at là tên cột/alias trong SQL; expiresAt là property có getter/setter Java. -->
+        <result column="expires_at" property="expiresAt"/>
+        <!-- revoked là tên cột/alias trong SQL; revoked là property có getter/setter Java. -->
+        <result column="revoked" property="revoked"/>
+    </resultMap> <!-- Kết thúc mapping một dòng kết quả. -->
+
+    <!-- Email đã normalize ở service trước khi tìm. -->
+    <select id="findByEmail" resultMap="user">SELECT * FROM users WHERE email=#{email}</select>
+    <!-- Mỗi request JWT kiểm tra lại trạng thái và quyền trong DB. -->
+    <select id="findById" resultMap="user">SELECT * FROM users WHERE id=#{id}</select>
+    <!-- Khóa dòng User tạm thời trước dòng token để phối hợp request; SELECT này không sửa active. -->
+    <select id="lockUser" resultMap="user">SELECT * FROM users WHERE id=#{id} FOR UPDATE</select>
+    <!-- Chỉ password_hash được lưu, không có cột raw password. -->
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO users(email,password_hash,full_name,active) VALUES(#{email},#{passwordHash},#{fullName},#{active})</insert>
+    <!-- Đọc role qua bảng nối nhiều-nhiều. -->
+    <select id="roles" resultType="string">SELECT r.name FROM roles r JOIN user_roles ur ON ur.role_id=r.id WHERE ur.user_id=#{userId} ORDER BY r.name</select>
+    <!-- DISTINCT gộp quyền trùng khi user có nhiều role. -->
+    <select id="permissions" resultType="string">SELECT DISTINCT p.code FROM permissions p JOIN role_permissions rp ON rp.permission_id=p.id JOIN user_roles ur ON ur.role_id=rp.role_id WHERE ur.user_id=#{userId} ORDER BY p.code</select>
+    <!-- EXISTS trả boolean mà không cần tải toàn bộ role. -->
+    <select id="roleExists" resultType="boolean">SELECT EXISTS(SELECT 1 FROM roles WHERE name=#{role})</select>
+    <!-- Tìm role ID theo tên đã kiểm tra rồi thêm liên kết. -->
+    <insert id="assignRole">INSERT INTO user_roles(user_id,role_id) SELECT #{userId},id FROM roles WHERE name=#{role}</insert>
+    <!-- Xóa liên kết role, không xóa tài khoản hay định nghĩa role. -->
+    <delete id="clearRoles">DELETE FROM user_roles WHERE user_id=#{userId}</delete>
+    <!-- API quản trị tài khoản đổi active. -->
+    <update id="updateActive">UPDATE users SET active=#{active} WHERE id=#{id}</update>
+    <!-- Raw refresh token được hash trước khi gọi insert. -->
+    <insert id="insertRefresh" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO refresh_tokens(user_id,token_hash,expires_at,revoked) VALUES(#{userId},#{tokenHash},#{expiresAt},FALSE)</insert>
+    <!-- Đọc userId trước; sau đó service khóa user rồi mới khóa token. -->
+    <select id="findRefresh" resultMap="token">SELECT * FROM refresh_tokens WHERE token_hash=#{hash}</select>
+    <!-- Khóa ngăn hai request cùng đổi một token thành hai token mới. -->
+    <select id="lockRefresh" resultMap="token">SELECT * FROM refresh_tokens WHERE token_hash=#{hash} FOR UPDATE</select>
+    <!-- Chính sách học tập: login mới hoặc logout thu hồi tất cả refresh token của user. -->
+    <update id="revokeAll">UPDATE refresh_tokens SET revoked=TRUE WHERE user_id=#{userId}</update>
+    <!-- Token vừa rotation không thể dùng lại. -->
+    <update id="revokeOne">UPDATE refresh_tokens SET revoked=TRUE WHERE id=#{id}</update>
+</mapper> <!-- Kết thúc các câu SQL của mapper. -->

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maven đọc file này để biết dependency, Java toolchain mục tiêu và cách build. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion> <!-- Phiên bản cấu trúc POM, không phải Spring. -->
+    <parent> <!-- Boot parent quản lý các version dependency tương thích nhau. -->
+        <groupId>org.springframework.boot</groupId> <!-- Nhóm phát hành Spring Boot. -->
+        <artifactId>spring-boot-starter-parent</artifactId> <!-- Parent có dependency/plugin management. -->
+        <version>3.5.16</version> <!-- Cùng nhánh Boot với project JPA để dễ đối chiếu. -->
+        <relativePath/> <!-- Tìm parent trong Maven repository, không tìm pom ở thư mục cha. -->
+    </parent> <!-- Kết thúc parent. -->
+    <groupId>com.learning</groupId> <!-- Namespace của project học. -->
+    <artifactId>mybatis-order-learning</artifactId> <!-- Tên artifact/JAR. -->
+    <version>0.0.1-SNAPSHOT</version> <!-- Bản đang phát triển. -->
+    <name>mybatis-order-learning</name> <!-- Tên hiển thị trong Maven/IDE. -->
+    <description>Backend ban hang Java 17 va MyBatis co giao trinh tieng Viet</description> <!-- Mô tả project. -->
+    <properties> <!-- Các giá trị được tái dùng bằng cú pháp dollar-brace. -->
+        <java.version>17</java.version> <!-- Source/bytecode mục tiêu Java 17. -->
+        <mybatis-spring-boot.version>3.0.5</mybatis-spring-boot.version> <!-- Starter nhánh 3.0 cho Boot 3.x. -->
+        <jjwt.version>0.13.0</jjwt.version> <!-- Ba artifact JJWT phải cùng version. -->
+        <springdoc.version>2.8.17</springdoc.version> <!-- Springdoc nhánh 2.x cho Boot 3. -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> <!-- Đọc đúng comment/string tiếng Việt. -->
+    </properties> <!-- Kết thúc properties. -->
+    <dependencies> <!-- Không khai báo JPA, Lombok hay MapStruct. -->
+        <!-- Spring MVC, JSON/Jackson và HTTP server nhúng. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springframework.boot</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>spring-boot-starter-web</artifactId> <!-- Thư viện cần dùng. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- @Valid và các ràng buộc Bean Validation. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springframework.boot</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>spring-boot-starter-validation</artifactId> <!-- Thư viện cần dùng. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Filter chain, password encoder và kiểm tra quyền. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springframework.boot</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>spring-boot-starter-security</artifactId> <!-- Thư viện cần dùng. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Health check cho vận hành. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springframework.boot</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>spring-boot-starter-actuator</artifactId> <!-- Thư viện cần dùng. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Tích hợp mapper/SqlSession với datasource và transaction Spring. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.mybatis.spring.boot</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>mybatis-spring-boot-starter</artifactId> <!-- Thư viện cần dùng. -->
+            <version>${mybatis-spring-boot.version}</version> <!-- Version riêng vì chưa được Boot quản lý theo lựa chọn này. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Driver JDBC PostgreSQL khi chạy ứng dụng. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.postgresql</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>postgresql</artifactId> <!-- Thư viện cần dùng. -->
+            <scope>runtime</scope> <!-- Chỉ có trong classpath runtime. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Chạy migration có version, không tự tạo bảng bằng ORM. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.flywaydb</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>flyway-core</artifactId> <!-- Thư viện cần dùng. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Hỗ trợ PostgreSQL cho Flyway. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.flywaydb</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>flyway-database-postgresql</artifactId> <!-- Thư viện cần dùng. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- API tạo và kiểm tra JWT. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>io.jsonwebtoken</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>jjwt-api</artifactId> <!-- Thư viện cần dùng. -->
+            <version>${jjwt.version}</version> <!-- Version riêng vì chưa được Boot quản lý theo lựa chọn này. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Implementation được JJWT nạp lúc chạy. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>io.jsonwebtoken</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>jjwt-impl</artifactId> <!-- Thư viện cần dùng. -->
+            <version>${jjwt.version}</version> <!-- Version riêng vì chưa được Boot quản lý theo lựa chọn này. -->
+            <scope>runtime</scope> <!-- Chỉ có trong classpath runtime. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Đọc/ghi JSON payload JWT. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>io.jsonwebtoken</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>jjwt-jackson</artifactId> <!-- Thư viện cần dùng. -->
+            <version>${jjwt.version}</version> <!-- Version riêng vì chưa được Boot quản lý theo lựa chọn này. -->
+            <scope>runtime</scope> <!-- Chỉ có trong classpath runtime. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Sinh OpenAPI và Swagger UI để thực hành API. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springdoc</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId> <!-- Thư viện cần dùng. -->
+            <version>${springdoc.version}</version> <!-- Version riêng vì chưa được Boot quản lý theo lựa chọn này. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- JUnit, AssertJ, MockMvc và tiện ích kiểm thử. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springframework.boot</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>spring-boot-starter-test</artifactId> <!-- Thư viện cần dùng. -->
+            <scope>test</scope> <!-- Chỉ có trong classpath test. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- @WithMockUser dùng riêng để cô lập test catalog. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.springframework.security</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>spring-security-test</artifactId> <!-- Thư viện cần dùng. -->
+            <scope>test</scope> <!-- Chỉ có trong classpath test. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- DB trong bộ nhớ cho vòng test nhanh. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>com.h2database</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>h2</artifactId> <!-- Thư viện cần dùng. -->
+            <scope>test</scope> <!-- Chỉ có trong classpath test. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- PostgreSQL thật trong container dùng cho integration/concurrency test. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.testcontainers</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>postgresql</artifactId> <!-- Thư viện cần dùng. -->
+            <scope>test</scope> <!-- Chỉ có trong classpath test. -->
+        </dependency> <!-- Kết thúc dependency. -->
+        <!-- Tự quản lý vòng đời container theo JUnit. -->
+        <dependency> <!-- Bắt đầu một dependency. -->
+            <groupId>org.testcontainers</groupId> <!-- Nhóm phát hành. -->
+            <artifactId>junit-jupiter</artifactId> <!-- Thư viện cần dùng. -->
+            <scope>test</scope> <!-- Chỉ có trong classpath test. -->
+        </dependency> <!-- Kết thúc dependency. -->
+    </dependencies> <!-- Kết thúc thư viện. -->
+    <build> <!-- Các bước build bổ sung. -->
+        <plugins> <!-- Plugin tác động quá trình build, khác dependency chạy app. -->
+            <plugin> <!-- Đóng JAR tự chạy bằng java -jar. -->
+                <groupId>org.springframework.boot</groupId> <!-- Plugin do Boot phát hành. -->
+                <artifactId>spring-boot-maven-plugin</artifactId> <!-- Repackage cùng dependency runtime. -->
+            </plugin> <!-- Kết thúc Boot plugin. -->
+        </plugins> <!-- Kết thúc plugins. -->
+    </build> <!-- Kết thúc build. -->
+    <profiles> <!-- PostgreSQL test là một vòng kiểm chứng riêng, cần Docker. -->
+        <profile> <!-- Chỉ bật khi truyền -Ppostgres-it. -->
+            <id>postgres-it</id> <!-- Tên profile Maven. -->
+            <build><plugins> <!-- Thêm plugin integration test cho profile này. -->
+                <plugin> <!-- Failsafe chạy lớp *IT sau khi JAR được đóng. -->
+                    <groupId>org.apache.maven.plugins</groupId> <!-- Plugin chính thức của Maven. -->
+                    <artifactId>maven-failsafe-plugin</artifactId> <!-- Version được Boot parent quản lý. -->
+                    <executions><execution><goals> <!-- Gắn vào lifecycle integration-test và verify. -->
+                        <goal>integration-test</goal> <!-- Chạy PostgreSQL/concurrency test. -->
+                        <goal>verify</goal> <!-- Fail build nếu integration test thất bại. -->
+                    </goals></execution></executions> <!-- Kết thúc cấu hình lifecycle. -->
+                </plugin> <!-- Kết thúc Failsafe. -->
+            </plugins></build> <!-- Kết thúc build của profile. -->
+        </profile> <!-- Kết thúc postgres-it. -->
+    </profiles> <!-- Kết thúc profiles. -->
+</project> <!-- Kết thúc Maven project. -->

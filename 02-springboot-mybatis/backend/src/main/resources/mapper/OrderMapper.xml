@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD giúp MyBatis kiểm tra các thẻ mapper hợp lệ; không phải cấu hình Spring XML. -->
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace phải khớp tên đầy đủ của interface Java. -->
+<mapper namespace="com.learning.mybatis.order.OrderMapper">
+    <!-- order: chỉ rõ cột SQL được đưa vào property nào của order.OrderRow. -->
+    <resultMap id="order" type="com.learning.mybatis.order.OrderRow">
+        <!-- id là tên cột/alias trong SQL; id là property có getter/setter Java. -->
+        <id column="id" property="id"/>
+        <!-- customer_id là tên cột/alias trong SQL; customerId là property có getter/setter Java. -->
+        <result column="customer_id" property="customerId"/>
+        <!-- customer_name là tên cột/alias trong SQL; customerName là property có getter/setter Java. -->
+        <result column="customer_name" property="customerName"/>
+        <!-- shipping_address là tên cột/alias trong SQL; shippingAddress là property có getter/setter Java. -->
+        <result column="shipping_address" property="shippingAddress"/>
+        <!-- note là tên cột/alias trong SQL; note là property có getter/setter Java. -->
+        <result column="note" property="note"/>
+        <!-- status là tên cột/alias trong SQL; status là property có getter/setter Java. -->
+        <result column="status" property="status"/>
+        <!-- total_amount là tên cột/alias trong SQL; totalAmount là property có getter/setter Java. -->
+        <result column="total_amount" property="totalAmount"/>
+        <!-- created_at là tên cột/alias trong SQL; createdAt là property có getter/setter Java. -->
+        <result column="created_at" property="createdAt"/>
+    </resultMap> <!-- Kết thúc mapping một dòng kết quả. -->
+    <!-- detail: chỉ rõ cột SQL được đưa vào property nào của order.OrderDetail. -->
+    <resultMap id="detail" type="com.learning.mybatis.order.OrderDetail">
+        <!-- id là tên cột/alias trong SQL; id là property có getter/setter Java. -->
+        <id column="id" property="id"/>
+        <!-- order_id là tên cột/alias trong SQL; orderId là property có getter/setter Java. -->
+        <result column="order_id" property="orderId"/>
+        <!-- product_id là tên cột/alias trong SQL; productId là property có getter/setter Java. -->
+        <result column="product_id" property="productId"/>
+        <!-- product_name là tên cột/alias trong SQL; productName là property có getter/setter Java. -->
+        <result column="product_name" property="productName"/>
+        <!-- quantity là tên cột/alias trong SQL; quantity là property có getter/setter Java. -->
+        <result column="quantity" property="quantity"/>
+        <!-- unit_price là tên cột/alias trong SQL; unitPrice là property có getter/setter Java. -->
+        <result column="unit_price" property="unitPrice"/>
+    </resultMap> <!-- Kết thúc mapping một dòng kết quả. -->
+
+    <!-- Cùng điều kiện dùng cho search và COUNT. -->
+    <sql id="filters">
+        1=1
+        <if test="customerId != null">AND o.customer_id=#{customerId}</if> <!-- USER luôn được service ép customerId của mình. -->
+        <if test="status != null">AND o.status=#{status}</if> <!-- Chỉ status hợp lệ được truyền tới đây. -->
+        <if test="from != null">AND o.created_at &gt;= #{from}</if> <!-- Bao gồm đầu khoảng UTC. -->
+        <if test="to != null">AND o.created_at &lt; #{to}</if> <!-- Không gồm cuối khoảng, tránh đếm trùng giữa hai ngày. -->
+    </sql> <!-- Kết thúc điều kiện. -->
+    <!-- Lưu order cha trước để detail có order_id thật. -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO orders(customer_id,shipping_address,note,status,total_amount) VALUES(#{customerId},#{shippingAddress},#{note},#{status},#{totalAmount})</insert>
+    <!-- Snapshot tên/giá bảo vệ lịch sử khi catalog thay đổi. -->
+    <insert id="insertDetail" useGeneratedKeys="true" keyProperty="id" keyColumn="id">INSERT INTO order_details(order_id,product_id,product_name,quantity,unit_price) VALUES(#{orderId},#{productId},#{productName},#{quantity},#{unitPrice})</insert>
+    <!-- JOIN lấy tên khách chỉ bằng một query. -->
+    <select id="findById" resultMap="order">SELECT o.*,c.full_name AS customer_name FROM orders o JOIN customers c ON c.id=o.customer_id WHERE o.id=#{id}</select>
+    <!-- Khóa đơn trước khi đổi trạng thái, chưa khóa sản phẩm tại bước này. -->
+    <select id="lockById" resultMap="order">SELECT * FROM orders WHERE id=#{id} FOR UPDATE</select>
+    <!-- Chi tiết lấy từ snapshot, không JOIN giá/tên hiện tại của products. -->
+    <select id="details" resultMap="detail">SELECT * FROM order_details WHERE order_id=#{orderId} ORDER BY id</select>
+    <!-- Không ghi lại địa chỉ/tổng tiền khi chỉ cập nhật status. -->
+    <update id="updateStatus">UPDATE orders SET status=#{status},updated_at=CURRENT_TIMESTAMP WHERE id=#{id}</update>
+    <!-- Danh sách chỉ lấy summary; details chỉ query ở endpoint xem một đơn. -->
+    <select id="search" resultMap="order">SELECT o.*,c.full_name AS customer_name FROM orders o JOIN customers c ON c.id=o.customer_id WHERE <include refid="filters"/> ORDER BY o.created_at DESC,o.id DESC LIMIT #{limit} OFFSET #{offset}</select>
+    <!-- COUNT dùng cùng điều kiện, không query details theo từng đơn. -->
+    <select id="count" resultType="long">SELECT COUNT(*) FROM orders o WHERE <include refid="filters"/></select>
+</mapper> <!-- Kết thúc các câu SQL của mapper. -->

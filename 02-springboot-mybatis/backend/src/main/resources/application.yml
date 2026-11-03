@@ -1,0 +1,44 @@
+# Cấu hình chung; biến môi trường ghi đè giá trị sau dấu hai chấm trong placeholder.
+server: # Cấu hình HTTP server.
+  port: ${SERVER_PORT:8081} # Khác project JPA 8080 để chạy song song.
+spring: # Namespace auto-configuration của Spring Boot.
+  application: # Tên ứng dụng dùng trong log/Actuator.
+    name: mybatis-order-learning # Không phải tên database.
+  datasource: # Connection pool tới PostgreSQL thật.
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/mybatis_learning_db} # Host port 5433 của Compose nhánh này.
+    username: ${DB_USERNAME:learner} # Tài khoản local, thay bằng secret riêng khi triển khai.
+    password: ${DB_PASSWORD:local_learning_password} # Chỉ dùng cho môi trường học local.
+    hikari: # Pool JDBC do Boot quản lý.
+      connection-init-sql: SET TIME ZONE 'UTC' # Timestamp không timezone luôn được ghi/đọc theo quy ước UTC.
+  flyway: # Database được quản lý bằng migration, không có Hibernate ddl-auto.
+    enabled: true # Tự chạy V1 rồi V2 khi khởi động trên DB rỗng.
+    baseline-on-migrate: false # Không tự nhận một DB cũ chưa kiểm tra là schema hợp lệ.
+mybatis: # Cấu hình MyBatis starter.
+  mapper-locations: classpath:mapper/*.xml # Load các statement XML từ resources.
+  configuration: # Option cốt lõi của MyBatis.
+    default-statement-timeout: 10 # Giới hạn chờ một statement, đơn vị giây.
+jwt: # Cấu hình access token.
+  secret: ${JWT_SECRET:LqK0N3R+sM/4M5+vB2qV7M9wH4mG2jT1uF6yL8wP2cE=} # Khóa công khai chỉ dùng local; production phải cấp secret riêng.
+  access-seconds: 900 # 15 phút; refresh token sống 7 ngày trong AuthService.
+app: # Cấu hình nghiệp vụ riêng của project.
+  cors-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173} # Chỉ cho frontend origin đã chỉ định.
+  seed-admin: # Bootstrap tài khoản để thực hành API có quyền.
+    enabled: ${SEED_ADMIN_ENABLED:true} # Tắt khi triển khai ngoài local và cấp tài khoản bằng quy trình quản trị.
+    email: ${SEED_ADMIN_EMAIL:admin@example.com} # Tài khoản mẫu local.
+    password: ${SEED_ADMIN_PASSWORD:Admin@12345} # Không dùng tài khoản mẫu trên môi trường public.
+management: # Actuator.
+  endpoints: # Chính sách expose qua HTTP.
+    web: # Chỉ expose health.
+      exposure: # Allowlist endpoint.
+        include: health # Không mở env/configprops chứa metadata nhạy cảm.
+  endpoint: # Cấu hình endpoint cụ thể.
+    health: # Health check kết nối ứng dụng.
+      show-details: never # Không public chi tiết datasource.
+springdoc: # Tài liệu API chỉ cần bật khi học.
+  api-docs: # Đường dẫn mô tả OpenAPI.
+    enabled: ${API_DOCS_ENABLED:true} # Có thể tắt ở môi trường triển khai.
+  swagger-ui: # Giao diện nhập request.
+    enabled: ${API_DOCS_ENABLED:true} # Cùng công tắc với API docs.
+logging: # Định dạng log console.
+  pattern: # Pattern dùng request ID để đối chiếu lỗi.
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%X{requestId:-no-request}] %logger{36} - %msg%n" # MDC chứa requestId từ filter.

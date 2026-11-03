@@ -9,12 +9,11 @@ Thumbs.db
 .codex/
 
 # Backend build output
-/target/
-/backend/target/
+target/
 
 # Frontend build output và dependency
-/frontend/node_modules/
-/frontend/dist/
+node_modules/
+dist/
 
 # Log và file tạm
 *.log

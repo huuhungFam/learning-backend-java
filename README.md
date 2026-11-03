@@ -1,84 +1,55 @@
-# Mini Order Management — Learning Project
+# Hai project học Spring Boot
 
-Repository được chia thành ba phần để học và vận hành độc lập:
+Repository có hai project độc lập để học nền tảng và đối chiếu cách triển khai database.
 
 ```text
-learning/
-├── backend/    # Java 21, Spring Boot, PostgreSQL, Flyway, Security, JWT
-├── frontend/   # TypeScript/React — phần học tùy chọn
-└── documents/  # Giáo trình, lộ trình và ghi chú học tập
+learning_spring_code+doc/
+  01-springboot-jpa/
+    backend/       Java 21, JPA, Lombok, MapStruct
+    frontend/      React/TypeScript tùy chọn
+    documents/     Toàn bộ giáo trình và ghi chú đã có
+    README.md
+  02-springboot-mybatis/
+    backend/       Java 17, MyBatis, SQL XML, Java viết tường minh
+    documents/     Lộ trình riêng, STS, SourceTree, bài tập
+    README.md
+  .github/         CI chạy cả hai backend
+  .gitignore
+  README.md
 ```
 
-Các file quản trị repository như `.github/`, `.gitignore` và `README.md` được giữ ở thư mục gốc.
+## Chọn project để học
 
-## Bắt đầu học
-
-Nếu mục tiêu là Java Backend, hãy bắt đầu tại:
-
-👉 **[documents/00_READ_ME_FIRST.md](documents/00_READ_ME_FIRST.md)**
-
-Tài liệu này chỉ rõ thứ tự học, phần bắt buộc, phần mở rộng và ranh giới giữa kiến thức đã có trong giáo trình với công nghệ đã được triển khai thật trong source.
-
-## Backend
-
-Tech stack đang chạy trong project:
-
-- Java 21, Spring Boot 3.5.16 và Maven Wrapper
-- Spring Web, Spring Data JPA/Hibernate và Bean Validation
-- PostgreSQL 15 và Flyway V1–V5
-- Spring Security, JWT access token, refresh-token rotation
-- Role, Permission, Ownership và Argon2
-- JUnit, Mockito, MockMvc và H2 cho test hiện tại
-- Docker, Docker Compose, Actuator, OpenAPI/Swagger
-
-### Yêu cầu môi trường
-
-- JDK 21; `JAVA_HOME` phải trỏ tới thư mục JDK 21
-- Docker Desktop và Docker Compose nếu chạy PostgreSQL bằng container
-- Không bắt buộc cài Maven global vì `backend/` đã có Maven Wrapper
-
-### Chạy backend trên Windows
-
-```powershell
-cd backend
-java -version
-.\mvnw.cmd --version
-docker compose up -d
-.\mvnw.cmd spring-boot:run
-```
-
-Flyway tự chạy migration trong `backend/src/main/resources/db/migration`. Swagger UI nằm tại `http://localhost:8080/swagger-ui.html`, health check tại `http://localhost:8080/actuator/health`.
-
-Muốn chạy cả PostgreSQL và backend bằng Docker:
-
-```powershell
-cd backend
-docker compose --profile full up --build
-```
-
-### Chạy test backend
-
-```powershell
-cd backend
-.\mvnw.cmd clean test
-```
-
-Test suite có unit test, MVC slice test và integration test cho đăng nhập, JWT/refresh token, permission, ownership, order, migration và error contract. MVC slice giữ SecurityConfig thật; integration test chạy Flyway trên H2. Lock/concurrency trên PostgreSQL thật cần kiểm chứng riêng.
-
-### Tài khoản mẫu
-
-| Email | Password | Role |
+| Project | Nội dung đã có | Điểm bắt đầu |
 |---|---|---|
-| `admin@example.com` | `Admin@123` | `ADMIN` |
-| `staff@example.com` | `Staff@123` | `STAFF` |
-| `user@example.com` | `User@123` | `USER` |
+| [01-springboot-jpa](01-springboot-jpa/README.md) | Project quản lý đơn hàng và giáo trình hiện tại, gồm auth/security, order, frontend tùy chọn | [Giáo trình JPA](01-springboot-jpa/documents/00_READ_ME_FIRST.md) |
+| [02-springboot-mybatis](02-springboot-mybatis/README.md) | Backend bán hàng Java 17/MyBatis, comment tiếng Việt, sách 24 chương, test H2/PostgreSQL; không Lombok/MapStruct | [Giáo trình MyBatis](02-springboot-mybatis/documents/00_READ_ME_FIRST.md) |
 
-## Frontend — tùy chọn
+Thư mục thứ hai mô phỏng các lựa chọn công nghệ bạn được chia sẻ. Phiên bản Spring Boot, database và quy trình cụ thể của công ty vẫn cần thông tin thực tế; đây không phải bản sao dự án nội bộ của họ. Java 17 là phiên bản JDK, khác với phiên bản Spring Boot.
 
-Frontend không nằm trong lộ trình Backend bắt buộc. Khi cần học cách TypeScript/React gọi API, xem [frontend/README.md](frontend/README.md) và [documents/11_FRONTEND_LEARNING_GUIDE.md](documents/11_FRONTEND_LEARNING_GUIDE.md).
+Project MyBatis đã có Category, Product, Customer, Auth/Role/Permission, Order/Detail và Report. Source có comment tiếng Việt chi tiết, đi cùng sách và kịch bản thực hành. Payment, refund/return/invoice, tax/discount và vận hành production đầy đủ nằm ngoài phạm vi hiện tại.
 
-## Ranh giới hiện tại
+## Chạy và test từ thư mục gốc
 
-Source backend đã có REST API, DTO, validation, JPA, migration, transaction, security, JWT, refresh token, Role/Permission/Ownership, Docker và automated test.
+Project JPA dùng JDK 21:
 
-Các nội dung Testcontainers PostgreSQL, Redis, Kafka, microservices, Kubernetes, cloud và DSA đã có phần lý thuyết hoặc lộ trình trong `documents/`, nhưng không được xem là đã tích hợp vào source cho tới khi được triển khai và kiểm thử thực tế.
+```powershell
+cd 01-springboot-jpa/backend
+.\mvnw.cmd clean verify
+```
+
+Mở terminal khác, dùng JDK 17 cho MyBatis:
+
+```powershell
+cd 02-springboot-mybatis/backend
+.\mvnw.cmd clean verify
+```
+
+Mỗi backend có Maven Wrapper riêng. Test dùng H2 nên không cần bật Docker; hướng dẫn chạy PostgreSQL và API nằm trong README của từng project.
+
+| Cấu hình local | JPA | MyBatis |
+|---|---|---|
+| API | `8080` | `8081` |
+| PostgreSQL trên máy host | `5432` | `5433` |
+
+`.git/`, `.github/`, `.gitignore` và cấu hình công cụ Codex ở gốc được dùng chung. SourceTree mở repository tại thư mục gốc này; STS có thể import từng `backend/pom.xml` làm Maven project riêng.

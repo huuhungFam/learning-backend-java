@@ -1,0 +1,17 @@
+# Bật bằng SPRING_PROFILES_ACTIVE=prod; các secret/connection bắt buộc lấy từ môi trường.
+spring: # Ghi đè cấu hình local.
+  datasource: # Production không dùng credentials mẫu.
+    url: ${DB_URL} # Thiếu biến sẽ fail fast khi khởi động.
+    username: ${DB_USERNAME} # Tài khoản DB theo môi trường.
+    password: ${DB_PASSWORD} # Secret không commit vào Git.
+jwt: # Token không dùng khóa public trong giáo trình.
+  secret: ${JWT_SECRET} # Base64 của ít nhất 32 bytes ngẫu nhiên.
+app: # Quy tắc riêng khi triển khai.
+  seed-admin: # Không phát sinh admin với password mẫu.
+    enabled: false # Provision tài khoản qua quy trình riêng có kiểm soát.
+  cors-origins: ${CORS_ALLOWED_ORIGINS} # Origin thật của frontend.
+springdoc: # Tài liệu không public mặc định trong profile prod.
+  api-docs: # OpenAPI.
+    enabled: false # Có thể mở có kiểm soát trong môi trường nội bộ.
+  swagger-ui: # Giao diện Swagger.
+    enabled: false # Giảm endpoint public không cần thiết.

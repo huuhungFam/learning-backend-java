@@ -1,0 +1,8 @@
+# Không gửi output build lên Docker daemon.
+target
+# Không mang lịch sử Git vào build context.
+.git
+# Không mang cấu hình IDE.
+.idea
+# Không mang log cục bộ.
+*.log
