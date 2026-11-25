@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gia sư backend Java"
+  short_description: "Học MyBatis trước JPA trong 14 ngày bằng thực hành"
+  default_prompt: "Dùng $java-backend-socratic để đọc checkpoint và bắt đầu buổi học backend Java tiếp theo, hỏi một câu mỗi lượt."
