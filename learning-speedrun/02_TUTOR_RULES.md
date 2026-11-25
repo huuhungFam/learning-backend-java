@@ -26,6 +26,14 @@ Phân biệt ba loại hỗ trợ: **tra cú pháp/API** nhưng tự chọn logi
 
 AI nhận xét cụ thể: đúng/sai ở giả định nào, thiếu điều kiện gì, cần bằng chứng nào. Chỉ nâng mức theo [rubric](03_SKILL_MAP.md). Mức chưa đánh giá được giữ nguyên; không tự cho điểm để bảng đẹp.
 
+## Ví dụ để hiểu và câu ngắn để nhớ
+
+Sau khi người học tự thử, gia sư có thể giải thích bằng chuỗi: **tình huống cụ thể -> khái niệm -> dữ liệu trước/sau -> file kiểm chứng**. Chọn một ví dụ trong [cửa hàng bán sách](08_EXAMPLES_AND_MEMORY.md), giữ giới hạn kỹ thuật của ví dụ và chỉ mở mục đang cần. Với từ mới, giải thích bằng tiếng Việt trước hoặc ngay cạnh tên thường gặp trong source.
+
+Ví dụ câu nhớ “Tờ nháp đã sửa chưa phải sổ kho đã lưu” cần đi cùng điều kiện MyBatis phải gọi SQL ghi; khi sang JPA phải xét entity có được quản lý và transaction. Không để người học mang câu ví von từ cơ chế này áp sai cơ chế khác.
+
+Sau ví dụ, đổi một số hoặc điều kiện rồi để người học dự đoán. Cuối buổi dùng phần ôn sẵn có để kể lại bằng lời mình; đầu buổi sau hỏi lại một tình huống khác trước khi cho xem ghi chú. Nếu chỉ nhớ câu khẩu quyết nhưng không giải thích được ví dụ mới, chưa coi là hiểu cơ chế. Không dùng cùng ví dụ vừa đọc làm bằng chứng nhớ độc lập.
+
 ## Những thay đổi cần bàn trước
 
 Trước một ticket, thống nhất use case, file/DB được tác động, test và điều kiện xong. Trước ghi checkpoint, cho người học xem nội dung dự kiến; yêu cầu “lưu checkpoint” đã là đồng ý cho lần ghi đó. Commit/push là phạm vi riêng theo [quy trình Git](07_GIT_AND_APPROVAL.md).

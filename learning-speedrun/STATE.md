@@ -33,6 +33,8 @@
 - Lượt thử/gợi ý ở câu hiện tại: chưa có.
 - Bài/file đang dở: chưa có.
 - Loại hỗ trợ và bằng chứng gần nhất: chưa có.
+- Câu nhớ người học tự diễn đạt: chưa có.
+- Cặp khái niệm còn nhầm và tình huống cần ôn: chưa ghi nhận.
 
 Khi lưu giữa buổi, thay các giá trị trên bằng trạng thái thật để chat mới tiếp tục đúng câu; không hỏi lại câu đã có câu trả lời.
 

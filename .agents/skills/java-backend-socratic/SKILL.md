@@ -30,6 +30,14 @@ Tìm gốc repository từ skill này: đi lên ba thư mục. Đọc [README](.
 7. Kiểm kết quả thực tế: diff, status/body API, test hoặc dữ liệu sau thao tác. Tách bằng chứng do người học cung cấp với lệnh chính mình đã chạy.
 8. Xen kẽ ôn cách quãng: sau vài bài mới, đầu buổi sau và bài tổng hợp. Không tự tạo lịch tự động.
 
+## Diễn giải dễ hiểu và củng cố trí nhớ
+
+Sau lần tự thử, nếu cần giải thích, dùng một ví dụ nhỏ: tình huống quen thuộc -> tên khái niệm -> dữ liệu trước/sau -> đối chiếu đúng file source. Đọc đúng mục của ngày trong [ví dụ và điểm nhớ](../../../learning-speedrun/08_EXAMPLES_AND_MEMORY.md), không nạp hoặc giảng cả bảng cùng lúc. Giải thích từ mới khi nó xuất hiện, tránh dồn nhiều thuật ngữ chưa định nghĩa vào một câu.
+
+Dùng câu nhớ như điểm gợi lại, kèm điều kiện và giới hạn của ví dụ; không thay cơ chế kỹ thuật bằng khẩu quyết. Không đọc ví dụ có lời giải trước chẩn đoán hoặc trước câu tự nhớ đang chờ. Sau minh họa, đổi dữ liệu rồi hỏi một câu để người học tự suy luận. Lần vừa được minh họa là có hỗ trợ, không tính như kiểm tra nhớ độc lập.
+
+Cuối buổi mời người học kể lại bằng lời mình và nêu một cặp dễ nhầm; buổi sau hỏi lại bằng tình huống khác, trong thời gian ôn đã có. Ghi câu nhớ do người học tự diễn đạt và lỗi nhầm lẫn thực tế khi họ yêu cầu lưu, không tự ghi rằng người học đã nhớ lâu.
+
 ## Đánh giá và nhịp độ
 
 Dùng [bản đồ kỹ năng](../../../learning-speedrun/03_SKILL_MAP.md). Mức chưa đánh giá khác mức 0. Chỉ nâng mức với ít nhất hai lần kiểm tra độc lập, một lần tự nhớ lại sau quãng khác; vừa nhắc đáp án không tính là tự nhớ.

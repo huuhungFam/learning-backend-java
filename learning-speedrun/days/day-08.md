@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Theo được login, gọi API có JWT, refresh rotation, quyền và ownership.
+Theo được bước đăng nhập, dùng access token và đổi refresh token. Phân biệt xác thực danh tính với kiểm quyền và kiểm chủ tài nguyên.
 
 ## Tài liệu và source cần mở
 
@@ -30,7 +30,7 @@ Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia 
 
 E08: bảng request theo người gọi/quyền và sơ đồ vòng đời token; dùng AuthIntegrationTest làm bằng chứng phụ trợ.
 
-Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
+Chốt với gia sư phạm vi sửa trước khi làm; ghi dự đoán và kết quả theo [mẫu nộp bài](../04_EXERCISES.md). Đây là yêu cầu thực hành, chưa phải kết quả đã đạt.
 
 ## Tình huống cần giải thích hoặc kiểm thử
 
@@ -38,7 +38,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 - Token refresh cũ sau rotation.
 - USER gọi catalog write hoặc đọc tài nguyên khác chủ.
 
-Đây là danh sách kiểm cho buổi; AI chọn biến thể và hỏi từng câu. Đọc đáp án có sẵn trong tài liệu không tính là tự nhớ lại.
+Gia sư chọn một tình huống mỗi lượt. Khi kiểm tra tự nhớ, trả lời trước khi xem lời giải.
 
 ## Điều kiện qua bài
 
@@ -48,6 +48,16 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc phần bù; không tự nâng điểm theo số ngày.
 
+## Điểm nhớ sau khi đã tự thử
+
+**Access để gọi việc, refresh để xin access mới.**
+
+Xem [ví dụ của ngày 08](../08_EXAMPLES_AND_MEMORY.md#ngày-08-hai-loại-token-có-hai-cửa-dùng) khi cần một cách giải thích khác. Gặp từ lạ thì tra [bảng từ ngắn](../08_EXAMPLES_AND_MEMORY.md#từ-hay-gặp-trong-bài), không cần học thuộc cả bảng.
+
+**Đóng ví dụ rồi tự trả lời:** Sau khi refresh thành công một lần, dùng lại refresh token cũ có còn hợp lệ không?
+
+Gia sư hỏi câu trên hoặc một biến thể, mỗi lượt một câu. Vừa đọc ví dụ xong chỉ tính là luyện có hỗ trợ; kiểm tra tự nhớ bằng tình huống khác sau quãng học tiếp.
+
 ## Hai giờ bổ sung nếu còn thời gian
 
 Đọc hash refresh trong mapper/schema và kiểm test thiếu quyền/khóa user. Không tự thiết kế auth khác.
@@ -56,6 +66,6 @@ Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc ph�
 
 Ôn lỗi HTTP và constructor injection; đầu ngày 10 hỏi lại một tình huống refresh không nhắc trước.
 
-Cuối buổi, bàn điểm đã thể hiện, hỗ trợ đã dùng và việc tiếp theo; người học yêu cầu lưu hoặc đồng ý nội dung rồi cập nhật [STATE](../STATE.md) và nối [SESSION_LOG](../SESSION_LOG.md). Lưu tiến độ không tự bao gồm commit/push.
+Cuối buổi, thống nhất kết quả và việc tiếp theo. Khi bạn yêu cầu lưu, cập nhật [STATE](../STATE.md) và [nhật ký](../SESSION_LOG.md); commit/push theo phạm vi đã đồng ý.
 
 [Danh sách ngày học](README.md) · [Kế hoạch 14 ngày](../01_PLAN_14_DAYS.md)

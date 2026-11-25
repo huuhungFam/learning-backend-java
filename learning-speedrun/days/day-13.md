@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Tự thực hiện một yêu cầu mới từ contract đến test và hướng dẫn chạy, ưu tiên MyBatis.
+Tự làm một yêu cầu nhỏ mới từ input/output, code đến test và hướng dẫn chạy. Giải thích được toàn bộ thay đổi mình đã làm.
 
 ## Tài liệu và source cần mở
 
@@ -29,7 +29,7 @@ Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia 
 
 E13: ticket hoàn chỉnh với contract, code, test, bằng chứng và README, trong giới hạn thời gian của buổi.
 
-Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
+Chốt với gia sư phạm vi sửa trước khi làm; ghi dự đoán và kết quả theo [mẫu nộp bài](../04_EXERCISES.md). Đây là yêu cầu thực hành, chưa phải kết quả đã đạt.
 
 ## Tình huống cần giải thích hoặc kiểm thử
 
@@ -37,7 +37,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 - Input sai, không có dữ liệu, thiếu quyền và tác động lên COUNT khi phù hợp.
 - Test phải phát hiện lỗi liên quan yêu cầu, không chỉ kiểm mock được gọi.
 
-Đây là danh sách kiểm cho buổi; AI chọn biến thể và hỏi từng câu. Đọc đáp án có sẵn trong tài liệu không tính là tự nhớ lại.
+Gia sư chọn một tình huống mỗi lượt. Khi kiểm tra tự nhớ, trả lời trước khi xem lời giải.
 
 ## Điều kiện qua bài
 
@@ -47,6 +47,16 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc phần bù; không tự nâng điểm theo số ngày.
 
+## Điểm nhớ sau khi đã tự thử
+
+**Chuông phải kêu khi đúng lỗi xuất hiện.**
+
+Xem [ví dụ của ngày 13](../08_EXAMPLES_AND_MEMORY.md#ngày-13-test-phải-đụng-đúng-chỗ-có-thể-sai) khi cần một cách giải thích khác. Gặp từ lạ thì tra [bảng từ ngắn](../08_EXAMPLES_AND_MEMORY.md#từ-hay-gặp-trong-bài), không cần học thuộc cả bảng.
+
+**Đóng ví dụ rồi tự trả lời:** Nếu test filter chỉ kiểm status 200, nó có phát hiện được việc backend quên áp dụng filter không?
+
+Gia sư hỏi câu trên hoặc một biến thể, mỗi lượt một câu. Vừa đọc ví dụ xong chỉ tính là luyện có hỗ trợ; kiểm tra tự nhớ bằng tình huống khác sau quãng học tiếp.
+
 ## Hai giờ bổ sung nếu còn thời gian
 
 Tự đề xuất cách làm tương ứng bằng JPA ở mức thiết kế; chỉ triển khai thêm nếu đủ thời gian và đã bàn.
@@ -55,6 +65,6 @@ Tự đề xuất cách làm tương ứng bằng JPA ở mức thiết kế; ch
 
 Ôn xen kẽ toàn tuyến; giữ một biến thể mới cho ngày 14 thay vì dùng lại nguyên ticket.
 
-Cuối buổi, bàn điểm đã thể hiện, hỗ trợ đã dùng và việc tiếp theo; người học yêu cầu lưu hoặc đồng ý nội dung rồi cập nhật [STATE](../STATE.md) và nối [SESSION_LOG](../SESSION_LOG.md). Lưu tiến độ không tự bao gồm commit/push.
+Cuối buổi, thống nhất kết quả và việc tiếp theo. Khi bạn yêu cầu lưu, cập nhật [STATE](../STATE.md) và [nhật ký](../SESSION_LOG.md); commit/push theo phạm vi đã đồng ý.
 
 [Danh sách ngày học](README.md) · [Kế hoạch 14 ngày](../01_PLAN_14_DAYS.md)

@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Hiểu và tự kiểm chứng create/read/update/soft delete cùng các lỗi cơ bản.
+Tự thêm, đọc, sửa và ẩn một danh mục qua API. Kiểm được cả lần thành công và các lỗi như tên trùng hoặc input sai.
 
 ## Tài liệu và source cần mở
 
@@ -30,7 +30,7 @@ Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia 
 
 E04: thực hiện bảng CRUD và lỗi; dùng một bản ghi riêng cho bài học, không sửa dữ liệu cũ không liên quan.
 
-Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
+Chốt với gia sư phạm vi sửa trước khi làm; ghi dự đoán và kết quả theo [mẫu nộp bài](../04_EXERCISES.md). Đây là yêu cầu thực hành, chưa phải kết quả đã đạt.
 
 ## Tình huống cần giải thích hoặc kiểm thử
 
@@ -38,7 +38,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 - Tên trùng, ID thiếu và xóa mềm.
 - POST catalog không token và bằng USER thiếu quyền; tách khỏi lỗi body.
 
-Đây là danh sách kiểm cho buổi; AI chọn biến thể và hỏi từng câu. Đọc đáp án có sẵn trong tài liệu không tính là tự nhớ lại.
+Gia sư chọn một tình huống mỗi lượt. Khi kiểm tra tự nhớ, trả lời trước khi xem lời giải.
 
 ## Điều kiện qua bài
 
@@ -48,6 +48,16 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc phần bù; không tự nâng điểm theo số ngày.
 
+## Điểm nhớ sau khi đã tự thử
+
+**Khỏi kệ chưa phải khỏi kho dữ liệu.**
+
+Xem [ví dụ của ngày 04](../08_EXAMPLES_AND_MEMORY.md#ngày-04-xóa-mềm-là-cất-khỏi-kệ) khi cần một cách giải thích khác. Gặp từ lạ thì tra [bảng từ ngắn](../08_EXAMPLES_AND_MEMORY.md#từ-hay-gặp-trong-bài), không cần học thuộc cả bảng.
+
+**Đóng ví dụ rồi tự trả lời:** Vì sao một tên Category đã bị ẩn vẫn có thể bị báo trùng khi tạo lại?
+
+Gia sư hỏi câu trên hoặc một biến thể, mỗi lượt một câu. Vừa đọc ví dụ xong chỉ tính là luyện có hỗ trợ; kiểm tra tự nhớ bằng tình huống khác sau quãng học tiếp.
+
 ## Hai giờ bổ sung nếu còn thời gian
 
 Tự phác một test trường hợp lỗi chưa đọc trước; gia sư chỉ nhận xét contract và bằng chứng.
@@ -56,6 +66,6 @@ Tự phác một test trường hợp lỗi chưa đọc trước; gia sư chỉ
 
 Ôn JAVA và HTTP ngày 1–2. Cuối ngày kiểm một câu độc lập về object/DB trước khi nâng mức.
 
-Cuối buổi, bàn điểm đã thể hiện, hỗ trợ đã dùng và việc tiếp theo; người học yêu cầu lưu hoặc đồng ý nội dung rồi cập nhật [STATE](../STATE.md) và nối [SESSION_LOG](../SESSION_LOG.md). Lưu tiến độ không tự bao gồm commit/push.
+Cuối buổi, thống nhất kết quả và việc tiếp theo. Khi bạn yêu cầu lưu, cập nhật [STATE](../STATE.md) và [nhật ký](../SESSION_LOG.md); commit/push theo phạm vi đã đồng ý.
 
 [Danh sách ngày học](README.md) · [Kế hoạch 14 ngày](../01_PLAN_14_DAYS.md)

@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Tự lần được method tới SQL, hiểu bind parameter, resultMap, generated key và ràng buộc dữ liệu.
+Lần từ method Java đến đúng câu SQL trong XML. Biết kết quả SQL đi vào object nào và ID sau INSERT được lấy ở đâu.
 
 ## Tài liệu và source cần mở
 
@@ -29,7 +29,7 @@ Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia 
 
 E03: giải thích round trip của một Category và tự viết một query nhỏ tương đương query đang đọc.
 
-Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
+Chốt với gia sư phạm vi sửa trước khi làm; ghi dự đoán và kết quả theo [mẫu nộp bài](../04_EXERCISES.md). Đây là yêu cầu thực hành, chưa phải kết quả đã đạt.
 
 ## Tình huống cần giải thích hoặc kiểm thử
 
@@ -37,7 +37,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 - Tên cột khác property Java thì kết quả map ở đâu?
 - Mapper update trả 0 dòng thì service phải xử lý tình huống gì?
 
-Đây là danh sách kiểm cho buổi; AI chọn biến thể và hỏi từng câu. Đọc đáp án có sẵn trong tài liệu không tính là tự nhớ lại.
+Gia sư chọn một tình huống mỗi lượt. Khi kiểm tra tự nhớ, trả lời trước khi xem lời giải.
 
 ## Điều kiện qua bài
 
@@ -47,6 +47,16 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc phần bù; không tự nâng điểm theo số ngày.
 
+## Điểm nhớ sau khi đã tự thử
+
+**Namespace tìm interface, statement id tìm method.**
+
+Xem [ví dụ của ngày 03](../08_EXAMPLES_AND_MEMORY.md#ngày-03-mybatis-có-địa-chỉ-để-tìm-câu-sql) khi cần một cách giải thích khác. Gặp từ lạ thì tra [bảng từ ngắn](../08_EXAMPLES_AND_MEMORY.md#từ-hay-gặp-trong-bài), không cần học thuộc cả bảng.
+
+**Đóng ví dụ rồi tự trả lời:** INSERT thành công một dòng có ID 42: giá trị trả về của mapper và category.id có nhất thiết bằng nhau không?
+
+Gia sư hỏi câu trên hoặc một biến thể, mỗi lượt một câu. Vừa đọc ví dụ xong chỉ tính là luyện có hỗ trợ; kiểm tra tự nhớ bằng tình huống khác sau quãng học tiếp.
+
 ## Hai giờ bổ sung nếu còn thời gian
 
 Thử keyword chứa %/_ trên dữ liệu local, phân biệt LIKE wildcard với SQL injection. Không đổi quy tắc tìm kiếm khi chưa bàn.
@@ -55,6 +65,6 @@ Thử keyword chứa %/_ trên dữ liệu local, phân biệt LIKE wildcard v�
 
 Hỏi lại một đoạn Java không cần nhìn ghi chú. Ngày 5 ôn COUNT và offset với bộ dữ liệu khác.
 
-Cuối buổi, bàn điểm đã thể hiện, hỗ trợ đã dùng và việc tiếp theo; người học yêu cầu lưu hoặc đồng ý nội dung rồi cập nhật [STATE](../STATE.md) và nối [SESSION_LOG](../SESSION_LOG.md). Lưu tiến độ không tự bao gồm commit/push.
+Cuối buổi, thống nhất kết quả và việc tiếp theo. Khi bạn yêu cầu lưu, cập nhật [STATE](../STATE.md) và [nhật ký](../SESSION_LOG.md); commit/push theo phạm vi đã đồng ý.
 
 [Danh sách ngày học](README.md) · [Kế hoạch 14 ngày](../01_PLAN_14_DAYS.md)

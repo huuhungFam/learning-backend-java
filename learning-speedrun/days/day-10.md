@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Hiểu chuyển trạng thái, hủy idempotent, snapshot và ý nghĩa báo cáo hiện tại.
+Theo được quy tắc đổi trạng thái đơn, hủy và hoàn kho. Giải thích giá chốt lúc mua và báo cáo hiện tại đang tính đơn theo ngày nào.
 
 ## Tài liệu và source cần mở
 
@@ -30,7 +30,7 @@ Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia 
 
 E10: bảng chuyển trạng thái và định nghĩa report; tổng kết chỗ MyBatis còn yếu trước khi chuyển JPA.
 
-Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
+Chốt với gia sư phạm vi sửa trước khi làm; ghi dự đoán và kết quả theo [mẫu nộp bài](../04_EXERCISES.md). Đây là yêu cầu thực hành, chưa phải kết quả đã đạt.
 
 ## Tình huống cần giải thích hoặc kiểm thử
 
@@ -38,7 +38,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 - Hủy hai lần không được hoàn kho hai lần.
 - Ngày tạo đơn khác ngày giao; báo cáo hiện tại đang nhóm theo ngày nào?
 
-Đây là danh sách kiểm cho buổi; AI chọn biến thể và hỏi từng câu. Đọc đáp án có sẵn trong tài liệu không tính là tự nhớ lại.
+Gia sư chọn một tình huống mỗi lượt. Khi kiểm tra tự nhớ, trả lời trước khi xem lời giải.
 
 ## Điều kiện qua bài
 
@@ -48,6 +48,16 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc phần bù; không tự nâng điểm theo số ngày.
 
+## Điểm nhớ sau khi đã tự thử
+
+**Đơn giữ giá lúc mua; hủy lặp không hoàn kho lặp.**
+
+Xem [ví dụ của ngày 10](../08_EXAMPLES_AND_MEMORY.md#ngày-10-đơn-cũ-giữ-giá-cũ) khi cần một cách giải thích khác. Gặp từ lạ thì tra [bảng từ ngắn](../08_EXAMPLES_AND_MEMORY.md#từ-hay-gặp-trong-bài), không cần học thuộc cả bảng.
+
+**Đóng ví dụ rồi tự trả lời:** Kho ban đầu 7, mua 2 rồi hủy cùng đơn hai lần: kết quả kho mong đợi là bao nhiêu?
+
+Gia sư hỏi câu trên hoặc một biến thể, mỗi lượt một câu. Vừa đọc ví dụ xong chỉ tính là luyện có hỗ trợ; kiểm tra tự nhớ bằng tình huống khác sau quãng học tiếp.
+
 ## Hai giờ bổ sung nếu còn thời gian
 
 Đọc profile prod và danh sách biến cấu hình, trình cách chạy mà không đưa secret vào Git. Không tự deploy.
@@ -56,6 +66,6 @@ Chỉ đánh dấu khi có bằng chứng. Nếu thiếu, ghi blocker hoặc ph�
 
 Ôn rải rác CRUD, filter COUNT, security và transaction. Nếu lõi chưa vững, bàn giảm bài JPA mở rộng.
 
-Cuối buổi, bàn điểm đã thể hiện, hỗ trợ đã dùng và việc tiếp theo; người học yêu cầu lưu hoặc đồng ý nội dung rồi cập nhật [STATE](../STATE.md) và nối [SESSION_LOG](../SESSION_LOG.md). Lưu tiến độ không tự bao gồm commit/push.
+Cuối buổi, thống nhất kết quả và việc tiếp theo. Khi bạn yêu cầu lưu, cập nhật [STATE](../STATE.md) và [nhật ký](../SESSION_LOG.md); commit/push theo phạm vi đã đồng ý.
 
 [Danh sách ngày học](README.md) · [Kế hoạch 14 ngày](../01_PLAN_14_DAYS.md)

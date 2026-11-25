@@ -17,6 +17,8 @@ Nguồn bằng chứng (AI chạy / người học cung cấp / chưa xác minh)
 Hỗ trợ đã dùng (tra API / gợi ý logic / lời giải):
 Câu hỏi đang chờ, lượt thử và kỹ năng/phạm vi đang làm:
 Hiểu lầm phát hiện và cách kiểm tra lại:
+Câu nhớ do người học tự diễn đạt:
+Cặp dễ nhầm và biến thể sẽ ôn lần sau:
 Mức trước -> sau, căn cứ:
 Nội dung cần ôn:
 Bài tiếp theo:

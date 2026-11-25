@@ -35,6 +35,7 @@ Nếu chat chưa nhận ra tên skill, yêu cầu đọc trực tiếp `.agents/
 | [Nhật ký buổi học](SESSION_LOG.md) | Lưu bằng chứng và các lần ôn |
 | [Bài từng ngày](days/README.md) | Chỉ mở ngày đang học |
 | [Nơi lưu bài thực hành](work/README.md) | Tạo file bài làm và bằng chứng từng ngày |
+| [Ví dụ và điểm nhớ](08_EXAMPLES_AND_MEMORY.md) | Sau lần tự thử: mở đúng ví dụ của ngày, tra từ lạ và ôn ngắn |
 
 ## Nội dung cũ vẫn là tài liệu tham chiếu
 
