@@ -13,9 +13,9 @@ Ngày học là mốc tương đối. Thời gian lõi bốn giờ theo [workflo
 | 7 | Customer và kiểm tra giữa chặng | Đọc ownership; tự làm một ticket catalog nhỏ | [Ngày 07](days/day-07.md) |
 | 8 | Auth, quyền và refresh | Vẽ hai luồng xác thực; kiểm quyền/rotation | [Ngày 08](days/day-08.md) |
 | 9 | Order, transaction, cạnh tranh | Kiểm rollback và giới hạn bằng chứng H2 | [Ngày 09](days/day-09.md) |
-| 10 | Trạng thái, report và tổng hợp MyBatis | Hủy idempotent; hiểu chính xác doanh thu đang tính | [Ngày 10](days/day-10.md) |
+| 10 | Trạng thái, report và tổng hợp MyBatis | Hủy idempotent; hiểu tổng giá trị đơn DELIVERED đang tính | [Ngày 10](days/day-10.md) |
 | 11 | JPA qua Category/Product | Chạy JDK 21; so sánh repository/entity với mapper | [Ngày 11](days/day-11.md) |
-| 12 | JPA transaction, fetch và test | So sánh dirty checking, query và Order | [Ngày 12](days/day-12.md) |
+| 12 | JPA transaction, fetch và test | Tự viết test round trip Category; so query và Order | [Ngày 12](days/day-12.md) |
 | 13 | Ticket tổng hợp | Tự thiết kế, code và test yêu cầu mới đã chốt | [Ngày 13](days/day-13.md) |
 | 14 | Bài đánh giá cuối | Tự làm biến thể mới và bảo vệ cách làm | [Ngày 14](days/day-14.md) |
 

@@ -11,19 +11,19 @@
 - [Checkpoint](../../learning-speedrun/STATE.md)
 - [Nhật ký](../../learning-speedrun/SESSION_LOG.md)
 
-Chỉ tra sau phần tự nhớ; nguồn nào đã mở trong bài phải ghi là có hỗ trợ.
+Phần tự nhớ trả lời trước khi tra. Trong phần code được tra cú pháp/API nhưng tự chọn logic; ghi riêng tra tài liệu với nhận gợi ý hướng giải hoặc đọc lời giải.
 
 Chỉ mở file được nêu khi cần theo luồng; không cần đọc hết sách trước bài.
 
 ## Trình tự bốn giờ lõi
 
 1. Gia sư hỏi từng câu kiểm tra đại diện các kỹ năng, không gửi đáp án.
-2. Chốt một biến thể mới trong phạm vi MyBatis, rồi người học tự thực hiện ticket trong khoảng 120 phút.
+2. Chốt một biến thể nhỏ mới trong MyBatis, tự thực hiện khoảng 110 phút theo bảng bài cuối; có 15 phút nghỉ trước lượt kiểm thử.
 3. Kiểm test/API và xử lý một lỗi; phân biệt phần tự làm với phần có gợi ý.
 4. Bảo vệ cách làm bằng một trường hợp biên; so sánh persistence tương ứng trong JPA.
 5. Bàn kết quả từng kỹ năng. Sau khi đồng ý lưu, cập nhật STATE và SESSION_LOG; nếu chưa đạt, lập bài bù cụ thể.
 
-Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia sư chọn một câu đang kiểm tra và chờ trả lời, không hỏi toàn bộ các bước trong một lượt.
+Dùng phân bổ riêng trong [bài đánh giá cuối](../06_FINAL_ASSESSMENT.md), tổng bốn giờ đã gồm nghỉ. Gia sư chọn một câu đang kiểm tra và chờ trả lời, không hỏi toàn bộ các bước trong một lượt.
 
 ## Bài thực hành
 

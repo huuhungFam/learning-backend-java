@@ -6,11 +6,16 @@ Bài cuối kiểm tra kỹ năng đã học bằng tình huống mới. Gia sư
 
 | Phần | Thời gian | Yêu cầu |
 | --- | --- | --- |
-| Nhớ lại và đọc code | 30 phút | Câu hỏi đại diện từng kỹ năng, từng câu một |
-| Ticket thực hành | 120 phút | Thay đổi nhỏ MyBatis đã chốt; tự thực hiện |
+| Nhớ lại và đọc code | 20 phút | Câu hỏi đại diện từng kỹ năng, từng câu một |
+| Ticket thực hành | 110 phút | Một lát cắt MyBatis đã chốt; tự thực hiện |
+| Nghỉ | 15 phút | Tách khỏi thời gian làm bài |
 | Kiểm thử và debug | 45 phút | Thành công, lỗi, quyền hoặc rollback theo ticket |
 | Giải thích và JPA | 30 phút | Bảo vệ cách làm; so sánh cơ chế tương ứng |
-| Kết luận và checkpoint | 15 phút | Ghi mức thực tế và kế hoạch bù |
+| Kết luận và checkpoint | 20 phút | Ghi mức thực tế và kế hoạch bù |
+
+Tổng 240 phút đã gồm nghỉ; dùng bảng này thay cho buổi thông thường. Chốt ticket đủ nhỏ cho 110 phút thực hiện và lượt kiểm thử sau đó.
+
+Trong phần code được tra cú pháp, JavaDoc và tài liệu API nhưng tự quyết định logic; ghi nguồn đã tra. Phần tự nhớ trả lời trước khi tra tài liệu. Gợi ý hướng giải/lời giải hoàn chỉnh được ghi riêng, không coi mọi lần mở tài liệu là AI làm thay.
 
 Có thể dành phần bổ sung để củng cố chỗ yếu, không dùng giờ bổ sung để xóa dấu vết những lần cần gợi ý.
 

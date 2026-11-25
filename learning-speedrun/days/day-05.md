@@ -10,7 +10,8 @@ Hiểu query Product; tự làm một filter nhỏ với content và COUNT đồ
 - [ProductService](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/product/ProductService.java)
 - [ProductMapper](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/product/ProductMapper.java)
 - [Product XML](../../02-springboot-mybatis/backend/src/main/resources/mapper/ProductMapper.xml)
-- [CategoryIntegrationTest](../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/CategoryIntegrationTest.java)
+- [Test filter Product hiện có trong OrderIntegrationTest](../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/OrderIntegrationTest.java)
+- [Helper tạo fixture SalesTestSupport](../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/SalesTestSupport.java)
 
 Tra [sách MyBatis](../../02-springboot-mybatis/documents/04_JAVA17_MYBATIS_BACKEND_BOOK.md): Chương 9 và bài filter inStock ở chương 23. Chưa đọc hướng giải trước khi tự thiết kế.
 
@@ -28,7 +29,7 @@ Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia 
 
 ## Bài thực hành
 
-E05: thêm filter inStock sau khi chốt phạm vi; README bài phải nói rõ behavior khi tham số vắng mặt.
+E05: theo [contract và fixture cụ thể](../04_EXERCISES.md#contract-của-e05), thêm filter inStock sau khi chốt phạm vi. README bài nêu thiếu/true/false và input sai; test có thể dùng lớp mới ProductFilterIntegrationTest đã chốt, không sửa test Category.
 
 Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
 

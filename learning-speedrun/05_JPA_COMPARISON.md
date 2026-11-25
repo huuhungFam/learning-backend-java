@@ -14,6 +14,19 @@ Chỉ bắt đầu tuyến này ở ngày 11 hoặc khi người học yêu cầ
 
 Đọc code thực tế trước khi suy luận: tên module giống nhau không bảo đảm JSON, endpoint hoặc query parameter giống nhau.
 
+## Khác biệt contract phải kiểm trước khi gọi API
+
+Đối chiếu hai CategoryController hiện tại:
+
+| Thao tác | MyBatis 8081 | JPA 8080 |
+| --- | --- | --- |
+| GET danh sách Category | Public, PageResponse có `content` và metadata | Cần CATEGORY_READ, ApiResponse chứa danh sách trong `data` |
+| POST/PUT Category | CATALOG_WRITE | CATEGORY_WRITE |
+| ID từ POST thành công | `response.id` | `response.data.id` |
+| DELETE Category | 204, không body | 200, body ApiResponse |
+
+Xem [controller MyBatis](../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryController.java) và [controller JPA](../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryController.java). Dùng token do đúng backend cấp; không dùng lại token MyBatis chỉ vì cả hai chạy localhost. Lấy payload login và quyền từ README/source từng project.
+
 ## Bảng cần tự hoàn thành
 
 | Câu hỏi | MyBatis | JPA |
@@ -34,6 +47,7 @@ Một setter không tự chứng minh đã commit ở cả hai cách. Với JPA,
 - Theo một CRUD và đối chiếu với luồng MyBatis đã tự làm.
 - Đọc ProductRepository để giải thích fetch plan; nếu đo số query, ghi cấu hình và số query thật.
 - Đọc test service và integration để phân biệt điều gì được chứng minh.
-- Làm một thay đổi nhỏ đã chốt và viết test, hoặc dùng bài đọc/debug nếu MyBatis còn lỗ hổng.
+- E12 bắt buộc trong phạm vi mặc định: tự viết test tích hợp tạo Category, PUT đổi description rồi GET bằng request mới kiểm `data.description`; thêm case name trắng bị 400 khi đủ quyền. Tái dùng cách xác thực/quyền trong IntegrationTest; có thể dùng tài khoản fixture của profile test, không phụ thuộc DB hoặc admin đang chạy ở local. Dùng tên Category riêng. Chốt file test trước khi viết, kiểm field được đổi và field phải giữ nguyên.
+- Sửa N+1/business logic JPA là mở rộng. Nếu cần bù nền MyBatis, bàn giảm phạm vi và ghi E12 chưa làm; không thay bài viết test bằng đọc source rồi vẫn đánh dấu đạt.
 
 Bản đối chiếu nộp phải có ít nhất một ví dụ với input/output, một nhận xét về transaction và một điều chưa kiểm chứng. Không yêu cầu viết lại toàn bộ backend bằng JPA trong hai ngày.

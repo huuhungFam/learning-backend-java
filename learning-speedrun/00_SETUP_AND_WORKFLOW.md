@@ -10,7 +10,20 @@ git status --short --branch
 git branch --show-current
 ```
 
-Branch học ban đầu: `codex/java-backend-socratic-speedrun`. Xem [quy trình Git](07_GIT_AND_APPROVAL.md) trước khi chuyển branch có thay đổi chưa lưu. Trong STS, import từng `backend/pom.xml` dưới dạng Maven project; SourceTree mở gốc repository chung.
+Branch học ban đầu: `codex/java-backend-socratic-speedrun`. Nếu đang ở main, kiểm working tree sạch rồi chuyển sang branch đã có:
+
+```powershell
+git switch codex/java-backend-socratic-speedrun
+```
+
+Nếu máy mới chỉ có branch remote, sau khi thống nhất cập nhật repository:
+
+```powershell
+git fetch origin
+git switch --track origin/codex/java-backend-socratic-speedrun
+```
+
+Chọn đúng trường hợp; không chạy cả hai cách liên tiếp. Nếu còn thay đổi chưa lưu, bàn cách giữ chúng theo [quy trình Git](07_GIT_AND_APPROVAL.md) trước khi chuyển. Trong STS, import từng `backend/pom.xml` dưới dạng Maven project; SourceTree mở gốc repository chung.
 
 ## 2. MyBatis dùng JDK 17
 
@@ -59,7 +72,24 @@ Set-Location '01-springboot-jpa/backend'
 
 JPA dùng API 8080 và PostgreSQL host 5432; xem [README JPA](../01-springboot-jpa/README.md) để chạy app. H2 test của hai project đều không cần DB Compose. Khi cần kiểm tra lock PostgreSQL của MyBatis, dùng JDK 17 và `.\mvnw.cmd verify -Ppostgres-it` trong backend MyBatis, với Docker đang chạy.
 
-## 5. Một buổi bốn giờ lõi
+## 5. Chạy test đúng bài
+
+Chạy trong backend tương ứng với JDK đã chọn. PowerShell truyền thuộc tính Maven trong dấu nháy:
+
+| Backend | Bài | Lệnh |
+| --- | --- | --- |
+| MyBatis | CRUD Category | `.\mvnw.cmd "-Dtest=CategoryIntegrationTest" test` |
+| MyBatis | Customer | `.\mvnw.cmd "-Dtest=CustomerIntegrationTest" test` |
+| MyBatis | Auth | `.\mvnw.cmd "-Dtest=AuthIntegrationTest" test` |
+| MyBatis | Order và filter Product có sẵn | `.\mvnw.cmd "-Dtest=OrderIntegrationTest" test` |
+| JPA | Service Product/Order | `.\mvnw.cmd "-Dtest=ProductServiceTest,OrderServiceTest" test` |
+| JPA | Integration hiện tại | `.\mvnw.cmd "-Dtest=IntegrationTest" test` |
+
+Test filter Product MyBatis hiện nằm trong `OrderIntegrationTest.productFiltersAndSortAreControlled`; tên lớp không có nghĩa mọi test trong đó chỉ kiểm Order. Bài filter mới có thể tạo `ProductFilterIntegrationTest` riêng sau khi chốt phạm vi, chưa có file đó trong setup.
+
+`test` chạy bộ mặc định H2. `verify -Ppostgres-it` của MyBatis chạy thêm Failsafe/PostgresSalesIT bằng PostgreSQL tạm qua Testcontainers; gồm các test Order kế thừa và ba test đồng thời, không phải mọi lượt đều là tình huống mới. Kết quả ở `target/surefire-reports` và `target/failsafe-reports` tương ứng. Không dùng `-DskipTests` làm bằng chứng bài học.
+
+## 6. Một buổi bốn giờ lõi
 
 | Thời lượng | Việc làm | Bằng chứng |
 | --- | --- | --- |
@@ -73,7 +103,7 @@ JPA dùng API 8080 và PostgreSQL host 5432; xem [README JPA](../01-springboot-j
 
 Tổng 240 phút đã gồm nghỉ. Nếu học sáu giờ, thêm tối đa 120 phút: 15 phút nghỉ, 60 phút bài biến thể, 30 phút ôn và 15 phút ghi lại điều rút ra. Không lấy bài mở rộng để bù một kỹ năng lõi chưa hiểu.
 
-## 6. Khi bị kẹt
+## 7. Khi bị kẹt
 
 - Sai Java: kiểm `mvnw --version`; mỗi terminal có JAVA_HOME riêng.
 - Test xanh nhưng API không kết nối: test không khởi chạy server lâu dài; kiểm terminal chạy app.

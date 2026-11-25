@@ -15,7 +15,7 @@
 2. Người học đồng ý phạm vi rồi mới sửa/chạy thao tác ghi tương ứng.
 3. Người học tự code; AI hỏi, đọc diff và hỗ trợ theo nhu cầu.
 4. Trước commit, xem file sẽ stage và nội dung commit.
-5. Chỉ push khi người học đã đồng ý lần push đó; không suy ra quyền từ “tiếp tục học”.
+5. Chỉ push trong phạm vi đã được đồng ý; không suy ra quyền từ “tiếp tục học”. Nếu người học đã đồng ý rõ việc sửa, commit và push cả đợt thì không hỏi lại từng bước trong đợt đó.
 6. Đọc lại trạng thái sau thao tác và báo commit/branch thực tế.
 
 Yêu cầu “lưu checkpoint” cho phép cập nhật STATE và nối nhật ký buổi hiện tại, không bao gồm commit/push. Nếu người học muốn tự động lưu sau mỗi buổi, thống nhất riêng phạm vi đó.
@@ -33,7 +33,7 @@ git diff
 Nếu muốn tách bài code khỏi bộ setup, tạo branch bài học từ branch bộ học sau khi kiểm working tree sạch:
 
 ```powershell
-git switch -c practice/day-05-product-filter
+git switch -c codex/practice-day-05-product-filter
 ```
 
 Tên branch là ví dụ. Không chạy lại lệnh tạo branch nếu đã tồn tại; dùng `git branch --list` để xem trước.

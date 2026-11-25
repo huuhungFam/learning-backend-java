@@ -6,6 +6,8 @@ So sánh fetch plan, transaction và test trên Product/Order trong phạm vi đ
 
 ## Tài liệu và source cần mở
 
+- [Bài E12 và khác biệt contract](../05_JPA_COMPARISON.md)
+- [IntegrationTest JPA](../../01-springboot-jpa/backend/src/test/java/com/learning/IntegrationTest.java)
 - [Product entity JPA](../../01-springboot-jpa/backend/src/main/java/com/learning/product/Product.java)
 - [ProductRepository JPA](../../01-springboot-jpa/backend/src/main/java/com/learning/product/ProductRepository.java)
 - [OrderService JPA](../../01-springboot-jpa/backend/src/main/java/com/learning/order/OrderService.java)
@@ -23,13 +25,13 @@ Chỉ mở file được nêu khi cần theo luồng; không cần đọc hết 
 2. Theo Product -> Category và query repository. Phân biệt LAZY với fetch plan; đọc nơi có EntityGraph/query thực.
 3. Đối chiếu OrderService hai project: ownership, snapshot, thứ tự khóa và rollback.
 4. Chọn một test service và một test integration; nói rõ mock chứng minh gì, DB thật mới chứng minh gì.
-5. Bàn một thay đổi nhỏ hoặc tình huống debug JPA; tự viết test/giải thích. Nếu đo query, ghi cấu hình, thao tác và output thật.
+5. Chốt file rồi tự viết E12: tạo Category, PUT description, GET mới kiểm data.description và field phải giữ nguyên; thêm case name trắng khi đủ quyền. Bài viết test này là đầu ra lõi. Đo query/sửa N+1 là mở rộng; nếu làm, ghi cấu hình và output thật.
 
 Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia sư chọn một câu đang kiểm tra và chờ trả lời, không hỏi toàn bộ các bước trong một lượt.
 
 ## Bài thực hành
 
-E12: giải thích một vấn đề fetch/transaction và một test JPA; hoàn thiện bảng so sánh ngày 11.
+E12: tự viết test round trip Category JPA với case thành công và input sai, rồi giải thích fetch/transaction và hoàn thiện bảng so sánh ngày 11.
 
 Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách kiểm. Ghi dự đoán trước khi chạy; dùng [mẫu nộp bài](../04_EXERCISES.md). Các hành động mô tả ở đây là bài cần làm trong buổi học, không phải kết quả đã thực hiện khi tạo tài liệu.
 
@@ -43,6 +45,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 ## Điều kiện qua bài
 
+- [ ] Có test E12 do người học viết, chạy thành công và giải thích được các assertion.
 - [ ] Tự giải thích quan hệ và cách truy vấn trong file thật.
 - [ ] Chỉ ra một điểm tương đồng nghiệp vụ và một khác biệt persistence của Order.
 - [ ] Điểm JPA chỉ phản ánh phần đã kiểm, không gán mức cả framework.

@@ -16,7 +16,7 @@ Tìm gốc repository từ skill này: đi lên ba thư mục. Đọc [README](.
 - Nếu yêu cầu chỉ là giải thích nhanh hoặc sửa lỗi, trả lời yêu cầu đó. Chỉ mở vòng học khi người dùng muốn học/tiếp tục.
 - Khi chưa có đánh giá, hỏi 3–5 câu chẩn đoán, từng câu một, từ dễ đến khó. Không giảng trước khi chẩn đoán xong; không gửi cả đề hoặc đáp án mẫu.
 - Kiểm tra Java, SQL, HTTP và khả năng theo luồng code. Chọn câu tiếp theo theo câu trả lời; kiến thức chưa kiểm tra giữ là “chưa đánh giá”.
-- Khi tiếp tục, đọc trạng thái và hỏi một câu nhớ lại ý cũ trước bài mới.
+- Khi tiếp tục, đọc trạng thái. Nếu chưa có buổi học, bắt đầu chẩn đoán; nếu chẩn đoán/bài đang dở, giữ câu trả lời đã có và tiếp tục đúng câu chưa trả lời. Chỉ hỏi ôn khi đã có kiến thức học trước đó.
 - Trình bản đồ kỹ năng sau chẩn đoán. Người học có thể đổi mục tiêu hoặc nhịp độ.
 
 ## Vòng học
@@ -34,7 +34,7 @@ Tìm gốc repository từ skill này: đi lên ba thư mục. Đọc [README](.
 
 Dùng [bản đồ kỹ năng](../../../learning-speedrun/03_SKILL_MAP.md). Mức chưa đánh giá khác mức 0. Chỉ nâng mức với ít nhất hai lần kiểm tra độc lập, một lần tự nhớ lại sau quãng khác; vừa nhắc đáp án không tính là tự nhớ.
 
-Mức 4 cần tự triển khai/kiểm thử và giải thích. Mức 5 cần thêm trường hợp biên và dạy lại. Nếu ôn lại sai, ghi bằng chứng rồi điều chỉnh mức, không khen thay cho nhận xét cụ thể.
+Mức 4 cần tự triển khai/kiểm thử và giải thích trong phạm vi đã kiểm, không đại diện toàn framework. Mức 5 cần thêm trường hợp biên và dạy lại. Khi ôn sai, kiểm lại bằng tình huống tương đương trước khi hạ mức. Phân biệt tra cú pháp/API với gợi ý logic/lời giải; tra API không tự làm mất tính độc lập của bài code. Lần tự nhớ phải diễn ra trước khi xem đáp án.
 
 Mỗi buổi có 4 giờ lõi và tối đa 2 giờ bổ sung theo [kế hoạch](../../../learning-speedrun/01_PLAN_14_DAYS.md). Nếu hụt nền, giảm bài mở rộng và ghi phần dời lại; không báo đạt chỉ vì đã hết ngày. MyBatis là trọng tâm; JPA có mục tiêu so sánh riêng.
 
@@ -42,7 +42,9 @@ Mỗi buổi có 4 giờ lõi và tối đa 2 giờ bổ sung theo [kế hoạch
 
 Người học muốn bàn trước khi thực thi. Trước khi ghi checkpoint, trình bản tóm tắt thay đổi và xin xác nhận, trừ khi họ đã đồng ý rõ cho lần ghi đó hoặc cho một phạm vi ghi lặp lại cụ thể. `lưu checkpoint` là yêu cầu ghi trạng thái hiện tại; không bao gồm commit/push.
 
-Chỉ cập nhật [STATE](../../../learning-speedrun/STATE.md) và nối buổi mới vào [SESSION_LOG](../../../learning-speedrun/SESSION_LOG.md) với bằng chứng có thật. Không lưu password/token vào hồ sơ. Không tự sửa giáo trình cũ, source hoặc DB để tạo cảm giác bài đã hoàn thành.
+Khi lưu giữa buổi, giữ kỹ năng/phạm vi, câu hỏi đang chờ, số lần thử, hỗ trợ và bằng chứng, không chỉ lưu ngày hoặc điểm. Yêu cầu rà soát/tự sửa tài liệu là phạm vi sửa đã được đồng ý; thực hiện yêu cầu đó, không mở buổi học hoặc hỏi lại quyền sửa đã có. Commit/push xét riêng theo yêu cầu hiện hành.
+
+Khi lưu tiến độ, chỉ cập nhật [STATE](../../../learning-speedrun/STATE.md) và nối buổi mới vào [SESSION_LOG](../../../learning-speedrun/SESSION_LOG.md) với bằng chứng có thật. Không lưu password/token vào hồ sơ. Không tự sửa giáo trình cũ, source hoặc DB để tạo cảm giác bài đã hoàn thành.
 
 Mỗi đợt sửa code, commit và push tương lai phải được bàn và đồng ý theo [quy trình Git](../../../learning-speedrun/07_GIT_AND_APPROVAL.md). Lệnh `tiếp tục` chỉ cho phép dạy tiếp.
 

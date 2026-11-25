@@ -14,7 +14,8 @@ Kỹ năng và câu hỏi/bài:
 Dự đoán/câu trả lời của người học:
 Kết quả kiểm chứng:
 Nguồn bằng chứng (AI chạy / người học cung cấp / chưa xác minh):
-Hỗ trợ đã dùng:
+Hỗ trợ đã dùng (tra API / gợi ý logic / lời giải):
+Câu hỏi đang chờ, lượt thử và kỹ năng/phạm vi đang làm:
 Hiểu lầm phát hiện và cách kiểm tra lại:
 Mức trước -> sau, căn cứ:
 Nội dung cần ôn:

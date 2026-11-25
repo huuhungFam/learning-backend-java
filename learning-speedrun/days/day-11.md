@@ -7,6 +7,9 @@ Chạy JPA Java 21 và đối chiếu cùng nghiệp vụ với MyBatis, không 
 ## Tài liệu và source cần mở
 
 - [README JPA](../../01-springboot-jpa/README.md)
+- [CategoryController JPA](../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryController.java)
+- [Bảng đối chiếu contract](../05_JPA_COMPARISON.md)
+- [CategoryMapper JPA](../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryMapper.java)
 - [CategoryService JPA](../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryService.java)
 - [CategoryRepository](../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryRepository.java)
 - [Category entity](../../01-springboot-jpa/backend/src/main/java/com/learning/category/Category.java)
@@ -42,7 +45,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 ## Điều kiện qua bài
 
-- [ ] Có bằng chứng test JPA với JDK 21 hoặc blocker cụ thể.
+- [ ] Có test JPA thành công với JDK 21. Nếu bị chặn môi trường, ghi blocker; chưa đánh dấu phần chạy test đạt.
 - [ ] Tự lần được CRUD JPA và so với mapper/XML.
 - [ ] Không mang quy tắc MyBatis UPDATE tường minh áp máy móc sang JPA hoặc ngược lại.
 

@@ -20,10 +20,10 @@ Chỉ mở file được nêu khi cần theo luồng; không cần đọc hết 
 ## Trình tự bốn giờ lõi
 
 1. Ôn input validation và ownership trước khi đọc create order.
-2. Tự vẽ create: xác định customer, kiểm items, khóa products, kiểm kho, tính tiền, trừ kho, insert order/details.
+2. Tự vẽ create theo source: xác định customer, kiểm items trùng, khóa products, rồi với từng item kiểm hàng/kho, trừ kho, dựng detail và cộng tổng; sau vòng lặp mới INSERT order/details. Trước khi tính tiền, kiểm lại List/Map/Set, enum và BigDecimal: các phép add/multiply trả giá trị mới.
 3. Dự đoán nếu mặt hàng thứ hai thiếu kho sau khi đã xử lý mặt hàng đầu; đọc test rollback và kiểm trạng thái sau lỗi.
 4. Theo thứ tự khóa theo ID và giải thích hai request mua mặt hàng cuối. Nêu tình huống không có khóa sẽ xảy ra.
-5. Nếu Docker sẵn sàng và đã chốt chạy DB test tạm, dùng verify -Ppostgres-it để kiểm concurrency; nếu chưa chạy, ghi là chưa xác minh PostgreSQL, không thay bằng kết luận từ H2.
+5. Nếu Docker sẵn sàng và đã chốt chạy DB test tạm, dùng `.\mvnw.cmd verify -Ppostgres-it` trong backend MyBatis/JDK 17. Kết quả PostgreSQL ở target/failsafe-reports; nếu chưa chạy, ghi là chưa xác minh PostgreSQL.
 
 Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia sư chọn một câu đang kiểm tra và chờ trả lời, không hỏi toàn bộ các bước trong một lượt.
 

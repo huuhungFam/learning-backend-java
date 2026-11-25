@@ -6,7 +6,7 @@ Mục tiêu chính là tự làm và giải thích được API đi từ HTTP đ
 
 ## Bắt đầu trong ba bước
 
-1. Đọc [setup và cách làm việc](00_SETUP_AND_WORKFLOW.md), chuẩn bị JDK và chạy bước kiểm tra môi trường.
+1. Đọc [setup và cách làm việc](00_SETUP_AND_WORKFLOW.md), xác nhận branch và JDK. Chưa mở source/lời giải trước chẩn đoán nếu muốn kiểm tra nền chưa bị ảnh hưởng bởi ví dụ.
 2. Mở chat Codex với repository này làm workspace. Gửi lời nhắn bên dưới.
 3. Trả lời câu hỏi đầu tiên. Sau chẩn đoán, AI mới điều chỉnh độ khó và ghi điểm có bằng chứng.
 
@@ -34,6 +34,7 @@ Nếu chat chưa nhận ra tên skill, yêu cầu đọc trực tiếp `.agents/
 | [Trạng thái hiện tại](STATE.md) | Đầu/cuối mỗi buổi |
 | [Nhật ký buổi học](SESSION_LOG.md) | Lưu bằng chứng và các lần ôn |
 | [Bài từng ngày](days/README.md) | Chỉ mở ngày đang học |
+| [Nơi lưu bài thực hành](work/README.md) | Tạo file bài làm và bằng chứng từng ngày |
 
 ## Nội dung cũ vẫn là tài liệu tham chiếu
 

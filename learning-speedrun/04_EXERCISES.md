@@ -23,10 +23,27 @@
 | E09 | Chứng minh rollback Order | Bước sau lỗi, tồn kho/đơn/detail không thay đổi một phần |
 | E10 | Kiểm hủy idempotent và report | Hủy lặp không hoàn thêm; mô tả đúng mốc thời gian |
 | E11 | Theo CRUD tương ứng trong JPA | Bảng so mapper với repository/entity |
-| E12 | Một test JPA và phân tích fetch | Query/transaction quan sát được, giới hạn kết luận |
+| E12 | Tự viết test JPA round trip Category và phân tích fetch | PUT rồi GET mới kiểm dữ liệu, case input sai; giải thích giới hạn test |
 | E13 | Ticket tổng hợp tự chọn trong phạm vi | Contract, diff, test lỗi/thành công, README thao tác |
 
 E05 là chức năng đề xuất để tập viết, không phải tính năng có sẵn. Trước khi làm, kiểm source để xác nhận chưa có cùng filter. E13 phải là biến thể mới hoặc yêu cầu khác bài đã được hướng dẫn, tránh tính việc chép lại E05 là kiểm tra độc lập.
+
+## Contract của E05
+
+Behavior mục tiêu cho **GET /api/v1/products** sau khi bạn đồng ý sửa, chưa phải API hiện có:
+
+| Input | Hành vi cần triển khai |
+| --- | --- |
+| Không có `inStock` | Giữ bộ lọc cũ, không thêm điều kiện tồn kho |
+| `inStock=true` | Chỉ `stock_quantity > 0` |
+| `inStock=false` | Chỉ `stock_quantity = 0` |
+| `inStock=abc` | 400 do không chuyển được sang boolean |
+
+Cần trạng thái thiếu/true/false, chẳng hạn nullable Boolean; primitive mặc định false làm mất ý nghĩa “không lọc”. Không đổi quy tắc active, keyword, categoryId, giá, sort hoặc page. Content và COUNT phải cùng điều kiện; bài này không cần migration.
+
+Fixture: hai sản phẩm active còn hàng, một active hết hàng, một product inactive và một product thuộc category inactive. Trong tập này, bỏ filter trả 3, true trả 2, false trả 1; hai bản ghi inactive luôn bị loại. Dùng size=1 kiểm trang cuối/COUNT. DB local có dữ liệu cũ thì khoanh bằng keyword/category riêng, không so tổng cả DB với số fixture.
+
+Đọc [OrderIntegrationTest](../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/OrderIntegrationTest.java), method `productFiltersAndSortAreControlled`, và helper [SalesTestSupport](../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/SalesTestSupport.java). Không sửa test Category chỉ vì đó là ví dụ phân trang. Tạo test Product riêng sau khi chốt tên/file.
 
 ## Cách nộp một bài
 
@@ -41,6 +58,8 @@ Actual:
 Bằng chứng (test/log/response/diff đã bỏ secret):
 Giải thích cơ chế:
 Chỗ còn cần gợi ý:
+Loại hỗ trợ (tra API / gợi ý logic / lời giải):
+Kỹ năng và phạm vi đã kiểm:
 ```
 
 Ghi Expected trước Actual giúp phát hiện hiểu lầm. Với lỗi cần giữ status và body có ý nghĩa, không chỉ chụp một dòng “failed”.

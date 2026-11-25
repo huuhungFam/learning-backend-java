@@ -6,6 +6,8 @@ Phân biệt class/object, field/parameter, constructor, DTO/model, null và exc
 
 ## Tài liệu và source cần mở
 
+- [Nơi viết và chạy bài Java](../work/README.md)
+- [Sách Java nhập môn](../../01-springboot-jpa/documents/01_JAVA_SPRING_BEGINNER_BOOK.md)
 - [Category model](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/Category.java)
 - [CategoryRequest](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryRequest.java)
 - [CategoryResponse](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryResponse.java)
@@ -19,9 +21,9 @@ Chỉ mở file được nêu khi cần theo luồng; không cần đọc hết 
 
 1. Ôn lại GET bằng lời, không nhìn sơ đồ hôm trước. Gia sư kiểm phần JAVA chưa rõ từ chẩn đoán.
 2. Theo request -> model -> response trong create. Chỉ ra lúc new object, gán field và gọi dependency.
-3. Tự viết một DTO nhỏ trong chỗ thực hành đã thống nhất, có constructor/getter/setter; biên dịch với Java 17.
+3. Tự viết DTO và main trong bài Java độc lập theo hướng dẫn work; biên dịch/chạy bằng JDK 17. Dùng if, vòng lặp và List để xử lý vài input, không cần Spring.
 4. Thử input null, chuỗi rỗng và chuỗi có khoảng trắng; dự đoán chỗ có thể lỗi, không tự đồng nhất trim với validation.
-5. Giải thích exception dừng luồng ở đâu; đọc Optional trong findById và phân biệt có object với có dòng DB.
+5. Giải thích exception dừng luồng ở đâu; đọc Optional trong findById và phân biệt có object với có dòng DB. Trước khi sang ngày 3, phải theo được điều kiện if và một vòng lặp; nếu chưa, dành phần mở rộng bù cú pháp, chưa học thêm stream.
 
 Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia sư chọn một câu đang kiểm tra và chờ trả lời, không hỏi toàn bộ các bước trong một lượt.
 

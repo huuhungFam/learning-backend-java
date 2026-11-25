@@ -1,0 +1,4 @@
+# Output của bài Java độc lập; source Java và README vẫn có thể được theo dõi.
+**/classes/
+*.class
+*.log

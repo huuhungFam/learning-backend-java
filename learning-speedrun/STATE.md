@@ -25,6 +25,17 @@
 | JPA | Chưa đánh giá | Chưa có | Ngày 11 |
 | DELIVERY | Chưa đánh giá | Chưa có | Trong các bài |
 
+## Điểm tiếp tục chính xác
+
+- Kỹ năng/phạm vi đang làm: chưa bắt đầu.
+- Chẩn đoán đã trả lời: 0 câu; chưa có câu trả lời.
+- Câu hỏi đang chờ: chưa có.
+- Lượt thử/gợi ý ở câu hiện tại: chưa có.
+- Bài/file đang dở: chưa có.
+- Loại hỗ trợ và bằng chứng gần nhất: chưa có.
+
+Khi lưu giữa buổi, thay các giá trị trên bằng trạng thái thật để chat mới tiếp tục đúng câu; không hỏi lại câu đã có câu trả lời.
+
 ## Nội dung đã học và hiểu lầm
 
 Chưa ghi nhận. Chưa có bằng chứng về mức nền hoặc khả năng tự làm của người học. Kết quả kiểm tra kỹ thuật bộ setup không phải điểm kỹ năng của người học.

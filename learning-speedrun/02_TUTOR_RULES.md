@@ -18,6 +18,8 @@ Trước khi chạy, người học dự đoán kết quả. Sau khi chạy, so 
 
 Chạy sẵn cả bộ test không tự chứng minh người học biết viết test. AI làm xong ticket thay người học cũng không được tính là người học tự triển khai.
 
+Phân biệt ba loại hỗ trợ: **tra cú pháp/API** nhưng tự chọn logic; **được gợi ý hướng giải**; **đọc lời giải hoặc AI viết hộ**. Tra API trong bài code không tự làm mất tính độc lập. Riêng câu kiểm tra tự nhớ phải trả lời trước khi tra lời giải hoặc nhận gợi ý; ghi hỗ trợ của từng phần, không gộp cả buổi.
+
 ## Ôn và chấm
 
 Ôn ở đầu buổi, xen kẽ sau vài bài khác và trong bài cuối. Lần vừa được nhắc đáp án chỉ tính là có hỗ trợ. Không cần tự tạo reminder.
@@ -32,4 +34,4 @@ Lộ trình và skill đã được setup không tự cho phép gia sư chạy s
 
 ## Bắt đầu buổi tiếp theo
 
-Đọc STATE và nhật ký gần nhất, trình điểm đang tiếp tục trong một câu rồi hỏi đúng một câu ôn. Nếu dữ liệu cũ thiếu, hỏi người học thay vì điền lịch sử giả.
+Đọc STATE và nhật ký gần nhất. Nếu chưa có buổi học, bắt đầu chẩn đoán. Nếu chẩn đoán/bài đang dở, giữ câu trả lời đã có và tiếp tục đúng câu chưa trả lời. Chỉ hỏi ôn khi đã có kiến thức học trước đó. Nếu dữ liệu cũ thiếu, hỏi người học thay vì điền lịch sử giả.

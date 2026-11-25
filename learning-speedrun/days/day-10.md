@@ -21,7 +21,7 @@ Chỉ mở file được nêu khi cần theo luồng; không cần đọc hết 
 1. Ôn token rotation ngày 8 và rollback ngày 9 bằng một câu mỗi lượt.
 2. Tự vẽ state machine từ code; dự đoán chuyển sai trạng thái, hủy lặp và restore.
 3. Đọc updateStatus: khóa Order và Product bảo vệ điều gì, khi nào hoàn/trừ lại kho?
-4. Theo query report: điều kiện DELIVERED, mốc created_at và UTC; tính tay trên bộ dữ liệu nhỏ rồi đối chiếu.
+4. Theo query report: chỉ đơn DELIVERED, nhóm theo ngày tạo created_at UTC. ReportService chuyển ngày cuối inclusive sang đầu ngày kế tiếp exclusive cho SQL. Tổng là giá trị đơn đã giao trong khoảng ngày tạo, chưa phải tiền thanh toán hay doanh thu nhóm theo ngày giao. Tính tay trên dữ liệu nhỏ rồi đối chiếu.
 5. Đọc smoke script trước khi chạy. Sau khi đồng ý tạo dữ liệu local, có thể chạy toàn luồng; chọn một bước để giải thích sâu thay vì chỉ thấy script xanh.
 
 Dùng phân bổ thời gian trong [workflow](../00_SETUP_AND_WORKFLOW.md). Gia sư chọn một câu đang kiểm tra và chờ trả lời, không hỏi toàn bộ các bước trong một lượt.

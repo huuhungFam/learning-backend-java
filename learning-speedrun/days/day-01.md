@@ -9,6 +9,7 @@ Xác định nền thực tế và chạy được test MyBatis; giải thích m
 - [Bắt đầu MyBatis](../../02-springboot-mybatis/documents/00_READ_ME_FIRST.md)
 - [CategoryController](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryController.java)
 - [CategoryService](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryService.java)
+- [CategoryMapper interface](../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryMapper.java)
 - [CategoryMapper XML](../../02-springboot-mybatis/backend/src/main/resources/mapper/CategoryMapper.xml)
 
 Tra [sách MyBatis](../../02-springboot-mybatis/documents/04_JAVA17_MYBATIS_BACKEND_BOOK.md): Chương 1–2 và 6, chỉ đọc sau chẩn đoán.
@@ -41,7 +42,7 @@ Trước thay đổi, chốt yêu cầu, file/DB được tác động và cách
 
 ## Điều kiện qua bài
 
-- [ ] Có Java/Maven version và kết quả test hoặc blocker cụ thể.
+- [ ] Có Java/Maven version và test chạy thành công. Nếu môi trường bị chặn, ghi blocker rồi học tiếp phần đọc code; chưa đánh dấu phần chạy test đã đạt.
 - [ ] Tự nêu đúng vai trò controller, service, mapper và SQL.
 - [ ] Gia sư đã có bằng chứng chẩn đoán, chưa gán mức cho phần chưa kiểm.
 

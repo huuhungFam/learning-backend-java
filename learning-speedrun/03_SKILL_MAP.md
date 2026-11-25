@@ -29,10 +29,10 @@ Nâng mức cần hai kiểm tra độc lập, ít nhất một lần tự nhớ
 | JPA | Đối chiếu JPA trong module đã học | 3 | Theo entity/repository và so cơ chế lưu/fetch |
 | DELIVERY | Git, cấu hình và bàn giao | 4 | Diff đúng phạm vi, hướng dẫn chạy và bằng chứng kiểm tra |
 
-Mục tiêu là kế hoạch, không phải điểm hiện tại. Mục tiêu JPA có thể nâng ở một CRUD cụ thể nếu đã chứng minh độc lập.
+Mục tiêu là kế hoạch, không phải điểm hiện tại. Mỗi mức gắn với **phạm vi đã kiểm**, ví dụ MYBATIS/CRUD Category hoặc TX/rollback Order; mức 4 ở một lát cắt không đại diện mọi bài trong framework. Mục tiêu JPA có thể nâng ở một CRUD cụ thể nếu đã chứng minh độc lập.
 
 ## Ghi bằng chứng
 
 Mỗi lần kiểm tra ghi: ngày học, kỹ năng, tình huống, câu trả lời/kết quả, mức hỗ trợ và nơi xem output. Ví dụ mã bằng chứng `D04-CRUD-01`. Không ghi rằng test đã được AI chạy nếu chỉ nhận ảnh/log từ người học.
 
-Không lấy trung bình mọi kỹ năng để che một lỗ hổng cốt lõi. Khi báo tiến độ, nêu riêng phần đạt, chưa đạt và chưa kiểm tra. Có thể sửa mức khi người học không còn tự thực hiện được ở lần ôn.
+Không lấy trung bình mọi kỹ năng để che một lỗ hổng cốt lõi. Khi báo tiến độ, nêu riêng phần đạt, chưa đạt và chưa kiểm tra. Khi ôn sai, hỏi thêm tình huống tương đương để phân biệt quên tạm thời, đọc nhầm và hiểu sai cơ chế. Chỉ hạ mức khi bằng chứng mới cho thấy không còn đáp ứng tiêu chí, ghi rõ phần thay đổi. Tra cú pháp/API được ghi riêng với gợi ý logic; đọc lời giải ngay trước khi trả lời không tính là tự nhớ.
