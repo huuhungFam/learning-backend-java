@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Tự viết test phát hiện lỗi thật và đọc được nguyên nhân failure.
+Tự viết test phát hiện lỗi thật và đọc được nguyên nhân test thất bại.
 
 ## Mở đúng tài liệu hoặc source
 
@@ -12,8 +12,8 @@ Tự viết test phát hiện lỗi thật và đọc được nguyên nhân fai
 
 ## Thực hiện
 
-1. Phân biệt unit/mock, MockMvc và integration DB qua test hiện có.
-2. Viết một case lỗi của feature đã làm; Expected trước Actual.
+1. Phân biệt phạm vi test hiện có: unit kiểm thành phần nhỏ, mock giả lập phụ thuộc, integration kiểm phối hợp với DB. MockMvc gửi request qua Spring MVC mà không mở cổng HTTP thật.
+2. Viết một tình huống lỗi của feature đã làm; dự đoán kết quả trước khi chạy.
 3. Nếu thử làm sai logic để kiểm test, chốt dòng và cách khôi phục trước; không commit lỗi cố ý.
 
 Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
@@ -23,13 +23,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Một test tự viết và giải thích vì sao nó bắt được lỗi liên quan.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Chuông phải kêu khi đúng lỗi xuất hiện.**
 
-Đóng ví dụ rồi tự trả lời: Test chỉ kiểm 200 có phát hiện quên filter không?
+Đóng ví dụ rồi tự trả lời: Backend bỏ filter mà test kiểm 200 vẫn xanh; em sẽ thêm assertion nào để test phát hiện lỗi này?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

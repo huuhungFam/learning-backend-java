@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Tự thực hiện một ticket mới từ contract tới test, chưa cần AI viết thay.
+Tự thực hiện một yêu cầu nhỏ (ticket), từ đặc tả input/output/lỗi/quyền tới test.
 
 ## Mở đúng tài liệu hoặc source
 
@@ -22,13 +22,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Bằng chứng mốc 14 và danh sách phần tự làm/cần gợi ý.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
-**Tự làm một lát cắt trước khi ôm cả hệ thống.**
+**Làm trọn một luồng nhỏ rồi mới mở rộng.**
 
-Đóng ví dụ rồi tự trả lời: Nếu bỏ một điều kiện filter, test nào của em phải fail?
+Đóng ví dụ rồi tự trả lời: Content đã lọc còn hàng nhưng totalElements vẫn tính cả hàng hết; hãy mô tả một test bắt được sự lệch đó.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

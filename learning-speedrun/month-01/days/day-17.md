@@ -23,13 +23,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Tính tay/Actual tổng đơn và test snapshot.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Đơn cũ giữ ảnh chụp lúc mua.**
 
-Đóng ví dụ rồi tự trả lời: Giá sổ đổi sau khi đặt có làm unitPrice đơn cũ đổi không?
+Đóng ví dụ rồi tự trả lời: Đặt hai cuốn sổ giá 8.00 rồi Product đổi giá thành 9.00; hãy giải thích đơn cũ phải lấy giá từ đâu khi tính tổng.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

@@ -13,11 +13,17 @@ Mặc định: module Supplier trong MyBatis. Trước khi code, chốt contract
 5. Viết test tạo/đọc/sửa/ẩn, input sai, mã trùng và phân trang.
 6. README hướng dẫn chạy, request/response, test, phần còn thiếu.
 
+Chia việc để tránh dồn mọi thứ vào ngày 26:
+
+- Ngày 25: chốt contract/schema/test plan, rồi làm lát cắt tạo Supplier -> đọc lại bằng ID, nếu phần thiết kế đã rõ.
+- Ngày 26: hoàn thiện list/search/page, update/ẩn và test lỗi/quyền; ưu tiên một luồng chạy xuyên suốt trước khi thêm các nhánh.
+- Ngày 27: sửa lỗi còn lại, chạy hồi quy và viết README/demo. Chưa xong thì ghi thiếu, không báo bàn giao hoàn chỉnh chỉ vì có nhiều file.
+
 Tên/endpoint cuối cùng được chốt trong buổi, không coi gợi ý này là tính năng đã tồn tại. Trước khi chọn đề cuối, kiểm feature thi khác ticket đã được AI hướng dẫn.
 
 ## Bài luyện JPA riêng
 
-Ngày 20–22 tự viết test round trip Category: tạo, PUT description, GET mới kiểm data.description; thêm case name trắng khi đủ quyền. Tái dùng xác thực/fixture test hiện tại, không phụ thuộc DB local. [Bảng khác biệt hai backend](../05_JPA_COMPARISON.md) vẫn dùng được về kỹ thuật, nhưng số ngày trong bộ cũ không áp cho lịch mới.
+Ngày 20–22 tự viết test round trip Category: tạo, PUT description, GET mới kiểm data.description; thêm case name trắng khi đủ quyền. Tái dùng xác thực/fixture test hiện tại, không phụ thuộc DB local. Xem [bảng khác biệt hai backend](references/MYBATIS_JPA_COMPARISON.md) để đối chiếu quyền, JSON và cơ chế ghi dữ liệu.
 
 ## README bàn giao tối thiểu
 

@@ -9,7 +9,7 @@ Theo một CRUD bằng Java 21, không mang nguyên JSON/quyền MyBatis sang JP
 - [CategoryController.java](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryController.java)
 - [CategoryService.java](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryService.java)
 - [CategoryRepository.java](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryRepository.java)
-- [05_JPA_COMPARISON.md](../../../learning-speedrun/05_JPA_COMPARISON.md)
+- [Đối chiếu MyBatis và JPA](../references/MYBATIS_JPA_COMPARISON.md)
 
 ## Thực hiện
 
@@ -22,15 +22,15 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 ## Bằng chứng để qua bài
 
-CRUD trace JPA và bảng đối chiếu có ví dụ cụ thể.
+Sơ đồ theo một luồng CRUD JPA và bảng đối chiếu có ví dụ cụ thể.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Cùng nghiệp vụ chưa chắc cùng gói JSON.**
 
-Đóng ví dụ rồi tự trả lời: Vì sao jsonPath $.id không thể bê nguyên sang response JPA?
+Đóng ví dụ rồi tự trả lời: Test MyBatis lấy ID bằng $.id được chép sang POST Category JPA; hãy chỉ ra JSON path cần đối chiếu trong response JPA.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

@@ -1,6 +1,6 @@
 # Bài học bộ 30 ngày
 
-Đây là lịch đang dùng. Mở [STATE](../STATE.md), chỉ học ngày hiện tại; bản 14 ngày là nguồn tham khảo theo chủ đề.
+Đây là danh sách 30 bài của lộ trình đang dùng. Mở [STATE](../STATE.md) và chỉ học ngày hiện tại; khi cần ví dụ, mở đúng chủ đề trong [hướng dẫn ôn](../08_MEMORY_AND_REVIEW.md).
 
 | Ngày | Bài |
 | --- | --- |

@@ -22,13 +22,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Bằng chứng mốc 7, không điền điểm từ tự báo hoặc giờ đã học.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Đổi dữ liệu vẫn làm được mới là bằng chứng mới.**
 
-Đóng ví dụ rồi tự trả lời: Nếu phải nhìn lời giải để chọn cấu trúc Map, phần nào còn cần luyện?
+Đóng ví dụ rồi tự trả lời: Bài Java ra kết quả đúng nhưng phải chép logic từ mẫu; em sẽ ghi mức hỗ trợ cho bài đó thế nào?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

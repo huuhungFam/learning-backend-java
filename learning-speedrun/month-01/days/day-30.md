@@ -23,13 +23,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Bài nộp, rubric có căn cứ và kết luận; không tự tạo điểm khi thiếu bằng chứng.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Đọc thấy quen chưa phải tự làm được.**
 
-Đóng ví dụ rồi tự trả lời: Tình huống mới nào chứng minh em hiểu cơ chế chứ không chỉ nhớ mẫu?
+Đóng ví dụ rồi tự trả lời: Giả sử tổng điểm là 80 nhưng query bắt buộc do AI viết hộ chưa được kiểm lại độc lập; em sẽ kết luận mức sẵn sàng thế nào?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

@@ -35,6 +35,10 @@ Tự thực hiện ticket catalog nhỏ khác ví dụ vừa học, với valida
 
 Giải thích auth/ownership và rollback; theo một CRUD JPA tương ứng. Làm một tình huống DB và một lỗi mạng không nhìn lời giải. Ghi riêng PostgreSQL đã chạy hoặc chưa chạy.
 
+## Cách dùng kết quả mốc
+
+Ghi rõ một việc đã tự làm và một việc còn cần gợi ý, không chỉ một con số. Dành thời gian còn lại của buổi để làm lại một biến thể nhỏ. Nếu chưa đạt phần lõi, bàn phân bổ 30–45 phút ở buổi kế tiếp để bù và giảm khối lượng mới tương ứng. Không biến mốc thành lý do tự tăng giờ hoặc tự bỏ cả phần Java/SQL.
+
 ## Ngày 30
 
 Dùng [bài thi](06_FINAL_EXAM.md) và [rubric 100 điểm](07_EXAM_RUBRIC.md). Điểm tổng không được che phần backend/SQL/test bị hụt hoặc lỗ hổng quyền nghiêm trọng. Kết luận là mức sẵn sàng ứng tuyển theo phạm vi đã kiểm, không phải chứng chỉ hoặc cam kết tuyển dụng.

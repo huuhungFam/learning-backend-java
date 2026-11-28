@@ -12,7 +12,7 @@ Theo được việc Spring tạo object và chuyển HTTP JSON thành dữ li�
 
 ## Thực hiện
 
-1. Theo request body/query/path và cách DTO được validate.
+1. Phân biệt body JSON, query parameter sau dấu ? và path variable trong đường dẫn; theo cách DTO được kiểm dữ liệu đầu vào (validation).
 2. Giải thích constructor injection, controller/service và đường xử lý lỗi.
 3. Tự viết sơ đồ một request thành công và một request body sai, kiểm bằng test hoặc API.
 
@@ -23,13 +23,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Luồng input/output và lỗi 400 với request có đủ quyền.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **DTO là phiếu dữ liệu, không phải bảng DB.**
 
-Đóng ví dụ rồi tự trả lời: Header Authorization và JSON CategoryRequest có cùng vai trò không?
+Đóng ví dụ rồi tự trả lời: Gửi name trắng vào API tạo Category khi đã đủ quyền; hãy mô tả điểm chặn request trước khi SQL INSERT chạy.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

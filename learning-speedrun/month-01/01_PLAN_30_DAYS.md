@@ -46,6 +46,8 @@ Ngày là mốc học tương đối; chưa tự đặt ngày bắt đầu. Mỗ
 
 Database có bài riêng ngày 4/5/12/18/24 và đi cùng mọi API; mạng có bài 6/16/23, rồi xuất hiện trong debug và thi cuối.
 
+Mốc 7/14/21 không chỉ để chấm: dành phần còn lại của buổi để sửa lỗi đã phát hiện. Nếu cần bù tiếp, thống nhất dùng 30–45 phút trong quỹ buổi kế tiếp để củng cố, giảm phần đọc/biến thể mới tương ứng; không tự cộng giờ vượt 5–7.
+
 Nếu hụt nền, bỏ bài mở rộng trước. Ghi phần chưa đạt và bàn giảm phạm vi trước khi đổi mốc; không rút phần Java/SQL/test để nhồi Redis/Kafka. Khoảng 150–210 giờ không có nghĩa học đủ mọi độ sâu của hai tháng.
 
 [Workflow](00_SETUP_AND_DAILY_WORKFLOW.md) · [Tiêu chí từng mốc](02_SKILL_MAP_AND_GATES.md) · [Đề thi cuối](06_FINAL_EXAM.md)

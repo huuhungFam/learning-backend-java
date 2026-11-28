@@ -9,7 +9,7 @@ git status --short --branch
 git branch --show-current
 ```
 
-Branch bộ học là `codex/java-backend-socratic-speedrun`. Nếu đang ở main và working tree sạch, chuyển bằng `git switch codex/java-backend-socratic-speedrun`. Nếu chỉ có branch remote, xem [quy trình Git](../07_GIT_AND_APPROVAL.md). Không chuyển khi còn thay đổi chưa được giữ lại.
+Branch bộ học là `codex/java-backend-socratic-speedrun`. Nếu đang ở main và working tree sạch, chuyển bằng `git switch codex/java-backend-socratic-speedrun`. Nếu chỉ có branch remote, xem [quy trình Git](references/GIT_WORKFLOW.md). Không chuyển khi còn thay đổi chưa được giữ lại.
 
 STS import từng `backend/pom.xml`; SourceTree mở gốc repo. Không tạo repository Git lồng trong backend.
 
@@ -60,6 +60,8 @@ API JPA dùng 8080, DB host 5432. Đọc [README JPA](../../01-springboot-jpa/RE
 | Backend MyBatis, có Docker | `.\mvnw.cmd verify -Ppostgres-it` | Thêm PostgreSQL tạm và concurrency |
 | Backend mỗi project | `.\mvnw.cmd verify` | Test mặc định và đóng gói |
 
+Nếu chưa có Docker, bài SQL đầu tuần có [cách chạy H2 shell riêng](03_DATABASE_LABS.md#cách-a-h2-khi-chưa-có-docker), không cần chạy server hay dùng DB ứng dụng.
+
 Surefire ghi ở `target/surefire-reports`; PostgreSQL IT ở `target/failsafe-reports`. Nếu Docker chưa hoạt động, ghi phần PostgreSQL chưa xác minh; không xóa volume hoặc báo H2 chứng minh lock PostgreSQL.
 
 ## Năm giờ lõi đã gồm nghỉ
@@ -73,7 +75,11 @@ Surefire ghi ở `target/surefire-reports`; PostgreSQL IT ở `target/failsafe-r
 | 20 | Giải thích lại và bàn checkpoint | Cơ chế và chỗ còn yếu |
 | 30 | Nghỉ xen kẽ | Đã nằm trong 300 phút |
 
+Expected là kết quả mong đợi được viết trước khi chạy; Actual là kết quả thực tế sau khi chạy. Ví dụ bài lọc còn hàng: dự đoán ID nào sẽ xuất hiện rồi so với response, thay vì chỉ nhìn status 200.
+
 Nếu học bảy giờ, thêm 60 phút bài biến thể, 30 phút Java/SQL phỏng vấn, 15 phút đọc README tiếng Anh hoặc demo và 15 phút nghỉ. Không tự tăng số chủ đề khi phần lõi còn chưa làm được.
+
+Nếu học sáu giờ, chọn khoảng một giờ từ phần bổ sung trên, có nghỉ; ưu tiên điểm còn yếu. Trong 20 phút nhớ lại, luân phiên bài Java nhỏ, query SQL hoặc tình huống HTTP đã học theo [nhịp ôn](08_MEMORY_AND_REVIEW.md#ôn-trong-phần-thời-gian-đã-có). Ngày 1 dùng phần này cho chẩn đoán vì chưa có bài cũ. Chủ đề mới cần được giải thích trước khi giao bài áp dụng.
 
 Ngày 7/14/21 dùng phần thực hành để kiểm mốc; ngày 30 dùng [khung thi sáu giờ](06_FINAL_EXAM.md), không cộng hai lịch vào nhau. Một ngày không đủ thì ghi phần dở và bàn nhịp độ, không chấm đạt vì hết lịch.
 

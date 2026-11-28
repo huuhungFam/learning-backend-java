@@ -10,6 +10,18 @@ Trong bài local HTTP này, kết nối dùng TCP đến cổng app. HTTPS còn 
 
 **Điểm nhớ: tìm đúng nhà, đúng cửa rồi mới đọc đúng phiếu.** Host/address là nhà, port là cửa, HTTP method/path/body là việc muốn làm. Ví dụ chỉ để nhớ tầng kiểm tra, không thay sơ đồ giao thức.
 
+## Từ cần hiểu trước khi làm lab
+
+| Từ | Hiểu ngắn gọn |
+| --- | --- |
+| Client / server | Bên gửi request / bên nhận và xử lý request trong lượt giao tiếp đang xét |
+| DNS / port | Cơ chế tra tên host ra địa chỉ / số cổng giúp kết nối đến dịch vụ trên máy đích |
+| TCP / TLS | Giao thức kết nối truyền dữ liệu tin cậy / giao thức bảo vệ dữ liệu trên kết nối và kiểm chứng chỉ khi dùng HTTPS |
+| Header / body | Thông tin đi kèm request/response / phần nội dung, chẳng hạn JSON; header không phải field trong JSON |
+| Origin / preflight | Bộ scheme-host-port / request OPTIONS mà browser gửi trước một số request để kiểm chính sách CORS |
+| Proxy / upstream | Thành phần trung gian nhận request / dịch vụ phía sau mà thành phần đó chuyển request tới |
+| Host / container | Máy chạy Docker / môi trường tiến trình được Docker cô lập; localhost được hiểu theo nơi tiến trình đang chạy |
+
 ## Phân biệt các nhóm lỗi
 
 | Hiện tượng | Kiểm trước | Điều chưa được kết luận |

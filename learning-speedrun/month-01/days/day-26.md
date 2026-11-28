@@ -2,7 +2,7 @@
 
 ## Mục tiêu
 
-Tự hoàn thành một lát cắt xuyên từ HTTP tới DB, rồi kiểm lỗi.
+Tự hoàn thành một luồng nhỏ xuyên từ HTTP tới DB, rồi kiểm lỗi.
 
 ## Mở đúng tài liệu hoặc source
 
@@ -11,8 +11,8 @@ Tự hoàn thành một lát cắt xuyên từ HTTP tới DB, rồi kiểm lỗi
 
 ## Thực hiện
 
-1. Tự code migration/model/mapper/XML/DTO/service/controller theo đặc tả đã chốt.
-2. Viết test round trip, quyền, mã trùng, input sai và COUNT/page.
+1. Tiếp tục luồng đã làm từ ngày 25, hoàn thiện list/search/page, update/ẩn theo đặc tả đã chốt; không dựng lại toàn bộ từ đầu.
+2. Viết test ghi rồi đọc lại (round trip), quyền, mã trùng, input sai và COUNT/page.
 3. Review một test có thể bắt lỗi thực; ghi phần AI đã gợi ý hoặc viết hộ nếu có.
 
 Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
@@ -20,15 +20,15 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 ## Bằng chứng để qua bài
 
-Code/test tự làm, output và diff đúng phạm vi.
+Code/test tự làm, output và diff đúng phạm vi; ghi phần còn thiếu để ưu tiên sửa ở ngày 27.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
-**Chạy được chưa đủ; phải sai đúng lúc.**
+**Test phải báo đỏ khi logic cần kiểm bị sai.**
 
-Đóng ví dụ rồi tự trả lời: Nếu bỏ điều kiện active, test nào sẽ phát hiện?
+Đóng ví dụ rồi tự trả lời: Supplier đã được ẩn nhưng vẫn xuất hiện trong danh sách; em sẽ kiểm dữ liệu nào trong test để bắt lỗi này?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

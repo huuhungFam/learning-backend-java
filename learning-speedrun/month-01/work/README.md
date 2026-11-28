@@ -2,6 +2,27 @@
 
 Mỗi buổi tạo day-NN/README.md khi bắt đầu làm, ghi dự đoán, Actual, lệnh/thư mục chạy, loại hỗ trợ, file đã sửa và chỗ còn yếu. Chưa có bài nào được chấm khi tạo bộ học.
 
+## Ghi ngắn để học lại được
+
+Khi đã có bài làm và bạn yêu cầu lưu, dùng mẫu dưới đây trong README của buổi. Mỗi ý vài dòng; không cần chép lại cả đoạn chat. Để trống phần chưa có bằng chứng.
+
+```text
+Chủ đề và phạm vi bài:
+Cơ chế bằng lời của tôi:
+Một câu nhớ kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Expected — kết quả mong đợi trước khi chạy:
+Actual — kết quả thực tế và lệnh/file để kiểm lại:
+Phần tự làm / gợi ý hoặc lời giải đã dùng:
+Ai đã kiểm, phần nào chưa xác minh:
+Ý cần ôn ở buổi kế tiếp hoặc sau vài buổi:
+Câu đang chờ hoặc bước làm tiếp:
+```
+
+Gia sư chỉ ghi câu nhớ và lỗi thực sự do người học thể hiện; mẫu này chưa phải nhật ký hay kết quả học đã có.
+
+## Bài Java độc lập
+
 Bài Java độc lập dùng JDK 17, file PracticeMain.java có class public PracticeMain và main; không khai báo package hoặc import Spring trong bài javac thuần. Từ gốc repo, sau khi chốt tạo file:
 
 ```powershell

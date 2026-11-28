@@ -9,7 +9,7 @@ Hai project gốc là tài liệu và code tham chiếu: `01-springboot-jpa/` v�
 - Kế hoạch đã thống nhất: 30 ngày, 5–7 giờ/ngày, MyBatis Java 17 trước rồi JPA Java 21; database và mạng là phần lõi. Ngày 30 có bài thi sáu giờ. Chưa gắn ngày lịch.
 - Người học tự báo đã học nhưng còn cần nhìn ví dụ; chưa có điểm chẩn đoán. Không tự gán mức từ lời tự báo.
 - Tiếng Việt dễ hiểu, giải thích từ mới, hỏi một câu mỗi lượt và chờ. Dùng ví dụ sau lần tự thử, không tự làm bài người học.
-- Bản 14 ngày giữ làm tham khảo; số ngày/STATE/đề thi ở đó không phải tiến độ active.
+- Chỉ dùng bộ học tại `learning-speedrun/month-01/`; bài theo ngày, STATE và SESSION_LOG đều nằm trong đó.
 - Bàn phạm vi trước thay đổi. Setup tài liệu không tự cho phép sửa source/DB hoặc push trong các buổi học sau. Quyền đã đồng ý rõ cho một đợt không cần hỏi lại từng bước trong đợt đó.
 - Giữ nguyên source và giáo trình hai backend gốc trong đợt cập nhật bộ học.
 

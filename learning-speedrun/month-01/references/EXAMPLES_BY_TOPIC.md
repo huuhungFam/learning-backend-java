@@ -1,6 +1,6 @@
-# Ví dụ xuyên suốt và điểm nhớ
+# Ví dụ theo chủ đề của bộ học 30 ngày
 
-Tài liệu này nối các khái niệm với một cửa hàng bán sách. Mở đúng mục của ngày đang học **sau chẩn đoán hoặc sau lần tự thử đầu tiên**; không cần đọc hết trước buổi đầu. Khi kiểm tra tự nhớ, đóng ví dụ rồi giải thích bằng dữ liệu khác.
+Thư viện này thuộc [bộ học 30 ngày](../README.md), nối các khái niệm với một cửa hàng bán sách. Mở đúng mục của ngày đang học **sau chẩn đoán hoặc sau lần tự thử đầu tiên**; không cần đọc hết trước buổi đầu. Khi kiểm tra tự nhớ, đóng ví dụ rồi giải thích bằng dữ liệu khác.
 
 Các tên, ID và con số dưới đây là **dữ liệu minh họa, chưa được tạo trong DB**. Khi gọi API, dùng ID thật từ response; không tự chạy thao tác ghi chỉ vì tài liệu có ví dụ.
 
@@ -16,7 +16,7 @@ Cửa hàng có danh mục Books, bán Sổ Xanh giá 10.00 và Bút Đen giá 2
 
 Giữ cùng câu chuyện để tập trung vào cơ chế. Khi kiểm tra độc lập, gia sư đổi mặt hàng, số lượng hoặc điều kiện; thuộc kết quả 27.50 chưa đủ chứng minh hiểu.
 
-## Ngày 01 Một request đi qua những ai
+## Một request đi qua những ai
 
 **Điểm nhớ: Controller nhận việc, Service quyết việc, Mapper gọi SQL.**
 
@@ -36,7 +36,7 @@ flowchart LR
 
 **Tự thử:** GET danh sách và POST tạo danh mục dùng chung những lớp nào, khác việc ở đâu? Khi ôn, gia sư chọn một câu trong đó.
 
-## Ngày 02 Object giống tờ nháp trong RAM
+## Object giống tờ nháp trong RAM
 
 **Điểm nhớ: Tờ nháp đã sửa chưa phải sổ kho đã lưu.**
 
@@ -48,7 +48,7 @@ Hai biến Java có thể trỏ cùng một object: đổi qua biến này thì 
 
 **Tự thử:** đổi tên object rồi gọi GET bằng request mới; cần xem đoạn code nào trước khi dự đoán kết quả?
 
-## Ngày 03 MyBatis có địa chỉ để tìm câu SQL
+## MyBatis có địa chỉ để tìm câu SQL
 
 **Điểm nhớ: Namespace tìm interface, statement id tìm method.**
 
@@ -60,7 +60,7 @@ Trong repo, `insert(category)` trả **số dòng ảnh hưởng**; generated ke
 
 **Tự thử:** INSERT thành công một dòng có ID 42 thì method trả gì, ID 42 nằm ở đâu? Gia sư hỏi từng ý một.
 
-## Ngày 04 Xóa mềm là cất khỏi kệ
+## Xóa mềm là cất khỏi kệ
 
 **Điểm nhớ: Khỏi kệ chưa phải khỏi kho dữ liệu.**
 
@@ -70,7 +70,7 @@ Với project này, thêm thành công trả **201**, xóa thành công trả **
 
 **Tự thử:** danh mục Books đã bị ẩn; tạo lại cùng tên thì cần kiểm ràng buộc nào?
 
-## Ngày 05 Trang hiện tại khác tổng kết quả
+## Trang hiện tại khác tổng kết quả
 
 **Điểm nhớ: content là giỏ đang xem, COUNT là cả tập đã lọc.**
 
@@ -80,7 +80,7 @@ Nếu thêm inStock, cả query lấy content và COUNT phải dùng cùng đi�
 
 **Tự thử:** có 5 dòng phù hợp, size=2, page=3; tự tính content tối đa, offset và totalPages trước khi chạy.
 
-## Ngày 06 Mã lỗi là biển chỉ đường
+## Mã lỗi là biển chỉ đường
 
 **Điểm nhớ: Phiếu sai, chưa nhận diện, thiếu quyền, không thấy, xung đột.**
 
@@ -96,7 +96,7 @@ Ví dụ quyền giống thẻ nhân viên: được nhận diện không có ng
 
 **Tự thử:** gửi body sai nhưng chưa có token vào API ghi catalog, lỗi nào có thể xuất hiện trước validation?
 
-## Ngày 07 User và Customer là hai hồ sơ khác mục đích
+## User và Customer là hai hồ sơ khác mục đích
 
 **Điểm nhớ: Hồ sơ đăng nhập khác hồ sơ khách mua hàng.**
 
@@ -106,7 +106,7 @@ User dùng cho danh tính đăng nhập và quyền. Customer chứa thông tin 
 
 **Tự thử:** biết customerId của người khác có tự làm mình thành chủ hồ sơ đó không? Hãy chỉ ra nơi kiểm trong service.
 
-## Ngày 08 Hai loại token có hai cửa dùng
+## Hai loại token có hai cửa dùng
 
 **Điểm nhớ: Access để gọi việc, refresh để xin access mới.**
 
@@ -118,7 +118,7 @@ Logout hiện thu hồi refresh token; access đã cấp có thể còn dùng đ
 
 **Tự thử:** hai request cùng dùng một refresh token cũ; kết quả hợp lệ mong muốn là gì và test nào kiểm được?
 
-## Ngày 09 Transaction giữ các bước ghi đi cùng nhau
+## Transaction giữ các bước ghi đi cùng nhau
 
 **Điểm nhớ: Đã trừ sổ mà bút thiếu thì đơn chưa được ghi nửa chừng.**
 
@@ -130,7 +130,7 @@ Transaction giống một lượt chốt sổ gồm nhiều bước, nhưng khô
 
 **Tự thử:** cùng có transaction nhưng không có cơ chế phối hợp truy cập kho, đã đủ ngăn cuộc đua chưa?
 
-## Ngày 10 Đơn cũ giữ giá cũ
+## Đơn cũ giữ giá cũ
 
 **Điểm nhớ: Đơn giữ ảnh chụp lúc mua; hủy lặp không hoàn kho lặp.**
 
@@ -142,7 +142,7 @@ Mua 2 sổ làm kho từ 5 xuống 3. Hủy lần đầu hoàn về 5; hủy cù
 
 **Tự thử:** đổi giá Product có làm tổng đơn cũ đổi không? Ở lượt khác, hãy tính kho sau hai lần hủy.
 
-## Ngày 11 Cùng nghiệp vụ nhưng khác hợp đồng API
+## Cùng nghiệp vụ nhưng khác hợp đồng API
 
 **Điểm nhớ: Cùng địa chỉ tương đối chưa chắc cùng gói trả về.**
 
@@ -152,7 +152,7 @@ Có thể hình dung cùng món hàng nhưng cách đóng gói khác. Khi đổi
 
 **Tự thử:** giữ nguyên `jsonPath("$.id")` từ bài MyBatis trong test JPA, cần kiểm lại điều gì?
 
-## Ngày 12 JPA theo dõi object với điều kiện
+## JPA theo dõi object với điều kiện
 
 **Điểm nhớ: Có người theo dõi thay đổi không có nghĩa sửa gì cũng tự lưu.**
 
@@ -164,7 +164,7 @@ Ví dụ “nhân viên theo dõi tờ nháp” chỉ giúp nhớ vai trò; ph�
 
 **Tự thử:** test mock service có chứng minh được SQL fetch hoặc lock thật của PostgreSQL không?
 
-## Ngày 13 Test phải đụng đúng chỗ có thể sai
+## Test phải đụng đúng chỗ có thể sai
 
 **Điểm nhớ: Chuông phải kêu khi đúng lỗi xuất hiện.**
 
@@ -174,7 +174,7 @@ Phân biệt: **test scenario** là tình huống cần kiểm; **test case** l�
 
 **Tự thử:** nếu cố ý bỏ điều kiện COUNT mới, assertion nào phải fail? Chỉ thử sửa lỗi có chủ đích sau khi bàn phạm vi và cách khôi phục.
 
-## Ngày 14 Chứng minh bằng một tình huống mới
+## Chứng minh bằng một tình huống mới
 
 **Điểm nhớ: Đọc thấy quen chưa phải tự làm được.**
 

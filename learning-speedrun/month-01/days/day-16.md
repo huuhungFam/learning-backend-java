@@ -14,7 +14,7 @@ Biết đúng danh tính chưa đủ quyền, và CORS không thay kiểm quyề
 ## Thực hiện
 
 1. Theo /me và quyền tài nguyên khác chủ; nêu 401/403 theo pipeline.
-2. Làm N03 quan sát preflight/Origin nếu app đã chạy; curl không tự enforce CORS như browser.
+2. Làm N03 quan sát preflight/Origin nếu app đã chạy; curl không tự chặn đọc response theo chính sách CORS như browser.
 3. Viết test quyền/ownership phù hợp và phân biệt từ chối nghiệp vụ với browser chặn đọc.
 
 Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
@@ -24,13 +24,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Ma trận người gọi/quyền/tài nguyên và một phân tích CORS.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
-**Biết mặt khác có quyền; browser đọc khác backend cho làm.**
+**Backend kiểm quyền; browser áp dụng CORS.**
 
-Đóng ví dụ rồi tự trả lời: Postman gọi được đã đủ kết luận browser không vướng CORS chưa?
+Đóng ví dụ rồi tự trả lời: curl đọc được response nhưng browser báo CORS; em sẽ xem bằng chứng nào tiếp theo?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

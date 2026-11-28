@@ -22,13 +22,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 CV nháp, bảng JD/bằng chứng và lỗi phỏng vấn cần ôn.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Nói rõ phần mình làm được và chứng minh nó.**
 
-Đóng ví dụ rồi tự trả lời: Một quyết định trong project của em được test bằng cách nào?
+Đóng ví dụ rồi tự trả lời: Nếu đã có một feature tự làm, em sẽ chọn bằng chứng nào để giải thích với người phỏng vấn rằng test kiểm đúng yêu cầu?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

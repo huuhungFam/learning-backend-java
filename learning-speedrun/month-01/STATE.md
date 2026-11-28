@@ -8,7 +8,6 @@
 - Tự báo nền: đã học nhưng còn cần nhìn ví dụ để làm.
 - Trạng thái: đã chuẩn bị tài liệu, chưa bắt đầu chẩn đoán.
 - Ngày hiện tại: 01; chưa gắn ngày lịch vì chưa vào buổi đầu.
-- Bản 14 ngày: giữ làm tham khảo, không dùng làm tiến độ active.
 
 ## Kỹ năng
 

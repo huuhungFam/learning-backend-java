@@ -22,13 +22,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Bài luyện và kế hoạch bù, trạng thái thi cuối vẫn chưa thi.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Thi thử tìm lỗ hổng, không thay bài thi thật.**
 
-Đóng ví dụ rồi tự trả lời: Phần nào của em còn cần gợi ý logic thay vì chỉ tra API?
+Đóng ví dụ rồi tự trả lời: Trong thi thử, một query chạy đúng sau khi AI viết hộ; em sẽ chọn phần nào để kiểm lại độc lập bằng dữ liệu mới?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

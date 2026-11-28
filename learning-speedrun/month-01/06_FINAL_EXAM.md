@@ -1,6 +1,6 @@
 # Bài thi cuối kiểm tra mức sẵn sàng ứng tuyển
 
-Đây là **một bài thi nội bộ sáu giờ vào ngày 30**, không phải chuẩn chung của mọi nhà tuyển dụng. Đề mô tả năng lực cần thể hiện; không có lời giải hoặc implementation mẫu.
+Đây là **một bài thi nội bộ sáu giờ vào ngày 30**, không phải chuẩn chung của mọi nhà tuyển dụng. Đề mô tả năng lực cần thể hiện; không có lời giải hoặc code mẫu. Contract là đặc tả input/output/lỗi/quyền; fixture là dữ liệu kiểm thử; rubric là bảng tiêu chí chấm. Các từ này giữ cùng nghĩa trong toàn đề.
 
 ## Điều kiện mở bài
 
@@ -35,18 +35,18 @@ Giải thích cấu trúc được chọn, không sửa input và độ phức t
 
 ## Phần B SQL và database 20 điểm
 
-Dùng [fixture lab](assets/sql-lab-fixture.sql) hoặc bản thay giá trị có cùng cấu trúc được phát lúc mở đề. Không xem query mẫu trong lúc làm phần tự nhớ.
+Dùng bản fixture mới do gia sư thay giá trị/quan hệ từ [cấu trúc lab](assets/sql-lab-fixture.sql) khi mở đề. Không dùng nguyên kết quả đã thuộc trong bài luyện. Bản mới phải có customer không có đơn, customer chỉ có đơn không DELIVERED, đơn DELIVERED nhiều item và ít nhất hai ngày tạo đơn. Không xem query mẫu trong lúc làm phần tự nhớ.
 
-1. Viết query giữ mọi customer, trả số đơn DELIVERED và tổng tiền snapshot; người không có đơn đạt điều kiện vẫn có count=0, total=0. Không nhân đôi số đơn khi JOIN items.
+1. Giữ mọi customer, trả tổng số đơn mọi trạng thái, số đơn DELIVERED, tổng tiền snapshot của DELIVERED và ngày tạo đơn DELIVERED gần nhất. Người chưa có đơn nào: cả hai count=0, total=0, ngày gần nhất NULL. Người chỉ có đơn chưa DELIVERED: tổng số đơn vẫn được giữ, còn count DELIVERED=0, total=0, ngày gần nhất NULL. Không nhân đôi số đơn khi JOIN items. Đây là biến thể nhiều điều kiện hơn bài luyện đầu tuần.
 2. Liệt kê product có product/category active, stock <= ngưỡng; sort stock rồi id, phân trang và query COUNT với cùng điều kiện. Dùng một giá trị ngưỡng khác bài đã học.
-3. Vẽ thiết kế quan hệ nhỏ cho Supplier, nêu PK/FK/UNIQUE/CHECK phù hợp. Chỉ ra một rủi ro khi tên hoặc contact được lặp ở mọi Product.
+3. Thiết kế Publisher là nhà xuất bản: có mã duy nhất, tên bắt buộc, active; mỗi Product có thể chưa có hoặc có một Publisher, mỗi Publisher có nhiều Product. Vẽ PK/FK/UNIQUE/CHECK phù hợp và giải thích chính sách khi ẩn Publisher. Không dùng lại nguyên thiết kế Supplier đã thực hành.
 4. Đề xuất một index cho query cụ thể, nêu chi phí và cách dùng EXPLAIN để kiểm chứng. Phân biệt kết quả đo PostgreSQL thật với giả thuyết hoặc H2.
 
 Nộp query, Expected trước khi chạy và Actual. Không chấm “đã chạy” từ câu trả lời viết tay.
 
 ## Phần C HTTP và mạng 10 điểm
 
-Gia sư chọn hai tình huống từ [lab mạng](04_NETWORK_LABS.md) và cung cấp log/headers quan sát được:
+Gia sư chọn hai tình huống theo [lab mạng](04_NETWORK_LABS.md), đổi URL, cấu hình hoặc headers so với bài đã giải và cung cấp bằng chứng quan sát được:
 
 - Host gọi localhost:8081 bị connection refused.
 - Browser gọi lỗi CORS trong khi curl/Postman đọc được.
@@ -81,7 +81,7 @@ Trả PageResponse gồm content/page/size/totalElements/totalPages. Mỗi item 
 - Thêm một unit test logic phù hợp nếu service có nhánh đáng kiểm; không dựng test chỉ để đếm đủ số lượng.
 - Chạy test mới và vòng hồi quy phù hợp, nộp output thật.
 
-Nếu đã luyện low-stock trước đó, chọn endpoint khác với ít nhất một thay đổi nghiệp vụ thực, không chỉ đổi tên class. Gia sư chốt đặc tả và oracle tương ứng trước giờ thi; không dùng rubric mặc định để phạt điều khác contract đã chốt.
+Nếu đã luyện low-stock trước đó, chọn endpoint khác với ít nhất một thay đổi nghiệp vụ thực, không chỉ đổi tên class. Gia sư chốt đặc tả và kết quả mong đợi dùng để kiểm đúng/sai tương ứng trước giờ thi; không dùng rubric mặc định để phạt điều khác contract đã chốt.
 
 ## Phần E Debug và bảo vệ 10 điểm
 
@@ -93,7 +93,7 @@ So sánh cách triển khai tương ứng bằng JPA: query/repository, mapping 
 
 Trong phần code được tra JavaDoc, tài liệu API và cấu trúc repo. Phải tự chọn logic và tự viết. Gia sư có thể đọc lệnh/log để xác minh nhưng không gợi ý hướng giải trong phần được chấm độc lập.
 
-Nếu người học yêu cầu giải thích/lời giải, có thể chuyển phần đó sang luyện có hỗ trợ và ghi rõ; không từ chối giúp nhưng không ghi là tự làm. Phần hỏi miệng vẫn hỏi một câu mỗi lượt; không chạy vòng Socratic gợi đáp án trong khi chấm độc lập.
+Nếu người học yêu cầu giải thích/lời giải, có thể chuyển phần đó sang luyện có hỗ trợ và ghi rõ; không từ chối giúp nhưng không ghi là tự làm. Phần A, query B1/B2 và feature D cần bằng chứng độc lập để xét sẵn sàng; nếu đã nhận gợi ý logic hoặc AI viết hộ phần đó, ghi điểm luyện và thi lại phần tương ứng bằng biến thể mới. Tra cú pháp/API hoặc gia sư chỉ thu thập output không tự tính là gợi ý logic. Phần hỏi miệng vẫn hỏi một câu mỗi lượt; không chạy vòng Socratic gợi đáp án trong khi chấm độc lập.
 
 ## Bài nộp
 

@@ -24,13 +24,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Bằng chứng rollback và giới hạn kiểm concurrency PostgreSQL.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Transaction chốt một lượt; lock phối hợp nhiều lượt.**
 
-Đóng ví dụ rồi tự trả lời: Có transaction mà không phối hợp đọc/ghi đã đủ tránh bán vượt kho chưa?
+Đóng ví dụ rồi tự trả lời: Kho còn một món, hai request cùng đọc thấy 1 trước khi trừ; hãy giải thích rủi ro còn lại nếu chỉ thêm transaction mà không phối hợp đọc/ghi.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

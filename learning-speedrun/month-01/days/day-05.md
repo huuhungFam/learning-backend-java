@@ -11,9 +11,9 @@ Vẽ được quan hệ, chọn PK/FK/UNIQUE/CHECK và tránh lặp dữ liệu 
 
 ## Thực hiện
 
-1. Vẽ User-Customer-Order-Detail-Product từ schema thật, nêu cardinality.
+1. Vẽ sơ đồ bảng và quan hệ User-Customer-Order-Detail-Product từ schema thật; nêu quan hệ một-một hoặc một-nhiều và bên nào được phép thiếu.
 2. Thiết kế Supplier trên giấy trước khi code; phân biệt khóa kỹ thuật với mã nghiệp vụ duy nhất.
-3. Thử constraint trong bảng lab đã chốt: FK thiếu, giá âm, quantity=0; ghi hành vi lỗi/rollback.
+3. Thử ràng buộc DB (constraint) trong bảng lab đã chốt: FK thiếu, giá âm, quantity=0; ghi hành vi lỗi/rollback.
 
 Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
 Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
@@ -22,13 +22,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 ERD, lý do tách bảng và bảng lỗi constraint có output thực.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Soát phiếu khác ràng buộc sổ kho.**
 
-Đóng ví dụ rồi tự trả lời: API đã validate thì vì sao database vẫn cần UNIQUE?
+Đóng ví dụ rồi tự trả lời: Hai request đồng thời cùng tạo mã Supplier SUP-01; hãy nêu rủi ro nếu chỉ kiểm mã trùng trong Java trước INSERT.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

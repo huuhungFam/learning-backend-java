@@ -15,7 +15,7 @@ Biết nâng schema có lịch sử, tái hiện từ DB mới và ghi rõ phầ
 
 1. Thiết kế migration mới cho bài đã chốt, không chỉnh migration đã áp dụng.
 2. Kiểm schema/constraint và so query với index đang có trong DB học.
-3. Nếu Docker sẵn sàng chạy PostgreSQL IT; nếu chưa, ghi blocker và không báo đã kiểm lock/plan thật.
+3. Nếu Docker sẵn sàng chạy PostgreSQL IT; nếu chưa, ghi lý do chưa chạy được và phần lock/plan PostgreSQL chưa xác minh.
 
 Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
 Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
@@ -24,13 +24,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Kế hoạch migration và bằng chứng DB, phần chưa xác minh tách riêng.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Lịch sử schema giống lịch sử commit: thay đổi mới có bước mới.**
 
-Đóng ví dụ rồi tự trả lời: Sửa V1 đã chạy ở máy khác có thể gây rắc rối gì?
+Đóng ví dụ rồi tự trả lời: V1 đã được áp dụng ở máy khác, giờ cần thêm một cột; em sẽ ghi thay đổi schema thành bước nào?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

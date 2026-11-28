@@ -12,23 +12,23 @@ Chốt yêu cầu, database và API trước khi viết nhiều file.
 ## Thực hiện
 
 1. Chốt Supplier CRUD/search/page/quyền theo phạm vi lõi.
-2. Vẽ schema, error contract và danh sách file/migration mới.
-3. Viết Expected và test plan trước khi bắt đầu implementation; không nhờ AI dựng sẵn cả module.
+2. Vẽ cấu trúc bảng (schema), chốt response cho từng lỗi và danh sách file/migration mới.
+3. Viết Expected/test plan rồi tự làm trọn luồng tạo Supplier -> GET theo ID nếu thiết kế đã được chốt; không nhờ AI dựng sẵn cả module.
 
 Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
 Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
 
 ## Bằng chứng để qua bài
 
-Đặc tả đủ để review, không tính là đã có feature.
+Đặc tả đủ để review; nếu đã code, nộp bằng chứng create -> GET. Đặc tả hoặc khung file riêng không tính là feature hoàn chỉnh.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Viết rõ việc cần đúng trước khi viết cách làm.**
 
-Đóng ví dụ rồi tự trả lời: Mã Supplier duy nhất thì chặn trùng ở những lớp nào?
+Đóng ví dụ rồi tự trả lời: Đặc tả Supplier yêu cầu mã duy nhất; hãy giải thích nơi cần bảo đảm điều đó khi hai request cùng tạo một mã.
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

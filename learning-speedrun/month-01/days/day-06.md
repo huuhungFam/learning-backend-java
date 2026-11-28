@@ -22,13 +22,13 @@ Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi 
 
 Một sơ đồ client -> app -> DB và hai bảng chẩn đoán có giới hạn bằng chứng.
 
-Ghi dự đoán trước khi chạy và Expected/Actual sau khi chạy. Phân biệt AI trực tiếp kiểm, người học cung cấp output và phần chưa xác minh. Không đánh dấu đạt chỉ vì đã đọc hoặc bị hết giờ.
+Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
 
 ## Điểm nhớ sau lần tự thử
 
 **Đúng nhà, đúng cửa rồi mới đọc phiếu.**
 
-Đóng ví dụ rồi tự trả lời: Port kết nối được nhưng HTTP 404 thì em kiểm gì tiếp?
+Đóng ví dụ rồi tự trả lời: curl nhận HTTP 404 từ đúng cổng 8081; em sẽ kiểm điều gì tiếp theo?
 
 Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
 

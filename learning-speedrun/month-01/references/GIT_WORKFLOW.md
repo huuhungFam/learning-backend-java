@@ -1,13 +1,13 @@
-# Giữ nội dung cũ và bàn trước khi thực hiện
+# Git và phạm vi thay đổi trong bộ học 30 ngày
 
-## Trạng thái lúc setup
+## Nhánh và source tham chiếu
 
 - Branch gốc: `main`.
 - Commit mốc: `d96eca2`.
 - Branch bộ học: `codex/java-backend-socratic-speedrun`.
 - Remote: [huuhungFam/learning-backend-java](https://github.com/huuhungFam/learning-backend-java).
 
-Đợt setup đã thống nhất chỉ bổ sung bộ học/skill và đưa branch mới lên remote. Source và giáo trình hai project gốc giữ nguyên. Nhánh mới kế thừa toàn bộ lịch sử cũ; không tự merge vào main.
+Source và giáo trình hai project gốc được giữ làm tham chiếu. Nhánh học kế thừa lịch sử Git; không tự merge vào main. Việc sửa tài liệu hoặc lưu bài học không tự cấp quyền commit/push cho buổi sau.
 
 ## Quy trình những buổi sau
 
@@ -33,7 +33,7 @@ git diff
 Nếu muốn tách bài code khỏi bộ setup, tạo branch bài học từ branch bộ học sau khi kiểm working tree sạch:
 
 ```powershell
-git switch -c codex/practice-day-05-product-filter
+git switch -c codex/practice-day-11-product-filter
 ```
 
 Tên branch là ví dụ. Không chạy lại lệnh tạo branch nếu đã tồn tại; dùng `git branch --list` để xem trước.
@@ -41,7 +41,7 @@ Tên branch là ví dụ. Không chạy lại lệnh tạo branch nếu đã t�
 Khi commit, stage đúng những file đã duyệt thay vì thêm mọi file trong repo. Ví dụ với một lần chỉ lưu tiến độ:
 
 ```powershell
-git add -- learning-speedrun/STATE.md learning-speedrun/SESSION_LOG.md
+git add -- learning-speedrun/month-01/STATE.md learning-speedrun/month-01/SESSION_LOG.md
 git diff --cached
 git commit -m "docs: record learning checkpoint"
 ```
