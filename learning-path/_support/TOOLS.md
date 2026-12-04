@@ -13,7 +13,7 @@ No installation, service start, DB write or upgrade is part of reading this file
 | S07 | Spring Security, PasswordEncoder, security test support | Demonstrate authentication and allowed/denied operations |
 | S08 | Basic Linux shell, Docker Compose, GitHub Actions, Actuator | Reproduce and inspect a backend with safe configuration |
 | S09 | Burp Suite Community; later ZAP and OWASP Dependency-Check | Inspect a request, validate a finding, repair and retest |
-| S10 | Local Keycloak plus standard Spring OAuth2/OIDC support | Integrate identity without a custom authorization server |
+| S10 | Local Keycloak, Spring OAuth2 Resource Server, Postman code+PKCE helper | Integrate identity without a custom authorization server; a full OIDC client is an optional variant |
 | S11 | One provider and its CLI, only for a separately agreed lab | Explain or execute a bounded cloud deployment with cost/cleanup scope |
 
 ## First meeting checks
@@ -31,3 +31,5 @@ Lombok and MapStruct are present in reference source. Learn plain constructors/g
 Linux lessons can use an already available local shell or an agreed disposable container; do not install WSL or change the OS automatically. Cloud lessons can begin with diagrams. Creating accounts, paid resources or public endpoints is not implied by a lesson.
 
 For security-tool operations, use your explicitly scoped local app or the official training labs. Start with observation/manual checks; validate automated alerts before counting them as vulnerabilities. [Official source index](RESOURCES.md) links tool/project docs; check the exact selected scanner/Keycloak/Testcontainers release instructions when preparing its lab.
+
+The Keycloak development lab binds its admin/API port to loopback and uses fake accounts. Development-mode/local transport settings are not a production deployment plan. Postman's interactive token helper is for the manual protocol lab; automate API tests with controlled test tokens or the separately scoped machine-client flow.

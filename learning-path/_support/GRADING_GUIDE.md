@@ -1,6 +1,6 @@
 # Review guide
 
-Version: `jpa-security-1`. Each lesson's **Check your work** paragraph is its fixed topic-specific technical acceptance criterion. Read it with Q1/LAB1 and the submitted contract. EN1 is reviewed separately. This guide defines shared evidence rules, not hidden extra questions.
+Version: `jpa-security-1`. Each lesson's **Check your work**, its Q1/LAB1 and referenced [baseline contracts](CONTRACTS.md) define the topic-specific requirements. Explicit learner variants are read alongside them. EN1 is reviewed separately. This guide defines shared evidence rules, not hidden extra questions.
 
 ## Per submitted ID
 
@@ -21,7 +21,7 @@ Accept equivalent correct implementations and phrasing. If contract ambiguity ma
 
 ## Stage gates
 
-Each stage's last lesson supplies its gate task and specific checks. Before work, freeze its contract/variant, baseline commit or file snapshot if relevant, allowed tools/help, expected artifacts and split-meeting plan. Gate work has no compulsory six-hour timer.
+Each stage's last lesson supplies its gate task and specific checks. The default task is ready for self-study. Before an assessment variant, record its changes, baseline commit or file snapshot if relevant, allowed tools/help and expected artifacts. Gate work can span meetings and has no compulsory six-hour timer. Without an available reviewer, practice is recorded but independent/delayed verification remains pending.
 
 Review these dimensions separately: mechanism/explanation, bounded implementation or design, success/failure and boundary checks, evidence quality, and ability to adapt independently. EN1 has a separate language note. The gate is complete only when its core topic checks are met and a later small comparable task is independently explained/checked. Record **provisional / pending delayed check** when appropriate; do not make the learner redo demonstrated parts merely because a different day starts.
 

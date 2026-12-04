@@ -27,6 +27,7 @@ Official landing pages may default to Boot 4 / Security 7 / JPA 4 or a newer Pos
 | `asvs` | [OWASP ASVS 5.0](https://asvs.owasp.org/) |
 | `labs` | [PortSwigger Web Security Academy](https://portswigger.net/web-security) |
 | `kc` | [Keycloak: securing applications](https://www.keycloak.org/securing-apps/overview) |
+| `postman-oauth` | [Postman OAuth 2.0 helper](https://learning.postman.com/docs/use/send-requests/authorization/oauth-20/) |
 | `oauth` | [RFC 9700: OAuth 2.0 security](https://www.rfc-editor.org/rfc/rfc9700.html) |
 | `oidc` | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) |
 | `docker` | [Docker Compose documentation](https://docs.docker.com/compose/) |

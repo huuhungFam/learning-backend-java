@@ -25,13 +25,11 @@ For each coding/DB lab, record the intended files, contract, JDK/DB versions, ex
 | S10 | External identity via Keycloak; local business ownership remains enforced |
 | S11 | Later deployment design or separately authorized cloud lab |
 
-## Freeze contracts before implementation
+## Requirements versus learner choices
 
-Supplier: endpoint/method, code normalization and comparison, field lengths, required name, optional contact, active/inactive behavior, search keyword rules, zero-based page/size limits, sort allowlist, permissions, HTTP statuses/body and missing/conflict behavior. `S04-L02` is the initial contract; later lessons extend it explicitly. No blank upstream TXT is an agreed contract.
+[CONTRACTS](CONTRACTS.md) supplies the default Supplier, order, caller and gate rules. This avoids requiring the learner to guess fields/status codes or wait for a tutor before every task. S04-L02 records a contract table and deliberate choices; later lessons build only the relevant slice. A learner can propose an extension/variant before implementing it; preserve that decision in the TXT and send it to later reviewers. A blank TXT is neither a completed design nor an override of the supplied baseline.
 
-Orders: product IDs/quantities, trusted price snapshot, currency/scale/rounding, stock invariants, allowed state transitions, cancellation/restock-once rule, concurrency strategy, ownership and retry/idempotency decisions. Add each rule when its lesson arrives; no need to build the entire order system in one meeting.
-
-Identity: authenticated issuer/subject to local account mapping, realm/client roles, API authorities, service-account permissions, denied-request status policy and offboarding/token-lifetime limits. External login does not remove business authorization.
+Identity mapping and token/session lifecycle behavior still need actual evidence from the configured provider. External login does not remove business authorization. For later design-only AppSec/cloud tasks, use the [fictional brief](assets/design-brief.md) and mark unimplemented components as planned.
 
 ## SQL fixture
 

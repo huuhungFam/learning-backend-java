@@ -190,7 +190,10 @@
       "source": "java",
       "gate": true,
       "previous": "S02-L10",
-      "dependencies": []
+      "dependencies": [
+        "S02-L04",
+        "S02-L05"
+      ]
     },
     {
       "id": "S03-L01",
@@ -527,6 +530,7 @@
       "dependencies": [
         "S04-L02",
         "S05-L01",
+        "S05-L02",
         "S05-L04"
       ]
     },
@@ -570,6 +574,7 @@
       "gate": false,
       "previous": "S06-L02",
       "dependencies": [
+        "S04-L05",
         "S04-L06",
         "S05-L04"
       ]
@@ -820,6 +825,7 @@
       "dependencies": [
         "S05-L12",
         "S06-L10",
+        "S07-L06",
         "S07-L08",
         "S08-L04",
         "S08-L05",
@@ -968,7 +974,7 @@
       "id": "S10-L03",
       "stage": "S10",
       "title": "Authorization code and PKCE",
-      "source": "oauth",
+      "source": "postman-oauth",
       "gate": false,
       "previous": "S10-L02",
       "dependencies": [
@@ -1034,7 +1040,8 @@
       "dependencies": [
         "S10-L02",
         "S10-L03",
-        "S10-L04"
+        "S10-L04",
+        "S10-L05"
       ]
     },
     {

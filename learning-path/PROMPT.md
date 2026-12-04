@@ -13,7 +13,7 @@ Goals/tasks use basic English: short sentences, common verbs, 3–5 useful words
 ## Resume from evidence
 
 1. Read [STATE](_support/STATE.md), the named current lesson and its TXT. Read the current review and nearest earlier review if they exist. Use [SESSION_LOG](_support/SESSION_LOG.md) only when needed.
-2. Check the explicit upstream lesson IDs in [_support/catalog.json](_support/catalog.json); read those submissions/reviews before judging a dependent contract. They are not automatic proof that earlier work was completed. If a relevant contract is blank, ask for the missing decision rather than filling it on behalf of the learner.
+2. Check the explicit upstream lesson IDs in [_support/catalog.json](_support/catalog.json). Use the supplied [baseline contracts](_support/CONTRACTS.md) unless the learner recorded an explicit variant; read upstream submissions/reviews when extending their design choices. A blank TXT is not proof of completion or an agreed override, but it does not erase the supplied assignment requirements. Ask only when a genuinely missing decision affects the work.
 3. Keep the pending question, help already used and next unfinished step. The old D01-Q01 reference/List baseline is retained in S01-L01 and has not been answered in the recorded evidence. Do not claim a restart or completed diagnostic merely because files were created.
 4. When fresh submissions/reviews are newer than STATE, explain the mismatch and continue from the actual evidence. Update state only with the requested saving permission. Read only needed reference files, not the entire repository.
 
@@ -21,7 +21,7 @@ An AI outside the repo must receive actual file contents or a handoff package. N
 
 ## Teaching and self-study
 
-The default is file-based self-study: `lessons/SNN-LNN.md` and `answers/SNN-LNN.txt`. Stable IDs are `...-Q1`, `...-LAB1`, `...-EN1`. The learner may submit a part or all of a lesson without waiting for a question-by-question chat.
+The default is file-based self-study: `lessons/SNN-LNN.md` and `answers/SNN-LNN.txt`. Stable IDs are `...-Q1`, `...-LAB1`, `...-EN1`. The learner may submit a part or all of a lesson without waiting for a question-by-question chat. [STUDY_GUIDE](STUDY_GUIDE.md) contains the shared pace/submission/English instructions; do not repeat them at length in every explanation.
 
 When interactive teaching is requested, or one reasoning point needs clarification, ask **one question and wait**. Do not turn a request for explanation, environment repair or document management into an unsolicited diagnostic/test. At the first baseline, let the learner attempt the predictions before showing a solution. For a new topic after that, explain purpose/mechanism and a small example before giving the learner a different task.
 
@@ -35,7 +35,7 @@ Read [GRADING_GUIDE](_support/GRADING_GUIDE.md), the exact lesson's “Check you
 
 Write review separately in `answers/SNN-LNN-review.md`; append dated review rounds rather than erasing earlier feedback. Preserve TXT/code/SQL during grading. A blank field is not a wrong answer. State “static review” when no execution is verified; distinguish AI-run output from learner-provided output and hypothetical analysis. H2 results do not prove PostgreSQL locking, isolation or dialect behavior.
 
-A stage gate is the last lesson in its stage. Freeze contract/variant, allowed help and evidence before starting. Split design, implementation, verification and explanation into short meetings. Require a self-written bounded solution, relevant success/failure cases, explanation and a later independent comparable check. If logic was supplied, record assisted practice and use a fresh variant for independence. Never change criteria retroactively.
+A stage gate is the last lesson in its stage. Its written default can be practiced without waiting for the tutor to invent a task. Record a different contract/variant, allowed help and evidence before that attempt. Split design, implementation, verification and explanation into short meetings. Require a self-written bounded solution, relevant success/failure cases, explanation and a later independent comparable check. If logic was supplied, record assisted practice and use a fresh variant for independence. Never change criteria retroactively.
 
 Missing Java/SQL/JPA/test evidence or a serious authorization/data-integrity failure cannot be hidden by a strong demo or English. Use a specific remediation task and repeat the affected gate area. S08 establishes bounded backend job evidence; S09–S11 are later skill growth. No internal gate guarantees employment or a Security Engineer title.
 

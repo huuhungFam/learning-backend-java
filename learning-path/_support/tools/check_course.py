@@ -14,6 +14,8 @@ def check() -> list[str]:
     errors = []
     raw = json.loads((COURSE/'_support/catalog.json').read_text(encoding='utf-8'))
     lessons = raw['lessons']
+    resources = (COURSE/'_support/RESOURCES.md').read_text(encoding='utf-8')
+    source_keys = set(re.findall(r'^\| `([^`]+)` \|', resources, re.M))
     ids = [item['id'] for item in lessons]
     if len(set(ids)) != len(ids):
         errors.append('Duplicate lesson IDs in catalog')
@@ -31,6 +33,8 @@ def check() -> list[str]:
                 errors.append(f'{stage}: missing lesson link {item["id"]}')
     for position, item in enumerate(lessons):
         lesson_id = item['id']
+        if item['source'] not in source_keys:
+            errors.append(f'{lesson_id}: unknown reading source {item["source"]}')
         if item['previous'] != (ids[position-1] if position else None):
             errors.append(f'{lesson_id}: previous-lesson mismatch')
         for dependency in item['dependencies']:
@@ -46,6 +50,15 @@ def check() -> list[str]:
             for code in ('Q1', 'LAB1', 'EN1'):
                 if f'{lesson_id}-{code}' not in text:
                     errors.append(f'{file.relative_to(REPO)}: missing {code} ID')
+            if file == lesson_file:
+                reuse = re.search(r'^Reuse (.*)$', text, re.M)
+                shown = set(re.findall(r'\[(S\d{2}-L\d{2})\]', reuse.group(1))) if reuse else set()
+                if shown != set(item['dependencies']):
+                    errors.append(f'{lesson_id}: visible prerequisite list differs from handoff catalog')
+                for heading in (f'{lesson_id}-Q1 — Explain', f'{lesson_id}-LAB1 — Try', 'Check your work'):
+                    part = re.search(r'^## '+re.escape(heading)+r'\n(.*?)(?=^## |\Z)', text, re.M|re.S)
+                    if not part or not part.group(1).strip():
+                        errors.append(f'{lesson_id}: empty/missing section {heading}')
     actual_lessons = {p.stem for p in (COURSE/'lessons').glob('S??-L??.md')}
     actual_answers = {p.stem for p in (COURSE/'answers').glob('S??-L??.txt')}
     if actual_lessons != set(ids) or actual_answers != set(ids):

@@ -10,6 +10,7 @@ Tiếng Việt: đây là lộ trình đang dùng trên branch `codex/java-backe
 
 1. Read the [roadmap](ROADMAP.md) once. It shows the stages and exit evidence.
 2. Read [tools and setup](_support/TOOLS.md), only the first-stage section. Do not install every tool now.
+   Read the short [study guide](STUDY_GUIDE.md) once; lessons no longer repeat those rules.
 3. Open [S01-L01](lessons/S01-L01.md) and its [answer TXT](answers/S01-L01.txt). Try the pending baseline before looking at a worked example.
 4. Use one **60–90 minute meeting** at a time. A lesson can take several meetings. Stop at the next unfinished step.
 5. Submit any completed part when you want a review. Ask to save a checkpoint only when you want the state/log updated.
@@ -40,7 +41,7 @@ For an AI without repo access, export a text package from the repo root using Py
 python learning-path/_support/tools/export_handoff.py --lesson S01-L01
 ```
 
-This creates `answers/S01-L01-handoff.txt`. It includes the tutor prompt, state, current lesson/TXT, review criteria, current/nearest earlier reviews and explicit upstream submissions. Re-export after changing answers or code. Add agreed code/output files with repeated `--include practice/java-backend/...` arguments. The exporter reports missing/oversized files and does not run code, grade work, change progress or fetch websites. Check the included file list and remove secrets before sharing; filtering filenames is not a secret detector.
+This creates `answers/S01-L01-handoff.txt`. It includes the prompt, study guide, baseline rules, state, current lesson/TXT, review criteria, relevant scenario, current/nearest earlier reviews and explicit upstream submissions. Re-export after changing answers or code. Add agreed code/output files with repeated `--include practice/java-backend/...` arguments. The exporter reports missing/oversized files and does not run code, grade work, change progress or fetch websites. Check the included file list and remove secrets before sharing; filtering filenames is not a secret detector.
 
 Without Python, send the prompt, state, current lesson/TXT, review and relevant code/output directly. A path on your computer does not give another AI the file content.
 
@@ -52,6 +53,8 @@ Without Python, send the prompt, state, current lesson/TXT, review and relevant 
 | [stages/S01](stages/S01.md) onward | Stage entry/exit and lesson list |
 | `lessons/` and [answers](answers/README.md) | Tasks and your work |
 | [PROMPT](PROMPT.md) | Shared tutor/reviewer instructions |
+| [STUDY_GUIDE](STUDY_GUIDE.md) | Pace, evidence, English and how to use a lesson |
+| [_support/CONTRACTS](_support/CONTRACTS.md) | Concrete input/API/error/gate requirements |
 | [_support/COVERAGE](_support/COVERAGE.md) | Topic → lesson evidence map |
 | [_support/RESOURCES](_support/RESOURCES.md) | Official reading and version notes |
 | [_support/REFERENCE_MAP](_support/REFERENCE_MAP.md) | Small local source references and staged app setup |

@@ -6,6 +6,7 @@ This is the permanent course coverage map, not a record of learner results. Each
 | --- | --- | --- |
 | Environment and pending baseline | [S01-L01](../lessons/S01-L01.md), [debugging](../lessons/S01-L09.md) | [S01 gate](../lessons/S01-L10.md) |
 | Java types/control/methods/OOP/DI/equality/null/references | [S01](../stages/S01.md) | S01 gate, S02 practice |
+| Constructors/access, argument values/reference copying, lambdas and enum states | [S01-L04](../lessons/S01-L04.md)–[S01-L07](../lessons/S01-L07.md), [S02-L07](../lessons/S02-L07.md), [S06-L06](../lessons/S06-L06.md) | Object-state explanation, pipeline and persisted state checks |
 | Collections/generics/equals/hashCode/Optional/streams | [S02-L01](../lessons/S02-L01.md)–[S02-L07](../lessons/S02-L07.md) | [S02 gate](../lessons/S02-L11.md) |
 | Exceptions, money and time | [S02-L04](../lessons/S02-L04.md)–[S02-L06](../lessons/S02-L06.md) | Order amounts and token boundaries |
 | Small DSA/Big O, JVM/reachability, thread races | [S02-L08](../lessons/S02-L08.md)–[S02-L10](../lessons/S02-L10.md) | [S02 gate](../lessons/S02-L11.md), DB concurrency |
@@ -31,6 +32,7 @@ This is the permanent course coverage map, not a record of learner results. Each
 | SSO/refresh/revocation/MFA/onboarding/offboarding/audit | [S10-L08](../lessons/S10-L08.md)–[S10-L09](../lessons/S10-L09.md) | Time-line evidence and residual token lifetime |
 | Later cloud shared responsibility/network/IAM/data/deploy/cost/recovery | [S11](../stages/S11.md) | [S11 gate](../lessons/S11-L08.md), design versus execution |
 | English/retrieval practice/evidence/AI transfer | EN1 and recall in every lesson; [PROMPT](../PROMPT.md) | Separate English feedback; checkpoint and handoff |
+| Fixed requirements versus learner variants; design inputs | [Baseline contracts](CONTRACTS.md), [design brief](assets/design-brief.md), [study guide](../STUDY_GUIDE.md) | No hidden rules or invented execution evidence |
 
 ## Deliberate boundaries
 
