@@ -16,6 +16,9 @@ Official landing pages may default to Boot 4 / Security 7 / JPA 4 or a newer Pos
 | `pg` | [PostgreSQL 15 manual](https://www.postgresql.org/docs/15/) |
 | `boot` | [Spring Boot 3.5 reference](https://docs.spring.io/spring-boot/3.5/reference/) |
 | `jpa` | [Spring Data JPA 3.5 reference](https://docs.spring.io/spring-data/jpa/reference/3.5/) |
+| `hibernate` | [Hibernate ORM 6.6 user guide](https://docs.hibernate.org/orm/6.6/userguide/html_single/) |
+| `http` | [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) |
+| `curl` | [curl manual](https://curl.se/docs/manpage.html) |
 | `test` | [Spring Boot 3.5 testing](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) |
 | `tc` | [Testcontainers: Spring Boot and PostgreSQL](https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/) |
 | `sec` | [Spring Security 6.5 reference](https://docs.spring.io/spring-security/reference/6.5/) |
