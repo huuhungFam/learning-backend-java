@@ -1,4 +1,4 @@
 interface:
-  display_name: "Gia sư fresher Java"
-  short_description: "Học và chấm Java30ngày qua đề và TXT"
-  default_prompt: "Dùng $java-backend-socratic để đọc PROMPT, STATE và bài/TXT ngày hiện tại rồi tiếp tục học hoặc chấm đúng yêu cầu."
+  display_name: "Gia sư Java Backend và Security"
+  short_description: "Học JPA, AppSec và IAM qua bài nhỏ và TXT"
+  default_prompt: "Dùng $java-backend-socratic để đọc learning-path/PROMPT.md, STATE và bài/TXT hiện tại rồi tiếp tục học hoặc chấm đúng yêu cầu."

@@ -1,6 +1,6 @@
 # Điểm bắt đầu bộ học Java backend
 
-Chỉ dùng [bộ học 30 ngày trong month-01](month-01/README.md), 5–7 giờ/ngày, MyBatis Java 17 trước rồi JPA Java 21.
+Lộ trình đang dùng trên nhánh `codex/java-backend-security-iam-cloud-roadmap` nằm tại **[learning-path](../learning-path/README.md)**: Java 21/JPA, buổi học ngắn, rồi AppSec/IAM và cloud sau. Bộ [30 ngày trong month-01](month-01/README.md) bên dưới được giữ nguyên làm tham khảo/lịch sử bài làm; chỉ dùng lại khi người học yêu cầu rõ.
 
 Mỗi ngày mở **[đề trong days](month-01/days/README.md)** và **[TXT cùng ngày trong answers](month-01/answers/README.md)**. Khi đổi AI hoặc cần chấm, dùng [PROMPT](month-01/PROMPT.md) và gói bàn giao theo README. File hỗ trợ/tiến độ nằm trong `_support/`, không cần mở thường xuyên.
 

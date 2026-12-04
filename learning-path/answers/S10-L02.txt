@@ -1,0 +1,44 @@
+ANSWER S10-L02 — Realm clients and local setup
+Version: jpa-security-1
+Lesson: learning-path/lessons/S10-L02.md
+Status: not submitted
+Meeting date/time:
+Minutes used / next unfinished step:
+JDK / database / tool versions:
+
+Fill only your own work. English or Vietnamese is accepted for technical answers.
+Keep older attempts; append a revision after review. Do not include secrets.
+
+[S10-L02-Q1]
+My explanation / baseline predictions when applicable:
+
+My own example / limit:
+
+Help and reading used:
+
+[S10-L02-LAB1]
+Agreed scope / contract / variant:
+
+Expected result BEFORE execution:
+
+Code / SQL / design paths (repository-relative):
+
+Commands and working directory / analysis-only if not run:
+
+Actual output / redacted request-response evidence:
+
+Checks met / not yet met / environment limits:
+
+Help used (syntax lookup / logic hints / AI-written part):
+
+[S10-L02-EN1]
+My 2–3 simple sentences:
+
+Words I want to remember:
+
+[RECALL / NEXT]
+Earlier lesson recalled and my answer:
+
+Next unfinished step:
+
+[REVISION — append after feedback; keep the original above]

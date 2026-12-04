@@ -1,0 +1,44 @@
+ANSWER S08-L06 — Logs health and recovery
+Version: jpa-security-1
+Lesson: learning-path/lessons/S08-L06.md
+Status: not submitted
+Meeting date/time:
+Minutes used / next unfinished step:
+JDK / database / tool versions:
+
+Fill only your own work. English or Vietnamese is accepted for technical answers.
+Keep older attempts; append a revision after review. Do not include secrets.
+
+[S08-L06-Q1]
+My explanation / baseline predictions when applicable:
+
+My own example / limit:
+
+Help and reading used:
+
+[S08-L06-LAB1]
+Agreed scope / contract / variant:
+
+Expected result BEFORE execution:
+
+Code / SQL / design paths (repository-relative):
+
+Commands and working directory / analysis-only if not run:
+
+Actual output / redacted request-response evidence:
+
+Checks met / not yet met / environment limits:
+
+Help used (syntax lookup / logic hints / AI-written part):
+
+[S08-L06-EN1]
+My 2–3 simple sentences:
+
+Words I want to remember:
+
+[RECALL / NEXT]
+Earlier lesson recalled and my answer:
+
+Next unfinished step:
+
+[REVISION — append after feedback; keep the original above]

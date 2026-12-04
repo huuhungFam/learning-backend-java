@@ -1,0 +1,1040 @@
+{
+  "version": "jpa-security-1",
+  "lessons": [
+    {
+      "id": "S01-L01",
+      "stage": "S01",
+      "title": "Baseline and environment",
+      "source": "java",
+      "gate": false,
+      "previous": null,
+      "dependencies": []
+    },
+    {
+      "id": "S01-L02",
+      "stage": "S01",
+      "title": "Values and types",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L03",
+      "stage": "S01",
+      "title": "Conditions and loops",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L04",
+      "stage": "S01",
+      "title": "Methods and parameters",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L05",
+      "stage": "S01",
+      "title": "References and mutation",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L06",
+      "stage": "S01",
+      "title": "Classes and encapsulation",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L07",
+      "stage": "S01",
+      "title": "Interfaces and composition",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L08",
+      "stage": "S01",
+      "title": "Equality and null",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L09",
+      "stage": "S01",
+      "title": "Debug a small failure",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S01-L10",
+      "stage": "S01",
+      "title": "Foundation gate",
+      "source": "java",
+      "gate": true,
+      "previous": "S01-L09",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L01",
+      "stage": "S02",
+      "title": "Lists and generics",
+      "source": "java",
+      "gate": false,
+      "previous": "S01-L10",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L02",
+      "stage": "S02",
+      "title": "Sets and equality",
+      "source": "java",
+      "gate": false,
+      "previous": "S02-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L03",
+      "stage": "S02",
+      "title": "Maps and lookup",
+      "source": "java",
+      "gate": false,
+      "previous": "S02-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L04",
+      "stage": "S02",
+      "title": "Exceptions and useful errors",
+      "source": "java",
+      "gate": false,
+      "previous": "S02-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L05",
+      "stage": "S02",
+      "title": "Money with BigDecimal",
+      "source": "java21",
+      "gate": false,
+      "previous": "S02-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L06",
+      "stage": "S02",
+      "title": "Time and timestamps",
+      "source": "java21",
+      "gate": false,
+      "previous": "S02-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L07",
+      "stage": "S02",
+      "title": "Streams and Optional",
+      "source": "java",
+      "gate": false,
+      "previous": "S02-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L08",
+      "stage": "S02",
+      "title": "Algorithms and cost",
+      "source": "java",
+      "gate": false,
+      "previous": "S02-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L09",
+      "stage": "S02",
+      "title": "JVM and memory basics",
+      "source": "java",
+      "gate": false,
+      "previous": "S02-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L10",
+      "stage": "S02",
+      "title": "Concurrency and race conditions",
+      "source": "java21",
+      "gate": false,
+      "previous": "S02-L09",
+      "dependencies": []
+    },
+    {
+      "id": "S02-L11",
+      "stage": "S02",
+      "title": "Java practice gate",
+      "source": "java",
+      "gate": true,
+      "previous": "S02-L10",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L01",
+      "stage": "S03",
+      "title": "Tables and a safe lab",
+      "source": "sql",
+      "gate": false,
+      "previous": "S02-L11",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L02",
+      "stage": "S03",
+      "title": "Keys and constraints",
+      "source": "sql",
+      "gate": false,
+      "previous": "S03-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L03",
+      "stage": "S03",
+      "title": "Select and update safely",
+      "source": "sql",
+      "gate": false,
+      "previous": "S03-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L04",
+      "stage": "S03",
+      "title": "Joins and missing rows",
+      "source": "sql",
+      "gate": false,
+      "previous": "S03-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L05",
+      "stage": "S03",
+      "title": "NULL and three-valued logic",
+      "source": "pg",
+      "gate": false,
+      "previous": "S03-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L06",
+      "stage": "S03",
+      "title": "Group and aggregate",
+      "source": "sql",
+      "gate": false,
+      "previous": "S03-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L07",
+      "stage": "S03",
+      "title": "Money and report queries",
+      "source": "pg",
+      "gate": false,
+      "previous": "S03-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L08",
+      "stage": "S03",
+      "title": "Stable pagination",
+      "source": "pg",
+      "gate": false,
+      "previous": "S03-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L09",
+      "stage": "S03",
+      "title": "Indexes and EXPLAIN",
+      "source": "pg",
+      "gate": false,
+      "previous": "S03-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S03-L10",
+      "stage": "S03",
+      "title": "Schema changes and database gate",
+      "source": "pg",
+      "gate": true,
+      "previous": "S03-L09",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L01",
+      "stage": "S04",
+      "title": "DNS TCP TLS and ports",
+      "source": "boot",
+      "gate": false,
+      "previous": "S03-L10",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L02",
+      "stage": "S04",
+      "title": "Methods paths and status",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L03",
+      "stage": "S04",
+      "title": "Spring DI and bean lifecycle",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L04",
+      "stage": "S04",
+      "title": "Controller service and DTO",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L05",
+      "stage": "S04",
+      "title": "Create and validate input",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L06",
+      "stage": "S04",
+      "title": "Errors and a stable contract",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L07",
+      "stage": "S04",
+      "title": "Configuration and profiles",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L08",
+      "stage": "S04",
+      "title": "API pagination and sorting",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L09",
+      "stage": "S04",
+      "title": "Debug requests and timeouts",
+      "source": "boot",
+      "gate": false,
+      "previous": "S04-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S04-L10",
+      "stage": "S04",
+      "title": "API gate",
+      "source": "boot",
+      "gate": true,
+      "previous": "S04-L09",
+      "dependencies": []
+    },
+    {
+      "id": "S05-L01",
+      "stage": "S05",
+      "title": "Entity table and identity",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S04-L10",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L02",
+      "stage": "S05",
+      "title": "Repository save and find",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L01",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L03",
+      "stage": "S05",
+      "title": "Persistence context and dirty checking",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L02",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L04",
+      "stage": "S05",
+      "title": "Update behavior and DTO boundaries",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L03",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L05",
+      "stage": "S05",
+      "title": "Many-to-one relationships",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L04",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L06",
+      "stage": "S05",
+      "title": "Collections cascade and deletion",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L05",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L07",
+      "stage": "S05",
+      "title": "Lazy loading and transaction boundaries",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L06",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L08",
+      "stage": "S05",
+      "title": "N plus one and fetch plans",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L07",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L09",
+      "stage": "S05",
+      "title": "JPQL parameters and filtering",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L08",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L10",
+      "stage": "S05",
+      "title": "Page counts and stable ordering",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L09",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L11",
+      "stage": "S05",
+      "title": "Versioning and lost updates",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S05-L10",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S05-L12",
+      "stage": "S05",
+      "title": "Persistence gate",
+      "source": "jpa",
+      "gate": true,
+      "previous": "S05-L11",
+      "dependencies": [
+        "S04-L02"
+      ]
+    },
+    {
+      "id": "S06-L01",
+      "stage": "S06",
+      "title": "Useful assertions and JUnit",
+      "source": "test",
+      "gate": false,
+      "previous": "S05-L12",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L02",
+      "stage": "S06",
+      "title": "Service tests with Mockito",
+      "source": "test",
+      "gate": false,
+      "previous": "S06-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L03",
+      "stage": "S06",
+      "title": "MVC validation and error tests",
+      "source": "test",
+      "gate": false,
+      "previous": "S06-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L04",
+      "stage": "S06",
+      "title": "PostgreSQL test environment",
+      "source": "tc",
+      "gate": false,
+      "previous": "S06-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L05",
+      "stage": "S06",
+      "title": "Integration tests and test isolation",
+      "source": "test",
+      "gate": false,
+      "previous": "S06-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L06",
+      "stage": "S06",
+      "title": "Transactions and rollback",
+      "source": "jpa",
+      "gate": false,
+      "previous": "S06-L05",
+      "dependencies": [
+        "S03-L07"
+      ]
+    },
+    {
+      "id": "S06-L07",
+      "stage": "S06",
+      "title": "Isolation and two sessions",
+      "source": "pg",
+      "gate": false,
+      "previous": "S06-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L08",
+      "stage": "S06",
+      "title": "Stock locking and deadlocks",
+      "source": "pg",
+      "gate": false,
+      "previous": "S06-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L09",
+      "stage": "S06",
+      "title": "Debug a failing test",
+      "source": "test",
+      "gate": false,
+      "previous": "S06-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S06-L10",
+      "stage": "S06",
+      "title": "Testing and transaction gate",
+      "source": "pg",
+      "gate": true,
+      "previous": "S06-L09",
+      "dependencies": [
+        "S06-L08"
+      ]
+    },
+    {
+      "id": "S07-L01",
+      "stage": "S07",
+      "title": "Authentication and authorization",
+      "source": "sec",
+      "gate": false,
+      "previous": "S06-L10",
+      "dependencies": []
+    },
+    {
+      "id": "S07-L02",
+      "stage": "S07",
+      "title": "Passwords and account errors",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S07-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S07-L03",
+      "stage": "S07",
+      "title": "Sessions cookies and tokens",
+      "source": "sec",
+      "gate": false,
+      "previous": "S07-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S07-L04",
+      "stage": "S07",
+      "title": "JWT validation and trust",
+      "source": "jwt",
+      "gate": false,
+      "previous": "S07-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S07-L05",
+      "stage": "S07",
+      "title": "Refresh logout and revocation",
+      "source": "oauth",
+      "gate": false,
+      "previous": "S07-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S07-L06",
+      "stage": "S07",
+      "title": "Ownership at the service boundary",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S07-L05",
+      "dependencies": [
+        "S07-L01"
+      ]
+    },
+    {
+      "id": "S07-L07",
+      "stage": "S07",
+      "title": "CORS CSRF and browsers",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S07-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S07-L08",
+      "stage": "S07",
+      "title": "Secure backend gate",
+      "source": "sec",
+      "gate": true,
+      "previous": "S07-L07",
+      "dependencies": [
+        "S07-L01"
+      ]
+    },
+    {
+      "id": "S08-L01",
+      "stage": "S08",
+      "title": "Git workflow and review",
+      "source": "git",
+      "gate": false,
+      "previous": "S07-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L02",
+      "stage": "S08",
+      "title": "Linux processes files and logs",
+      "source": "linux",
+      "gate": false,
+      "previous": "S08-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L03",
+      "stage": "S08",
+      "title": "Build an image",
+      "source": "docker",
+      "gate": false,
+      "previous": "S08-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L04",
+      "stage": "S08",
+      "title": "Compose networking and data",
+      "source": "docker",
+      "gate": false,
+      "previous": "S08-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L05",
+      "stage": "S08",
+      "title": "CI checks and dependency changes",
+      "source": "ci",
+      "gate": false,
+      "previous": "S08-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L06",
+      "stage": "S08",
+      "title": "Logs health and recovery",
+      "source": "boot",
+      "gate": false,
+      "previous": "S08-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L07",
+      "stage": "S08",
+      "title": "Portfolio and interview practice",
+      "source": "git",
+      "gate": false,
+      "previous": "S08-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S08-L08",
+      "stage": "S08",
+      "title": "Backend readiness gate",
+      "source": "boot",
+      "gate": true,
+      "previous": "S08-L07",
+      "dependencies": [
+        "S05-L12",
+        "S06-L10",
+        "S07-L08"
+      ]
+    },
+    {
+      "id": "S09-L01",
+      "stage": "S09",
+      "title": "Assets risks and trust boundaries",
+      "source": "asvs",
+      "gate": false,
+      "previous": "S08-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L02",
+      "stage": "S09",
+      "title": "Hash encryption signatures and TLS",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S09-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L03",
+      "stage": "S09",
+      "title": "Threat modeling a feature",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S09-L02",
+      "dependencies": [
+        "S08-L08"
+      ]
+    },
+    {
+      "id": "S09-L04",
+      "stage": "S09",
+      "title": "Broken access control",
+      "source": "labs",
+      "gate": false,
+      "previous": "S09-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L05",
+      "stage": "S09",
+      "title": "Injection and safe queries",
+      "source": "labs",
+      "gate": false,
+      "previous": "S09-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L06",
+      "stage": "S09",
+      "title": "Browser XSS and CSRF basics",
+      "source": "labs",
+      "gate": false,
+      "previous": "S09-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L07",
+      "stage": "S09",
+      "title": "SSRF and outgoing requests",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S09-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L08",
+      "stage": "S09",
+      "title": "Files paths and resource limits",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S09-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L09",
+      "stage": "S09",
+      "title": "Business logic and replay",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S09-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L10",
+      "stage": "S09",
+      "title": "Dependencies secrets and CI",
+      "source": "sca",
+      "gate": false,
+      "previous": "S09-L09",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L11",
+      "stage": "S09",
+      "title": "Manual proxy and scanner evidence",
+      "source": "zap",
+      "gate": false,
+      "previous": "S09-L10",
+      "dependencies": []
+    },
+    {
+      "id": "S09-L12",
+      "stage": "S09",
+      "title": "AppSec repair gate",
+      "source": "asvs",
+      "gate": true,
+      "previous": "S09-L11",
+      "dependencies": [
+        "S09-L03",
+        "S09-L04"
+      ]
+    },
+    {
+      "id": "S10-L01",
+      "stage": "S10",
+      "title": "OAuth OIDC and JWT roles",
+      "source": "oidc",
+      "gate": false,
+      "previous": "S09-L12",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L02",
+      "stage": "S10",
+      "title": "Realm clients and local setup",
+      "source": "kc",
+      "gate": false,
+      "previous": "S10-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L03",
+      "stage": "S10",
+      "title": "Authorization code and PKCE",
+      "source": "oauth",
+      "gate": false,
+      "previous": "S10-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L04",
+      "stage": "S10",
+      "title": "Discovery JWKS and JWT validation",
+      "source": "jwt",
+      "gate": false,
+      "previous": "S10-L03",
+      "dependencies": [
+        "S10-L02",
+        "S10-L03"
+      ]
+    },
+    {
+      "id": "S10-L05",
+      "stage": "S10",
+      "title": "Roles scopes and authorities",
+      "source": "sec",
+      "gate": false,
+      "previous": "S10-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L06",
+      "stage": "S10",
+      "title": "Identity mapping and ownership",
+      "source": "oidc",
+      "gate": false,
+      "previous": "S10-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L07",
+      "stage": "S10",
+      "title": "Service accounts and API keys",
+      "source": "kc",
+      "gate": false,
+      "previous": "S10-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L08",
+      "stage": "S10",
+      "title": "Refresh SSO and logout limits",
+      "source": "kc",
+      "gate": false,
+      "previous": "S10-L07",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L09",
+      "stage": "S10",
+      "title": "MFA lifecycle and audit",
+      "source": "cheat",
+      "gate": false,
+      "previous": "S10-L08",
+      "dependencies": []
+    },
+    {
+      "id": "S10-L10",
+      "stage": "S10",
+      "title": "IAM integration gate",
+      "source": "kc",
+      "gate": true,
+      "previous": "S10-L09",
+      "dependencies": [
+        "S10-L04",
+        "S10-L05",
+        "S10-L06"
+      ]
+    },
+    {
+      "id": "S11-L01",
+      "stage": "S11",
+      "title": "Shared responsibility and service models",
+      "source": "aws",
+      "gate": false,
+      "previous": "S10-L10",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L02",
+      "stage": "S11",
+      "title": "Regions networks and exposure",
+      "source": "cloud",
+      "gate": false,
+      "previous": "S11-L01",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L03",
+      "stage": "S11",
+      "title": "Cloud IAM and workload identities",
+      "source": "iam",
+      "gate": false,
+      "previous": "S11-L02",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L04",
+      "stage": "S11",
+      "title": "Secrets storage and database",
+      "source": "cloud",
+      "gate": false,
+      "previous": "S11-L03",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L05",
+      "stage": "S11",
+      "title": "Deployment health and rollback",
+      "source": "cloud",
+      "gate": false,
+      "previous": "S11-L04",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L06",
+      "stage": "S11",
+      "title": "Logs alerts and cost",
+      "source": "cloud",
+      "gate": false,
+      "previous": "S11-L05",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L07",
+      "stage": "S11",
+      "title": "Recovery and incident basics",
+      "source": "cloud",
+      "gate": false,
+      "previous": "S11-L06",
+      "dependencies": []
+    },
+    {
+      "id": "S11-L08",
+      "stage": "S11",
+      "title": "Cloud continuation gate",
+      "source": "cloud",
+      "gate": true,
+      "previous": "S11-L07",
+      "dependencies": [
+        "S11-L02",
+        "S11-L03",
+        "S11-L05",
+        "S11-L06",
+        "S11-L07"
+      ]
+    }
+  ]
+}

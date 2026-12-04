@@ -1,5 +1,11 @@
 # Hai project học Spring Boot
 
+## Lộ trình đang học
+
+Trên nhánh `codex/java-backend-security-iam-cloud-roadmap`, bắt đầu tại **[Java Backend with Security](learning-path/README.md)**: một tuyến Java 21 / Spring Boot / JPA / PostgreSQL, buổi 60–90 phút, tiếng Anh cơ bản có hỗ trợ tiếng Việt, rồi AppSec/IAM và cloud ở giai đoạn sau. Xem [11 chặng](learning-path/ROADMAP.md) và [bài đầu](learning-path/lessons/S01-L01.md).
+
+[Bộ 30 ngày cũ](learning-speedrun/month-01/README.md) được giữ làm tài liệu tham khảo và lưu bài làm; không áp lịch cũ vào lộ trình mới. Hai project dưới đây là source/giáo trình tham chiếu.
+
 Repository có hai project độc lập để học nền tảng và đối chiếu cách triển khai database.
 
 ```text
