@@ -1,39 +1,61 @@
 # Ngày 04 SQL JOIN NULL và tổng hợp
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 04](../answers/day-04.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Tự viết query và tính trước kết quả thay vì học thuộc câu SELECT.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
 
-- [03_DATABASE_LABS.md](../../../learning-speedrun/month-01/03_DATABASE_LABS.md)
-- [sql-lab-fixture.sql](../../../learning-speedrun/month-01/assets/sql-lab-fixture.sql)
+JOIN nối các dòng theo điều kiện, không đảm bảo mỗi khách hoặc đơn chỉ xuất hiện một lần. LEFT JOIN giữ dòng phía trái nhưng điều kiện WHERE phía phải có thể loại dòng có NULL. COUNT(*) đếm dòng; COUNT(cột) bỏ giá trị NULL. GROUP BY tạo nhóm để tính tổng hợp. Trước query, tính tay tập nhỏ để biết đang đếm khách, đơn hay item.
 
-## Thực hiện
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
 
-1. Chốt phiên DB học riêng: dùng cách H2 shell trong DB lab nếu chưa có Docker, hoặc PostgreSQL khi đã sẵn sàng; nạp fixture và giữ cùng phiên.
-2. Làm DB01 bài 1, 3 và 4: JOIN/LEFT JOIN, WHERE, đếm theo nhóm và giữ người có 0 đơn; các bài còn lại được phân sang ngày 11/19 hoặc mở rộng.
-3. So Expected/Actual, tìm trường hợp COUNT bị nhân do JOIN nhiều item.
+## Tài liệu và source cần mở
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+- [03_DATABASE_LABS.md](../_support/03_DATABASE_LABS.md)
 
-## Bằng chứng để qua bài
+- [sql-lab-fixture.sql](../_support/assets/sql-lab-fixture.sql)
+
+## Câu hỏi tự trả lời
+
+### D04-Q01
+
+Từ fixture lab, dự đoán các Product còn được giữ khi yêu cầu cả Product và Category active; giải thích từng bản ghi bị loại.
+
+### D04-Q02
+
+Một Category không có Product sau LEFT JOIN: COUNT(*) và COUNT(product.id) đang đếm điều gì?
+
+### D04-Q03
+
+Muốn giữ khách chưa có đơn nhưng chỉ đếm đơn DELIVERED: vì sao đặt điều kiện trạng thái ở WHERE có thể sai mục tiêu?
+
+### D04-Q04
+
+Một đơn có hai item và một đơn có một item: JOIN tạo bao nhiêu dòng? Làm sao kiểm số đơn không bị đếm theo số item?
+
+### D04-Q05
+
+An chưa có đơn; hãy giải thích vì sao lọc DELIVERED ở WHERE sau LEFT JOIN có thể làm An biến mất khỏi kết quả.
+
+## D04-LAB01 — Thực hành
+
+Đọc _support/03_DATABASE_LABS.md, nạp _support/assets/sql-lab-fixture.sql vào một phiên H2 riêng hoặc PostgreSQL đã chốt. Tự viết ba query: (1) Product/Category cùng active; (2) mọi Category với số Product kể cả 0; (3) mọi Customer với số đơn DELIVERED kể cả 0. Ghi Expected trước chạy, SQL và Actual cùng DB/phiên đã dùng. Không nạp bảng tạm ở một phiên rồi query ở phiên khác.
+
+## Bằng chứng cần nộp
 
 Query và output có xử lý dòng 0 kết quả/NULL, ghi DB thực sự đã dùng.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Giữ mọi khách rồi mới tính đúng đơn cần đếm.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: An chưa có đơn; hãy giải thích vì sao lọc DELIVERED ở WHERE sau LEFT JOIN có thể làm An biến mất khỏi kết quả.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

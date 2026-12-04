@@ -1,0 +1,67 @@
+BÀI TRẢ LỜI NGÀY 09
+Phiên bản đề: workbook-1
+Đề: days/day-09.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D09-Q01]
+Câu hỏi: Từ CategoryMapper.findById, chỉ namespace, statement id và tên tham số XML đang dùng.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D09-Q02]
+Câu hỏi: Một tham số là giá trị cần tìm, một tham số là tên cột sort: giải thích cách kiểm soát hai loại này khác nhau.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D09-Q03]
+Câu hỏi: Nếu cột là stock_quantity còn thuộc tính là stockQuantity, em kiểm phần mapping nào?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D09-Q04]
+Câu hỏi: Insert đã có ID trên object nhưng transaction rollback: dữ liệu và ID trong RAM có quan hệ thế nào?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D09-Q05]
+Câu hỏi: insert trả về 1 trong khi category.id là 42; hãy giải thích số 1 đang biểu thị điều gì.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D09-LAB01]
+Yêu cầu: Lập bảng CategoryMapper method → statement XML → tham số → object/giá trị trả về cho findById, insert và update. Trên fixture lab, tự viết một SELECT theo category_id và chỉ ra cách bind tương ứng nếu đưa vào MyBatis. Nộp SQL/output thật và bảng đối chiếu; chưa thêm mapper/backend feature mới.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:

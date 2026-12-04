@@ -1,0 +1,78 @@
+BÀI TRẢ LỜI NGÀY 25
+Phiên bản đề: workbook-1
+Đề: days/day-25.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D25-Q01]
+Câu hỏi: Với Supplier, đề xuất bảng field và PK/UNIQUE/NOT NULL phù hợp mã duy nhất, tên bắt buộc và contact tùy chọn.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D25-Q02]
+Câu hỏi: Hãy viết bảng input/output/lỗi/quyền cho tạo và GET Supplier theo đặc tả LAB01.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D25-Q03]
+Câu hỏi: List và COUNT cần cùng các điều kiện nào khi có keyword và active?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D25-Q04]
+Câu hỏi: Chia module thành luồng ngày 25, phần hoàn thiện ngày 26 và bàn giao ngày 27 để giảm rủi ro thế nào?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D25-Q05]
+Câu hỏi: Đặc tả Supplier yêu cầu mã duy nhất; hãy giải thích nơi cần bảo đảm điều đó khi hai request cùng tạo một mã.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D25-LAB01]
+Yêu cầu: Chốt module Supplier theo đặc tả ở hướng dẫn project: code duy nhất, name bắt buộc, contact tùy chọn, active/soft delete, search/page; bài lõi chưa gắn Product. Viết ERD, request-response/error, quyền và test plan cho tạo/đọc/sửa/ẩn/trùng/blank/page. Ghi danh sách file/migration mới và được đồng ý phạm vi trước khi tự làm tạo→GET theo ID. Nếu chưa code chỉ nộp thiết kế, không đánh dấu feature xong.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+BẢNG CONTRACT SUPPLIER ĐỂ BÀN GIAO
+Endpoint/method và response từng thao tác:
+Field, độ dài, bắt buộc/tùy chọn:
+Chuẩn hóa code và so trùng hoa/thường:
+Keyword, active, page/size và sort:
+Quyền từng thao tác, caller chưa xác thực/thiếu quyền:
+Status/body cho trùng mã, input sai, ID không có hoặc đã ẩn:
+Đọc/sửa/ẩn lặp bản ghi inactive:
+Migration/file dự kiến và phạm vi đã được đồng ý:
+Ngày/phiên bản contract đã chốt (nếu chưa chốt ghi rõ):
+
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:

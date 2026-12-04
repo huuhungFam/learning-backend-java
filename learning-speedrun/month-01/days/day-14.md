@@ -1,39 +1,61 @@
 # Ngày 14 Kiểm mốc một task MyBatis nhỏ
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 14](../answers/day-14.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Tự thực hiện một yêu cầu nhỏ (ticket), từ đặc tả input/output/lỗi/quyền tới test.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
 
-- [02_SKILL_MAP_AND_GATES.md](../../../learning-speedrun/month-01/02_SKILL_MAP_AND_GATES.md)
+Mốc này kiểm khả năng tự hoàn thành một thay đổi nhỏ từ contract tới test. Được tra tài liệu API nhưng phải tự chọn logic. Giữ phạm vi hẹp để có thời gian kiểm dữ liệu, validation và quyền. Bài đã được AI viết hộ chỉ là luyện có hỗ trợ; khi cần kiểm độc lập hãy dùng biến thể được ghi lại trước khi làm.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
+
+- [02_SKILL_MAP_AND_GATES.md](../_support/02_SKILL_MAP_AND_GATES.md)
+
 - [03_PROJECT_BUILD_ORDER.md](../../../02-springboot-mybatis/documents/03_PROJECT_BUILD_ORDER.md)
 
-## Thực hiện
+## Câu hỏi tự trả lời
 
-1. Chốt ticket catalog hẹp khác bài vừa được hướng dẫn và khác đề cuối.
-2. Người học tự code/query/test trong phần thực hành, tra API nhưng ghi mức hỗ trợ.
-3. Review diff, quyền, validation, COUNT và lỗi; chọn phần bù trước tuần tiếp.
+### D14-Q01
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+Từ ticket hasDescription trong LAB01, tách acceptance criteria thành input/output/lỗi/quyền.
 
-## Bằng chứng để qua bài
+### D14-Q02
+
+Đề xuất fixture tối thiểu có description NULL, rỗng, toàn khoảng trắng, có chữ và Category inactive.
+
+### D14-Q03
+
+Chỉ ra các vị trí dự kiến sửa từ controller tới XML và query COUNT.
+
+### D14-Q04
+
+Nêu một test hồi quy cần chạy bên cạnh test mới và lý do chọn.
+
+### D14-Q05
+
+Content đã lọc còn hàng nhưng totalElements vẫn tính cả hàng hết; hãy mô tả một test bắt được sự lệch đó.
+
+## D14-LAB01 — Thực hành
+
+Ticket mặc định mới: thêm hasDescription tùy chọn cho GET /api/v1/categories. Thiếu: giữ behavior cũ; true: chỉ description có ít nhất một ký tự không phải khoảng trắng; false: NULL/rỗng/toàn khoảng trắng; abc:400. Quy ước khoảng trắng trong ticket này là dấu cách ASCII U+0020. Giữ active/keyword/page/size và quyền như hiện tại. Content/COUNT cùng điều kiện; không migration. Tự code và test theo fixture Q02 sau khi chốt phạm vi. Nếu đã làm đúng ticket này, ghi biến thể tương đương trước làm. Nộp diff, test/output, contract và mức hỗ trợ.
+
+## Bằng chứng cần nộp
 
 Bằng chứng mốc 14 và danh sách phần tự làm/cần gợi ý.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Làm trọn một luồng nhỏ rồi mới mở rộng.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Content đã lọc còn hàng nhưng totalElements vẫn tính cả hàng hết; hãy mô tả một test bắt được sự lệch đó.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

@@ -1,39 +1,61 @@
 # Ngày 06 HTTP DNS TCP TLS và cổng
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 06](../answers/day-06.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Biết request dừng ở tầng nào trước khi quy lỗi cho code Java.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
 
-- [04_NETWORK_LABS.md](../../../learning-speedrun/month-01/04_NETWORK_LABS.md)
+URL gồm scheme, host, port và path. DNS thường giúp tìm địa chỉ từ tên host; localhost không nhất thiết phải hỏi DNS ra mạng. TCP kết nối tới dịch vụ; HTTPS bổ sung TLS. Nhận HTTP 404 khác với chưa kết nối được tới cổng. Tháng này phân tích luồng HTTP local và nhận biết HTTP/3 có cơ chế truyền khác, không học thuộc mọi giao thức.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
+
+- [04_NETWORK_LABS.md](../_support/04_NETWORK_LABS.md)
+
 - [docker-compose.yml](../../../02-springboot-mybatis/backend/docker-compose.yml)
 
-## Thực hiện
+## Câu hỏi tự trả lời
 
-1. Tách scheme/host/port/path của URL MyBatis; giải thích DNS và trường hợp localhost.
-2. Làm N01/N02: kiểm cổng và HTTP trên môi trường đã chốt, hoặc phân tích log mẫu nếu app chưa chạy.
-3. Phân biệt lỗi kết nối với 401/404; nêu TLS bảo vệ gì mà không cần triển khai chứng chỉ.
+### D06-Q01
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+Tách http://localhost:8081/api/v1/categories?page=2 thành scheme/host/port/path/query; phần nào controller dùng làm input?
 
-## Bằng chứng để qua bài
+### D06-Q02
+
+Vì sao localhost và một domain công khai có thể khác nhau ở bước phân giải địa chỉ?
+
+### D06-Q03
+
+So connection refused với HTTP 401 và 404: mỗi kết quả cho biết request đã tới tầng nào?
+
+### D06-Q04
+
+TLS bảo vệ điều gì khi dùng HTTPS? Vì sao cổng mở chưa chứng minh API trả đúng dữ liệu?
+
+### D06-Q05
+
+curl nhận HTTP 404 từ đúng cổng 8081; em sẽ kiểm điều gì tiếp theo?
+
+## D06-LAB01 — Thực hành
+
+Làm N01/N02 trong hướng dẫn mạng: Test-NetConnection localhost:8081, rồi curl.exe -i health và GET categories nếu app đã được chốt chạy. Ghi status/header/body hoặc lỗi thật. Nếu chưa chạy app, phân tích tình huống giả định A: connection refused; B: có HTTP 404 từ server. Lập bảng nơi gọi, bằng chứng đã có và một bước kiểm tiếp; ghi rõ giả định khác đo thực.
+
+## Bằng chứng cần nộp
 
 Một sơ đồ client -> app -> DB và hai bảng chẩn đoán có giới hạn bằng chứng.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Đúng nhà, đúng cửa rồi mới đọc phiếu.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: curl nhận HTTP 404 từ đúng cổng 8081; em sẽ kiểm điều gì tiếp theo?
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

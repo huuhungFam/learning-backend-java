@@ -1,0 +1,67 @@
+BÀI TRẢ LỜI NGÀY 03
+Phiên bản đề: workbook-1
+Đề: days/day-03.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D03-Q01]
+Câu hỏi: Bài cần giữ tất cả lần xuất hiện, bài cần kiểm ID đã có và bài cần đếm tần suất: chọn List/Set/Map cho từng bài và giải thích.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D03-Q02]
+Câu hỏi: Hai object cùng giá trị nghiệp vụ nhưng chưa override equals/hashCode được đặt vào HashSet: em cần kiểm điều gì trước khi dự đoán kết quả?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D03-Q03]
+Câu hỏi: Với vòng lặp n phần tử và tra HashMap mỗi lượt, giải thích độ phức tạp dự kiến và giả định của cách ước lượng.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D03-Q04]
+Câu hỏi: Đọc một orElseThrow trong CategoryService: tình huống nào đi vào đường lỗi và vì sao Optional không có nghĩa bỏ qua lỗi?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D03-Q05]
+Câu hỏi: Cần loại ID trùng nhưng giữ thứ tự xuất hiện đầu tiên; em chọn cấu trúc dữ liệu nào cho yêu cầu này?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D03-LAB01]
+Yêu cầu: Tự viết hàm đếm số lần xuất hiện của từng ký tự trong String, phân biệt hoa/thường, tính cả khoảng trắng, String rỗng trả kết quả rỗng, null ném IllegalArgumentException. Chốt phạm vi ký tự Java char, chưa yêu cầu Unicode code point. Tự chọn cấu trúc, giữ thứ tự xuất hiện đầu tiên, không dùng lời giải có sẵn. Viết kiểm tra cho "ab aB", chuỗi rỗng và null, giải thích Big O; dùng Java thuần trong answers/day-03/.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:

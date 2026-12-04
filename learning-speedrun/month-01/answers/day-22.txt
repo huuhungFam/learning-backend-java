@@ -1,0 +1,67 @@
+BÀI TRẢ LỜI NGÀY 22
+Phiên bản đề: workbook-1
+Đề: days/day-22.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D22-Q01]
+Câu hỏi: Một entity detached bị setter: cần kiểm điều gì trước khi kết luận DB đã đổi?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D22-Q02]
+Câu hỏi: Flush rồi transaction rollback: vì sao nhìn thấy SQL UPDATE trong log chưa chứng minh dữ liệu đã lưu lâu dài?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D22-Q03]
+Câu hỏi: Tải 10 Product rồi truy cập Category khi dựng DTO: điều kiện nào có thể sinh N+1 và em đo ra sao?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D22-Q04]
+Câu hỏi: EntityGraph hoặc query fetch giải quyết bài đọc nào trong ProductRepository? Có chi phí/ràng buộc gì cần kiểm?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D22-Q05]
+Câu hỏi: Test mock repository trả sẵn danh sách Product; hãy nêu giới hạn của test đó khi kết luận về N+1.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D22-LAB01]
+Yêu cầu: Sau chốt file test, tự viết integration test JPA tạo Category tên riêng, PUT description rồi GET mới kiểm data.description và field phải giữ. Thêm case name trắng trả 400 khi đủ quyền; dùng xác thực/fixture test hiện tại. Nộp source test/output và giải thích managed/flush/commit. Nếu đo query Product, đính kèm cấu hình/output thật; không bắt buộc sửa fetch trong ngày này.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:

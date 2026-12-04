@@ -1,39 +1,61 @@
 # Ngày 29 Thi thử và bù phần yếu
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 29](../answers/day-29.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Diễn tập quy trình với bài khác đề chính thức và giữ bằng chứng hỗ trợ.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
 
-- [06_FINAL_EXAM.md](../../../learning-speedrun/month-01/06_FINAL_EXAM.md)
-- [07_EXAM_RUBRIC.md](../../../learning-speedrun/month-01/07_EXAM_RUBRIC.md)
+Thi thử dùng task khác bài chính để phát hiện phần cần bù. Ghi rõ nguồn đã tra và phần AI hỗ trợ, không ghi điểm luyện thành kết quả thi ngày 30. Dùng thời gian test và giải thích để xác định hiểu cơ chế, rồi kiểm lại điểm yếu bằng dữ liệu khác. Môi trường chưa chạy cần được xử lý trước giờ thi thật.
 
-## Thực hiện
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
 
-1. Gia sư chọn ticket luyện khác low-stock mặc định và khác Supplier đã làm.
-2. Thử Java/SQL/network và đọc diff như phỏng vấn; ghi điểm luyện, không ghi kết quả thi cuối.
-3. Sửa phần yếu, kiểm môi trường và chốt lịch sáu giờ ngày 30; không đọc lời giải đề thật.
+## Tài liệu và source cần mở
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+- [06_FINAL_EXAM.md](../_support/06_FINAL_EXAM.md)
 
-## Bằng chứng để qua bài
+- [07_EXAM_RUBRIC.md](../_support/07_EXAM_RUBRIC.md)
+
+## Câu hỏi tự trả lời
+
+### D29-Q01
+
+Trên fixture lab, tự dự đoán số Product active của từng Category active, kể cả Category không có Product phù hợp.
+
+### D29-Q02
+
+Thiết kế test phân biệt Category inactive với Category active chỉ có Product inactive trong catalog-summary.
+
+### D29-Q03
+
+Tình huống giả định API403 khi user đăng nhập được: nêu một bước kiểm quyền dựa source.
+
+### D29-Q04
+
+Nếu phải nhờ AI chọn logic JOIN hoặc viết mapper, phần nào cần làm lại độc lập trước khi xét sẵn sàng?
+
+### D29-Q05
+
+Trong thi thử, một query chạy đúng sau khi AI viết hộ; em sẽ chọn phần nào để kiểm lại độc lập bằng dữ liệu mới?
+
+## D29-LAB01 — Thực hành
+
+Thi thử ticket khác đề thật: GET /api/v1/reports/catalog-summary, quyền REPORT_READ; thiếu/invalid token401, thiếu quyền403. keyword tùy chọn mặc định rỗng, trim rồi so chứa không phân biệt hoa/thường với tên Category, dài>100 trả 400. Trả list theo categoryIdASC gồm categoryId/categoryName/productCount/totalStock; chỉ Category active nhưng giữ nhóm không có Product active với hai tổng0; chỉ Product active góp vào tổng, không có Category phù hợp trả list rỗng. Không migration, không pagination. Tự code/test sau chốt phạm vi, kiểm quyền, keyword, active, nhóm0 và số tổng. Nộp diff/output và chọn phần cần bù; không dùng đề này làm điểm thi cuối.
+
+## Bằng chứng cần nộp
 
 Bài luyện và kế hoạch bù, trạng thái thi cuối vẫn chưa thi.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Thi thử tìm lỗ hổng, không thay bài thi thật.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Trong thi thử, một query chạy đúng sau khi AI viết hộ; em sẽ chọn phần nào để kiểm lại độc lập bằng dữ liệu mới?
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

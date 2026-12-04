@@ -1,40 +1,63 @@
 # Ngày 02 Java OOP và dữ liệu trong RAM
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 02](../answers/day-02.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Tự viết object/constructor/method và phân biệt request DTO với model, response DTO.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
+
+Class mô tả dữ liệu/hành vi; object là một instance đang tồn tại trong RAM. Constructor tạo trạng thái ban đầu, method thực hiện hành vi. Request DTO nhận dữ liệu từ API, model phục vụ xử lý và response DTO chọn dữ liệu trả ra. Trong MyBatis, setter không tự phát SQL; việc ghi phải đi qua mapper. null khác chuỗi rỗng và chuỗi toàn khoảng trắng.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
 
 - [Category.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/Category.java)
+
 - [CategoryRequest.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryRequest.java)
-- [Nơi làm bài Java](../work/README.md)
 
-## Thực hiện
+- [Nơi làm bài Java](../_support/PRACTICE_FILES.md)
 
-1. Tự dựng PracticeMain và DTO nhỏ trong nơi thực hành đã chốt; dùng javac/java Java 17.
-2. Thử null, chuỗi blank (rỗng hoặc toàn khoảng trắng) và hai biến cùng trỏ một object; dự đoán trước khi chạy.
-3. Theo constructor injection trong service: giải thích Spring cấp object phụ thuộc qua constructor thế nào.
+## Câu hỏi tự trả lời
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+### D02-Q01
 
-## Bằng chứng để qua bài
+Thiết kế trên giấy một class BookDraft có tên và số lượng. Constructor cần nhận gì để object có trạng thái ban đầu rõ ràng?
+
+### D02-Q02
+
+Với một field String name, hãy phân biệt null, "" và "   "; nêu case nào gây lỗi nếu gọi name.trim() trực tiếp.
+
+### D02-Q03
+
+Trong API tạo Category, dữ liệu nào nên thuộc request DTO, model đang xử lý và response DTO? Vì sao không trả thẳng mọi field nội bộ?
+
+### D02-Q04
+
+Đọc constructor của CategoryService: object mapper được truyền vào từ đâu? So với tự new dependency trong từng method thì khác gì?
+
+### D02-Q05
+
+Đổi category.name trong object MyBatis rồi kết thúc method mà không gọi mapper ghi; hãy dự đoán tên đọc lại từ DB bằng request mới.
+
+## D02-LAB01 — Thực hành
+
+Tự viết answers/day-02/PracticeMain.java dùng Java 17, class public PracticeMain và main, không package/Spring. Tạo BookDraft với constructor, getter/setter; minh họa hai biến cùng trỏ một object và một object khác. Viết ít nhất ba kiểm tra thường/null/blank theo contract bạn ghi trước. Nộp source, lệnh javac/java, dự đoán và output; không thêm BookDraft vào backend.
+
+## Bằng chứng cần nộp
 
 Code Java chạy được và lời giải thích object khác dòng DB.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Tờ nháp đã sửa chưa phải sổ kho đã lưu.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Đổi category.name trong object MyBatis rồi kết thúc method mà không gọi mapper ghi; hãy dự đoán tên đọc lại từ DB bằng request mới.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

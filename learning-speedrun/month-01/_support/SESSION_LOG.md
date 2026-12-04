@@ -19,3 +19,7 @@ Bài dở và bước tiếp:
 Phần DB/mạng chưa xác minh:
 Phạm vi lưu/commit/push đã đồng ý:
 ```
+
+## Bàn giao bộ học qua file — 2026-12-04
+
+Ghi nhận quyết định tổ chức tài liệu, không phải hoàn thành buổi học: người học đồng ý gom file hỗ trợ vào _support, dùng PROMPT cho AI bất kỳ và tạo TXT trống cho30 ngày. Chế độ tự làm/nộp file là mặc định; tương tác từng câu khi cần giảng/làm rõ. Các bằng chứng môi trường cũ đã tóm tắt trong STATE với nguồn là log người học gửi. Không có đáp án chẩn đoán hoặc điểm mới được thêm trong đợt setup.

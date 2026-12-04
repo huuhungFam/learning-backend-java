@@ -1,0 +1,67 @@
+BÀI TRẢ LỜI NGÀY 12
+Phiên bản đề: workbook-1
+Đề: days/day-12.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D12-Q01]
+Câu hỏi: Từ một query lọc customer_id và khoảng created_at, đề xuất index rồi giải thích thứ tự cột theo giả thuyết truy cập.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D12-Q02]
+Câu hỏi: EXPLAIN khác EXPLAIN ANALYZE ở việc có chạy query và số liệu được cung cấp thế nào?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D12-Q03]
+Câu hỏi: Thêm index có chi phí nào khi INSERT/UPDATE và lưu trữ?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D12-Q04]
+Câu hỏi: Tại sao index B-tree thông thường không được coi là bảo đảm tăng tốc LIKE %keyword%?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D12-Q05]
+Câu hỏi: Bảng tám dòng đã có index nhưng plan dùng Seq Scan; em cần thêm bằng chứng gì trước khi đề nghị bỏ index?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D12-LAB01]
+Yêu cầu: Chọn SELECT trong OrderMapper.xml, liệt kê index V2 đã có rồi ghi giả thuyết. Nếu PostgreSQL lab sẵn sàng và đã chốt, chạy EXPLAIN và EXPLAIN ANALYZE SELECT với tham số cụ thể, đọc scan/rows/time. Nếu chỉ có H2, chạy phần query logic và ghi plan PostgreSQL chưa kiểm; không tự tạo/xóa index hoặc ép planner. Nộp query, môi trường, plan nếu có và kết luận có giới hạn.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:

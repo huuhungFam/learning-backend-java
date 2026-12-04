@@ -117,7 +117,7 @@ Mỗi lần ôn: đóng ghi chú, trả lời bằng lời hoặc viết kết q
 
 Nếu quên: cho một gợi ý nhỏ, nói rõ chỗ sai, rồi thử tình huống tương đương sau quãng khác. Ghi là có hỗ trợ nếu đã xem cách làm. Các mốc 7/14/21/30 vẫn dùng bài mới.
 
-Khi yêu cầu lưu, ghi ngắn theo [mẫu bài làm](work/README.md): ý chính, lỗi dễ nhầm, dự đoán/thực tế, hỗ trợ đã dùng và ý cần ôn tiếp.
+Khi yêu cầu lưu, ghi ngắn theo [mẫu bài làm](PRACTICE_FILES.md): ý chính, lỗi dễ nhầm, dự đoán/thực tế, hỗ trợ đã dùng và ý cần ôn tiếp.
 
 Lần vừa đọc ví dụ là có hỗ trợ. Câu nhớ người học tự diễn đạt và lỗi thực tế chỉ được ghi khi có thật; không tự chấm “nhớ lâu” từ việc gật đầu.
 

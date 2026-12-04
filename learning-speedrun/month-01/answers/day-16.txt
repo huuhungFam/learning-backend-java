@@ -1,0 +1,67 @@
+BÀI TRẢ LỜI NGÀY 16
+Phiên bản đề: workbook-1
+Đề: days/day-16.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D16-Q01]
+Câu hỏi: User và Customer khác vai trò và ID thế nào? /customers/me lấy danh tính từ đâu?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D16-Q02]
+Câu hỏi: USER đã đăng nhập nhưng biết orderId của người khác: với GET /api/v1/orders/{id}, backend kiểm những điều kiện nào để quyết định cho đọc? Hãy chỉ ra nơi kiểm trong OrderService.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D16-Q03]
+Câu hỏi: So Origin http://localhost:5173 với http://127.0.0.1:5173 và http://localhost:8081.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D16-Q04]
+Câu hỏi: Preflight OPTIONS thành công có thay được access token hoặc permission không?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D16-Q05]
+Câu hỏi: curl đọc được response nhưng browser báo CORS; em sẽ xem bằng chứng nào tiếp theo?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D16-LAB01]
+Yêu cầu: Lập ma trận caller USER/chủ tài nguyên/USER khác chủ/STAFF với thao tác đọc Customer hoặc Order theo source. Tự viết một test ownership đúng phạm vi. Với CORS, dùng N03 nếu app chạy hoặc phân tích tình huống giả định: browser Origin 5173 nhưng response chỉ cho Origin 3000, curl vẫn nhận body. Nộp phân tích, bước kiểm tiếp và output thật nếu có.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:

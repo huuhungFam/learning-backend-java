@@ -1,6 +1,6 @@
 # Ví dụ theo chủ đề của bộ học 30 ngày
 
-Thư viện này thuộc [bộ học 30 ngày](../README.md), nối các khái niệm với một cửa hàng bán sách. Mở đúng mục của ngày đang học **sau chẩn đoán hoặc sau lần tự thử đầu tiên**; không cần đọc hết trước buổi đầu. Khi kiểm tra tự nhớ, đóng ví dụ rồi giải thích bằng dữ liệu khác.
+Thư viện này thuộc [bộ học 30 ngày](../../README.md), nối các khái niệm với một cửa hàng bán sách. Mở đúng mục của ngày đang học **sau chẩn đoán hoặc sau lần tự thử đầu tiên**; không cần đọc hết trước buổi đầu. Khi kiểm tra tự nhớ, đóng ví dụ rồi giải thích bằng dữ liệu khác.
 
 Các tên, ID và con số dưới đây là **dữ liệu minh họa, chưa được tạo trong DB**. Khi gọi API, dùng ID thật từ response; không tự chạy thao tác ghi chỉ vì tài liệu có ví dụ.
 

@@ -21,7 +21,7 @@ Chuẩn hóa ở mức tránh lặp dữ liệu gây khó cập nhật; snapshot
 
 ### Cách A H2 khi chưa có Docker
 
-Từ gốc repo, đã chọn JDK 17 theo [setup](00_SETUP_AND_DAILY_WORKFLOW.md) và chạy Maven test ít nhất một lần để có thư viện H2. Mở SQL shell trong bộ nhớ, không mở DB ứng dụng:
+Từ gốc repo, đã chọn JDK 17 theo [setup](../00_SETUP.md) và chạy Maven test ít nhất một lần để có thư viện H2. Mở SQL shell trong bộ nhớ, không mở DB ứng dụng:
 
 ```powershell
 $h2Jar = Get-ChildItem -LiteralPath "$HOME/.m2/repository/com/h2database/h2" -Filter 'h2-*.jar' -Recurse -File |
@@ -29,7 +29,7 @@ $h2Jar = Get-ChildItem -LiteralPath "$HOME/.m2/repository/com/h2database/h2" -Fi
     Sort-Object FullName -Descending |
     Select-Object -First 1
 if (-not $h2Jar) { throw 'Chưa có H2 jar: chạy Maven test ở backend MyBatis trước.' }
-$fixturePath = (Resolve-Path -LiteralPath 'learning-speedrun/month-01/assets/sql-lab-fixture.sql').Path.Replace('\', '/').Replace("'", "''")
+$fixturePath = (Resolve-Path -LiteralPath 'learning-speedrun/month-01/_support/assets/sql-lab-fixture.sql').Path.Replace('\', '/').Replace("'", "''")
 Write-Output "RUNSCRIPT FROM '$fixturePath';"
 & "$env:JAVA_HOME/bin/java.exe" -cp $h2Jar.FullName org.h2.tools.Shell -url 'jdbc:h2:mem:course_lab;MODE=PostgreSQL' -user sa
 ```

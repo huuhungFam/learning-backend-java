@@ -1,40 +1,63 @@
 # Ngày 03 Collections exception và bài toán cơ bản
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 03](../answers/day-03.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Chọn List/Map/Set phù hợp, xử lý lỗi và giải thích độ phức tạp đơn giản.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
+
+List phù hợp khi cần thứ tự và có thể giữ phần tử trùng; Set phục vụ tính duy nhất; Map nối một key với một value. Chọn cấu trúc theo yêu cầu trước khi bàn tốc độ. equals/hashCode phải tương thích khi object được dùng trong hash collection. Exception thể hiện đường lỗi; cần chốt cách xử lý input sai trước khi viết thuật toán.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
 
 - [OrderService.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/order/OrderService.java)
+
 - [CategoryService.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryService.java)
+
 - [04_JAVA17_MYBATIS_BACKEND_BOOK.md](../../../02-springboot-mybatis/documents/04_JAVA17_MYBATIS_BACKEND_BOOK.md)
 
-## Thực hiện
+## Câu hỏi tự trả lời
 
-1. Tự viết bài đếm tần suất chuỗi hoặc gộp dữ liệu do gia sư chọn, không dùng đúng đề thi cuối.
-2. Đổi input có trùng/rỗng/null; giải thích equals/hashCode khi dùng key trong Map/Set.
-3. Đọc Optional và exception trong service; viết test ngắn cho hành vi đã chốt.
+### D03-Q01
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+Bài cần giữ tất cả lần xuất hiện, bài cần kiểm ID đã có và bài cần đếm tần suất: chọn List/Set/Map cho từng bài và giải thích.
 
-## Bằng chứng để qua bài
+### D03-Q02
+
+Hai object cùng giá trị nghiệp vụ nhưng chưa override equals/hashCode được đặt vào HashSet: em cần kiểm điều gì trước khi dự đoán kết quả?
+
+### D03-Q03
+
+Với vòng lặp n phần tử và tra HashMap mỗi lượt, giải thích độ phức tạp dự kiến và giả định của cách ước lượng.
+
+### D03-Q04
+
+Đọc một orElseThrow trong CategoryService: tình huống nào đi vào đường lỗi và vì sao Optional không có nghĩa bỏ qua lỗi?
+
+### D03-Q05
+
+Cần loại ID trùng nhưng giữ thứ tự xuất hiện đầu tiên; em chọn cấu trúc dữ liệu nào cho yêu cầu này?
+
+## D03-LAB01 — Thực hành
+
+Tự viết hàm đếm số lần xuất hiện của từng ký tự trong String, phân biệt hoa/thường, tính cả khoảng trắng, String rỗng trả kết quả rỗng, null ném IllegalArgumentException. Chốt phạm vi ký tự Java char, chưa yêu cầu Unicode code point. Tự chọn cấu trúc, giữ thứ tự xuất hiện đầu tiên, không dùng lời giải có sẵn. Viết kiểm tra cho "ab aB", chuỗi rỗng và null, giải thích Big O; dùng Java thuần trong answers/day-03/.
+
+## Bằng chứng cần nộp
 
 Bài Java có case thường/lỗi, không sửa input ngoài contract; giải thích Big O dự kiến.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Chọn đúng ngăn chứa trước khi tìm nhanh.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Cần loại ID trùng nhưng giữ thứ tự xuất hiện đầu tiên; em chọn cấu trúc dữ liệu nào cho yêu cầu này?
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

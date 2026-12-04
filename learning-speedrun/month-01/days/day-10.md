@@ -1,40 +1,63 @@
 # Ngày 10 CRUD Category và test lỗi
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 10](../answers/day-10.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Tự kiểm thêm/đọc/sửa/ẩn Category, hiểu status và quyền đúng project.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
+
+CRUD gồm tạo, đọc, sửa và xóa; trong catalog này xóa là đổi active để ẩn. Dòng DB còn tồn tại nên UNIQUE vẫn có thể chặn dùng lại tên. Kiểm một lượt ghi bằng request đọc mới giúp phát hiện chuyện chỉ đổi object trong RAM. Status, body và quyền là một phần contract, phải lấy từ controller đúng project.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
 
 - [CategoryService.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryService.java)
+
 - [CategoryIntegrationTest.java](../../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/CategoryIntegrationTest.java)
+
 - [05_API_PRACTICE_AND_TESTING.md](../../../02-springboot-mybatis/documents/05_API_PRACTICE_AND_TESTING.md)
 
-## Thực hiện
+## Câu hỏi tự trả lời
 
-1. Viết contract từ controller: input/output/status/quyền.
-2. Tự làm CRUD trên dữ liệu bài học đã chốt, GET lại sau ghi và kiểm soft delete.
-3. Đọc test rồi tự bổ sung một case đã chốt, giải thích assertion kiểm điều gì.
+### D10-Q01
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+Ghi contract GET/POST/PUT/DELETE Category MyBatis: input, response, status và quyền.
 
-## Bằng chứng để qua bài
+### D10-Q02
+
+Vì sao sau PUT nên gọi GET mới thay vì chỉ kiểm object service trả về?
+
+### D10-Q03
+
+DELETE trả 204 không body khác lỗi 404 thế nào trong use case đọc lại một Category đã ẩn?
+
+### D10-Q04
+
+Chọn một assertion trong CategoryIntegrationTest và mô tả một lỗi khiến assertion đó fail.
+
+### D10-Q05
+
+Ẩn Category Books rồi tạo Category mới cùng tên; hãy giải thích vì sao DB vẫn có thể báo trùng tên.
+
+## D10-LAB01 — Thực hành
+
+Trên test fixture hoặc dữ liệu local đã chốt, tự làm chuỗi tạo Category tên riêng → GET → PUT description → GET mới → DELETE/ẩn → GET lại. Kiểm thêm trùng tên, name trắng và caller thiếu quyền; không xóa dữ liệu cần giữ. Tự bổ sung một test case đã thống nhất, nộp diff/output và request-response đã bỏ token.
+
+## Bằng chứng cần nộp
 
 Expected/Actual CRUD và lỗi trùng tên/input/thiếu quyền.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Khỏi kệ chưa phải khỏi kho dữ liệu.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Ẩn Category Books rồi tạo Category mới cùng tên; hãy giải thích vì sao DB vẫn có thể báo trùng tên.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

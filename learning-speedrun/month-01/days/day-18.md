@@ -1,41 +1,65 @@
 # Ngày 18 Transaction isolation và lock
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 18](../answers/day-18.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Phân biệt một lượt ghi nhất quán với phối hợp hai request đồng thời.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
+
+Transaction đặt ranh giới commit/rollback cho các thay đổi DB. Nó không tự hoàn tác email hoặc dịch vụ ngoài và không tự làm các request chạy tuần tự. Lock hoặc cơ chế đồng thời phù hợp phối hợp người ghi. Read Committed của PostgreSQL có giới hạn snapshot theo statement; cần quan sát DB thật khi kết luận isolation/lock.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
 
 - [OrderService.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/order/OrderService.java)
+
 - [ProductMapper.xml](../../../02-springboot-mybatis/backend/src/main/resources/mapper/ProductMapper.xml)
+
 - [PostgresSalesIT.java](../../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/PostgresSalesIT.java)
-- [03_DATABASE_LABS.md](../../../learning-speedrun/month-01/03_DATABASE_LABS.md)
 
-## Thực hiện
+- [03_DATABASE_LABS.md](../_support/03_DATABASE_LABS.md)
 
-1. Làm DB04: dự đoán lỗi ở mặt hàng sau và kiểm rollback kho/đơn/detail.
-2. Vẽ hai phiên mua hàng cuối; theo thứ tự khóa và ranh giới transaction.
-3. Nếu Docker sẵn sàng, chốt chạy verify -Ppostgres-it; nếu không, ghi rõ chỉ kiểm H2/lý luận.
+## Câu hỏi tự trả lời
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+### D18-Q01
 
-## Bằng chứng để qua bài
+Theo create order: liệt kê thay đổi nào phải cùng commit và điều gì cần kiểm khi mặt hàng sau thiếu kho.
+
+### D18-Q02
+
+Một email được gửi trước khi DB transaction rollback: vì sao không được khẳng định email cũng tự bị thu hồi?
+
+### D18-Q03
+
+Hai transaction đọc cùng kho=1: mô tả lịch xen kẽ có thể gây sai nếu không phối hợp đọc/ghi.
+
+### D18-Q04
+
+Ở PostgreSQL Read Committed, hai SELECT cùng transaction có thể quan sát khác nhau sau commit bên khác không? Nêu điều kiện.
+
+### D18-Q05
+
+Kho còn một món, hai request cùng đọc thấy 1 trước khi trừ; hãy giải thích rủi ro còn lại nếu chỉ thêm transaction mà không phối hợp đọc/ghi.
+
+## D18-LAB01 — Thực hành
+
+Làm DB04: dự đoán đặt hai item khi item sau thiếu kho, kiểm kho/Order/Detail sau lỗi bằng test đang có hoặc case tự viết đã chốt. Vẽ lịch hai phiên cùng mua món cuối và theo thứ tự lock trong source. Nếu Docker sẵn sàng, sau khi chốt chạy .\mvnw.cmd verify -Ppostgres-it và nộp Failsafe output. Nếu chưa có Docker, ghi giới hạn, không điền log giả.
+
+## Bằng chứng cần nộp
 
 Bằng chứng rollback và giới hạn kiểm concurrency PostgreSQL.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Transaction chốt một lượt; lock phối hợp nhiều lượt.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Kho còn một món, hai request cùng đọc thấy 1 trước khi trừ; hãy giải thích rủi ro còn lại nếu chỉ thêm transaction mà không phối hợp đọc/ghi.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

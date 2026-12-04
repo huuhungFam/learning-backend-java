@@ -1,4 +1,4 @@
 interface:
   display_name: "Gia sư fresher Java"
-  short_description: "Học Java backend 30 ngày, MyBatis trước JPA"
-  default_prompt: "Dùng $java-backend-socratic để đọc STATE của bộ 30 ngày và tiếp tục học, mỗi lượt một câu."
+  short_description: "Học và chấm Java30ngày qua đề và TXT"
+  default_prompt: "Dùng $java-backend-socratic để đọc PROMPT, STATE và bài/TXT ngày hiện tại rồi tiếp tục học hoặc chấm đúng yêu cầu."

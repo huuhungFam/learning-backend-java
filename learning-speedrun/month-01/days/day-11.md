@@ -1,26 +1,56 @@
 # Ngày 11 Product JOIN filter và phân trang
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 11](../answers/day-11.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Tự thêm một filter mà content và COUNT luôn cùng bộ điều kiện.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
+
+Một trang chỉ chứa một phần của tập kết quả; COUNT đếm toàn bộ tập đã lọc. Bộ lọc mới phải đi vào cả query content và COUNT. Boolean có thể null thể hiện ba trạng thái thiếu/true/false, còn primitive false làm mất trạng thái thiếu. Sắp xếp cần thứ tự ổn định khi nhiều dòng bằng giá trị sort.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
 
 - [ProductController.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/product/ProductController.java)
+
 - [ProductMapper.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/product/ProductMapper.java)
+
 - [ProductMapper.xml](../../../02-springboot-mybatis/backend/src/main/resources/mapper/ProductMapper.xml)
-- [DB01 bài 2](../03_DATABASE_LABS.md#bài-db01-query-có-ý-nghĩa)
 
-## Thực hiện
+- [DB01 bài 2](../_support/03_DATABASE_LABS.md#bài-db01-query-có-ý-nghĩa)
 
-1. Tính trước trang size=2 ở DB01 bài 2 để ôn SQL, rồi đọc JOIN Category, bộ lọc active và danh sách cột được phép sắp xếp hiện có.
-2. Chốt và làm bài inStock theo đặc tả ngay dưới đây; dùng true/false/thiếu và input sai.
-3. Tự tạo test Product phù hợp với fixture còn/hết hàng và category inactive; kiểm COUNT/trang cuối.
+## Câu hỏi tự trả lời
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+### D11-Q01
 
-## Đặc tả bài thực hành inStock
+Với bảy kết quả và size=3, hãy tính offset của từng trang hợp lệ và giải thích totalElements có đổi theo trang không.
+
+### D11-Q02
+
+Filter inStock không được truyền khác inStock=false theo đặc tả bên dưới thế nào?
+
+### D11-Q03
+
+Content lọc Product active nhưng COUNT quên lọc Category active sẽ gây lỗi quan sát nào?
+
+### D11-Q04
+
+Hai Product cùng giá và kho: vì sao cần thêm ID vào quy tắc sort đã cho phép?
+
+### D11-Q05
+
+Có 7 kết quả phù hợp, size=3 và page=3; hãy dự đoán số dòng tối đa trong content và totalElements.
+
+## D11-LAB01 — Thực hành
+
+Tự triển khai inStock đúng đặc tả đã có trong bài này, sau khi chốt file được sửa. Dùng fixture riêng còn/hết hàng, Product inactive, Category inactive; kiểm thiếu/true/false/abc và size=1. Tự viết test Product để bắt content/COUNT lệch nhau. Nộp diff, source test, lệnh và output; không cần migration.
+
+## Đặc tả inStock
 
 Đây là feature để người học tự triển khai sau khi chốt phạm vi, chưa được thêm vào source khi chuẩn bị tài liệu. Kiểm source trước khi bắt đầu để xác nhận chưa có filter tương đương.
 
@@ -39,22 +69,16 @@ Fixture kiểm riêng gồm hai Product active còn hàng, một active hết h�
 
 Đọc [OrderIntegrationTest](../../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/OrderIntegrationTest.java), method `productFiltersAndSortAreControlled`, và helper [SalesTestSupport](../../../02-springboot-mybatis/backend/src/test/java/com/learning/mybatis/SalesTestSupport.java). Chốt tên/file rồi tự viết test Product phù hợp.
 
-## Bằng chứng để qua bài
+## Bằng chứng cần nộp
 
 Diff filter và test bắt được lỗi content/count lệch nhau.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Trang đang xem khác cả tập đã lọc.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: Có 7 kết quả phù hợp, size=3 và page=3; hãy dự đoán số dòng tối đa trong content và totalElements.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

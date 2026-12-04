@@ -6,11 +6,11 @@ Học phần này ở ngày 20–22 theo kế hoạch 30 ngày, hoặc khi ngư�
 
 | Vấn đề | MyBatis | JPA |
 | --- | --- | --- |
-| Điểm bắt đầu | [CategoryService](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryService.java) | [CategoryService](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryService.java) |
-| Truy cập DB | [CategoryMapper.java](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryMapper.java) và [XML](../../../02-springboot-mybatis/backend/src/main/resources/mapper/CategoryMapper.xml) | [CategoryRepository](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryRepository.java) |
-| Model | [Category](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/Category.java) | [Category entity](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/Category.java) |
-| JOIN và quan hệ | [ProductMapper.xml](../../../02-springboot-mybatis/backend/src/main/resources/mapper/ProductMapper.xml) | [ProductRepository](../../../01-springboot-jpa/backend/src/main/java/com/learning/product/ProductRepository.java) và [entity](../../../01-springboot-jpa/backend/src/main/java/com/learning/product/Product.java) |
-| Giao dịch | [OrderService](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/order/OrderService.java) | [OrderService](../../../01-springboot-jpa/backend/src/main/java/com/learning/order/OrderService.java) |
+| Điểm bắt đầu | [CategoryService](../../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryService.java) | [CategoryService](../../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryService.java) |
+| Truy cập DB | [CategoryMapper.java](../../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryMapper.java) và [XML](../../../../02-springboot-mybatis/backend/src/main/resources/mapper/CategoryMapper.xml) | [CategoryRepository](../../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryRepository.java) |
+| Model | [Category](../../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/Category.java) | [Category entity](../../../../01-springboot-jpa/backend/src/main/java/com/learning/category/Category.java) |
+| JOIN và quan hệ | [ProductMapper.xml](../../../../02-springboot-mybatis/backend/src/main/resources/mapper/ProductMapper.xml) | [ProductRepository](../../../../01-springboot-jpa/backend/src/main/java/com/learning/product/ProductRepository.java) và [entity](../../../../01-springboot-jpa/backend/src/main/java/com/learning/product/Product.java) |
+| Giao dịch | [OrderService](../../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/order/OrderService.java) | [OrderService](../../../../01-springboot-jpa/backend/src/main/java/com/learning/order/OrderService.java) |
 
 Đọc code thực tế trước khi suy luận: tên module giống nhau không bảo đảm JSON, endpoint hoặc query parameter giống nhau.
 
@@ -25,7 +25,7 @@ Học phần này ở ngày 20–22 theo kế hoạch 30 ngày, hoặc khi ngư�
 | ID từ POST thành công | `response.id` | `response.data.id` |
 | DELETE Category | 204, không body | 200, body ApiResponse |
 
-Xem [controller MyBatis](../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryController.java) và [controller JPA](../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryController.java). Dùng token do đúng backend cấp; không dùng lại token MyBatis chỉ vì cả hai chạy localhost. Lấy payload login và quyền từ README/source từng project.
+Xem [controller MyBatis](../../../../02-springboot-mybatis/backend/src/main/java/com/learning/mybatis/category/CategoryController.java) và [controller JPA](../../../../01-springboot-jpa/backend/src/main/java/com/learning/category/CategoryController.java). Dùng token do đúng backend cấp; không dùng lại token MyBatis chỉ vì cả hai chạy localhost. Lấy payload login và quyền từ README/source từng project.
 
 ## Bảng cần tự hoàn thành
 

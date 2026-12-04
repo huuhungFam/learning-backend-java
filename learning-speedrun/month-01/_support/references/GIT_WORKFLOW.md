@@ -41,7 +41,7 @@ Tên branch là ví dụ. Không chạy lại lệnh tạo branch nếu đã t�
 Khi commit, stage đúng những file đã duyệt thay vì thêm mọi file trong repo. Ví dụ với một lần chỉ lưu tiến độ:
 
 ```powershell
-git add -- learning-speedrun/month-01/STATE.md learning-speedrun/month-01/SESSION_LOG.md
+git add -- learning-speedrun/month-01/_support/STATE.md learning-speedrun/month-01/_support/SESSION_LOG.md
 git diff --cached
 git commit -m "docs: record learning checkpoint"
 ```

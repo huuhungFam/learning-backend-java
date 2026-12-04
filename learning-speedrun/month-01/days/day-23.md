@@ -1,40 +1,63 @@
 # Ngày 23 Lần theo lỗi mạng và Docker DNS
 
+Phiên bản đề: workbook-1. Mã câu giữ nguyên khi chuyển AI. Bạn có thể làm từng phần rồi nộp chấm; phần trống chưa phải câu sai.
+
+Điền [file trả lời ngày 23](../answers/day-23.txt). Khi cần AI, dùng [PROMPT](../PROMPT.md); khi cần giảng trực tiếp, yêu cầu hỏi một câu mỗi lượt.
+
 ## Mục tiêu
 
 Tìm lỗi theo bằng chứng từ client tới app rồi DB, không sửa cấu hình mò.
 
-## Mở đúng tài liệu hoặc source
+## Chuẩn bị để hiểu bài
 
-- [04_NETWORK_LABS.md](../../../learning-speedrun/month-01/04_NETWORK_LABS.md)
+localhost luôn được hiểu từ nơi tiến trình gọi đang chạy. App trên host đi tới cổng host được publish; app trong Compose dùng DNS service và cổng container. Refused, connect timeout, read timeout và HTTP 5xx là bằng chứng khác nhau. Mỗi giả thuyết cần một bước kiểm có kết quả đủ để bác bỏ nó.
+
+Tên kỹ thuật chưa rõ có thể tra [từ và ví dụ](../_support/08_MEMORY_AND_REVIEW.md). Ví dụ mở để học khác phần tự nhớ/kiểm độc lập; ghi hỗ trợ đã dùng.
+
+## Tài liệu và source cần mở
+
+- [04_NETWORK_LABS.md](../_support/04_NETWORK_LABS.md)
+
 - [docker-compose.yml](../../../02-springboot-mybatis/backend/docker-compose.yml)
+
 - [application.yml](../../../02-springboot-mybatis/backend/src/main/resources/application.yml)
 
-## Thực hiện
+## Câu hỏi tự trả lời
 
-1. Làm N04: đứng trên host và trong Compose, giải thích hai địa chỉ DB.
-2. Phân tích refused/timeout/HTTP lỗi/CORS bằng log hoặc lab đã chốt.
-3. Đề xuất đúng một bước kiểm tiếp cho mỗi giả thuyết và nêu cách bác bỏ.
+### D23-Q01
 
-Dùng năm giờ lõi trong [workflow](../00_SETUP_AND_DAILY_WORKFLOW.md); phần hai giờ thêm dành cho biến thể và ôn, không bắt buộc mở chủ đề mới.
-Gia sư hỏi từng câu và chờ. Bài sửa file/DB chỉ thực hiện khi phạm vi đã được chốt.
+Đọc Compose MyBatis: từ host và từ container app, hãy ghi địa chỉ DB phù hợp cho từng nơi.
 
-## Bằng chứng để qua bài
+### D23-Q02
+
+Trong container app, localhost đang chỉ đâu? Vì sao sửa mỗi số port chưa chắc tìm được container DB?
+
+### D23-Q03
+
+So connection refused, connect timeout và read timeout sau kết nối: mỗi loại gợi ý bước kiểm nào?
+
+### D23-Q04
+
+Proxy trả504 nhưng app log có request đang chờ DB: nêu một phép kiểm giúp thu hẹp nguyên nhân.
+
+### D23-Q05
+
+App trong container dùng localhost:5433 để tìm DB ở container khác; hãy giải thích địa chỉ đó đang trỏ về đâu.
+
+## D23-LAB01 — Thực hành
+
+Lập bảng ít nhất ba tình huống: host gọi DB qua localhost:5433, app trong Compose dùng postgres:5432, app trong Compose dùng localhost:5433. Với mỗi tình huống ghi dự đoán, config nguồn và kết quả thật nếu đã chạy Docker. Phân tích thêm tình huống giả định proxy trả HTTP 504 ở Q04; chưa chạy container thì ghi phân tích cấu hình, không tự điền output. Không đổi DB_URL hoặc bật/tắt dịch vụ khi chưa chốt.
+
+## Bằng chứng cần nộp
 
 Bảng chẩn đoán có nơi gọi, response/lỗi thật hoặc log được cấp.
 
-Trước khi chạy, viết kết quả mong đợi (Expected). Sau khi chạy, ghi kết quả thực tế (Actual) rồi so sánh. Ghi rõ ai đã kiểm, hỗ trợ đã dùng và phần chưa xác minh. Chỉ đánh dấu đạt khi có bằng chứng làm được.
+Nộp code/query ở file thật, lệnh và thư mục chạy, Expected viết trước, Actual sau khi chạy. Trong file TXT ghi đường dẫn tương đối và đoạn output ngắn đã bỏ secret; chưa chạy thì ghi rõ. Chỉ sửa source/ghi DB sau khi phạm vi được đồng ý. [Nơi đặt file code và cách chạy](../_support/PRACTICE_FILES.md).
 
-## Điểm nhớ sau lần tự thử
+## Cách dùng thời gian và ôn lại
 
-**Đứng ở đâu thì localhost ở đó.**
+Dùng 5–7 giờ theo [setup](../00_SETUP.md), gồm đọc/giải thích, tự làm, test/debug và nghỉ. Ngày kiểm mốc dùng phần thực hành cho bài kiểm, không cộng thêm một buổi. Q05 dùng ở cuối buổi hoặc lượt ôn; đóng ví dụ trước khi trả lời. Sau khi đọc phản hồi, tự sửa và ghi lần sửa ở đúng mã câu, giữ lại lần trả lời trước.
 
-Đóng ví dụ rồi tự trả lời: App trong container dùng localhost:5433 để tìm DB ở container khác; hãy giải thích địa chỉ đó đang trỏ về đâu.
+AI chấm theo [hướng dẫn chung](../_support/GRADING_GUIDE.md) và [tiêu chí theo mã câu](../_support/QUESTION_CRITERIA.md). Câu tương tác bổ sung chỉ hỏi khi cần kiểm chỗ còn mơ hồ; không thay đề chính giữa lần chấm. Ghi mốc học khi bạn yêu cầu lưu; không tự đánh dấu qua ngày vì đã mở file.
 
-Nếu vừa được gợi ý, dùng tình huống khác sau quãng học để kiểm tự nhớ. Tra [ví dụ và cách ôn](../08_MEMORY_AND_REVIEW.md) khi cần, không đọc cả thư viện trước chẩn đoán.
-
-## Kết thúc buổi
-
-Thống nhất phần đã thể hiện, hỗ trợ đã dùng, chỗ còn yếu và bước tiếp. Khi yêu cầu lưu, cập nhật [STATE](../STATE.md) và nối [nhật ký](../SESSION_LOG.md). Không tự tạo điểm hoặc commit/push từ lệnh “tiếp tục”.
-
-[Danh sách ngày](README.md) · [Kế hoạch](../01_PLAN_30_DAYS.md)
+[Danh sách ngày](README.md) · [Kế hoạch](../_support/01_PLAN_30_DAYS.md) · [Hướng dẫn sử dụng](../README.md)

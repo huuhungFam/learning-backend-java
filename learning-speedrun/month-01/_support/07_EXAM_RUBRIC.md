@@ -66,4 +66,4 @@ Kết luận và phạm vi JD phù hợp:
 Bài bù và biến thể kiểm lại:
 ```
 
-Không điền điểm vào STATE khi chưa thi. Ghi kết quả ở work/final-exam/README.md khi đã có bài thật, rồi cập nhật checkpoint theo yêu cầu lưu.
+Không điền điểm vào STATE khi chưa thi. Ghi kết quả ở answers/day-30-review.md khi đã có bài thật, rồi cập nhật checkpoint theo yêu cầu lưu.

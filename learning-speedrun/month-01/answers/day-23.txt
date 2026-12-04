@@ -1,0 +1,67 @@
+BÀI TRẢ LỜI NGÀY 23
+Phiên bản đề: workbook-1
+Đề: days/day-23.md (tính từ month-01)
+Trạng thái: chưa nộp
+Ngày/giờ làm thực tế:
+Thời gian đã dùng:
+JDK / DB / môi trường nếu có:
+
+Điền phần trống. Có thể nộp một phần; giữ mã câu và đề gốc.
+Nếu sửa sau khi chấm, thêm LẦN SỬA bên dưới câu tương ứng, giữ câu trả lời trước.
+Không ghi token/password. AI không được điền hoặc sửa đáp án thay người học.
+
+[D23-Q01]
+Câu hỏi: Đọc Compose MyBatis: từ host và từ container app, hãy ghi địa chỉ DB phù hợp cho từng nơi.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D23-Q02]
+Câu hỏi: Trong container app, localhost đang chỉ đâu? Vì sao sửa mỗi số port chưa chắc tìm được container DB?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D23-Q03]
+Câu hỏi: So connection refused, connect timeout và read timeout sau kết nối: mỗi loại gợi ý bước kiểm nào?
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D23-Q04]
+Câu hỏi: Proxy trả504 nhưng app log có request đang chờ DB: nêu một phép kiểm giúp thu hẹp nguyên nhân.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D23-Q05]
+Câu hỏi: App trong container dùng localhost:5433 để tìm DB ở container khác; hãy giải thích địa chỉ đó đang trỏ về đâu.
+Trả lời:
+
+Hỗ trợ/tài liệu đã dùng:
+Điều còn chưa hiểu:
+
+[D23-LAB01]
+Yêu cầu: Lập bảng ít nhất ba tình huống: host gọi DB qua localhost:5433, app trong Compose dùng postgres:5432, app trong Compose dùng localhost:5433. Với mỗi tình huống ghi dự đoán, config nguồn và kết quả thật nếu đã chạy Docker. Phân tích thêm tình huống giả định proxy trả HTTP 504 ở Q04; chưa chạy container thì ghi phân tích cấu hình, không tự điền output. Không đổi DB_URL hoặc bật/tắt dịch vụ khi chưa chốt.
+Phạm vi file/DB đã được đồng ý:
+Đường dẫn code/SQL/test hoặc diff:
+Đặc tả đã chốt / phiên bản biến thể (nếu có):
+Expected — dự đoán trước khi chạy:
+
+Lệnh và thư mục chạy:
+
+Actual — output thực tế hoặc lý do chưa chạy:
+
+Giải thích cơ chế/quyết định:
+Hỗ trợ đã dùng, phần do AI viết nếu có:
+Ai đã chạy/kiểm và phần chưa xác minh:
+
+CUỐI BUỔI
+Một câu nhớ do tôi tự nói, kèm điều kiện:
+Lỗi tôi đã gặp hoặc điều còn nhầm:
+Điều muốn AI kiểm thêm:
+Câu/bài đang dở, bước tiếp:
