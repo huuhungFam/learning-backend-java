@@ -8,8 +8,8 @@
 | S01-L07 | Maven Wrapper/JUnit ở ví dụ tối thiểu | [Ví dụ test](examples/java-basics/README.md) có ba test pass, quan sát được test đỏ trong bản sao lab. |
 | S04 | PostgreSQL local, SQL client, database giả riêng | Kết nối đúng đích, SELECT và dựng lại fixture. Chưa cần Docker. |
 | S05/S06 | JDBC driver, Spring toolchain, browser/Postman | Phân biệt kết nối DB với request API; một query/endpoint nhỏ chạy được. |
-| S07–S12 | DB test riêng + migration/fixture | Test không ghi vào DB học tay; chạy lại ổn định. |
-| S08/S09 | Node/npm, static dev server, sau đó Angular CLI | Không dùng file:// cho module/fetch; bộ phiên bản theo STACK_VERSIONS. |
+| S07 và các bài nối DB ở S10–S12 | DB test riêng + migration/fixture | Test không ghi vào DB học tay; chạy lại ổn định. |
+| S08/S09 | S08 dùng máy chủ tĩnh. Tới S09 chuẩn bị Node/npm, sau đó Angular CLI. | Không dùng file:// cho module/fetch; bộ phiên bản theo STACK_VERSIONS. |
 | S10/S11 | API và dev proxy `/api` | HTTP thường chạy trước auth; quan sát cookie/token ở đúng origin. |
 | S13 | Docker runtime/Compose rồi Testcontainers | Kiểm điều kiện máy, container/volume thuộc lab riêng; DB ready thật, không chỉ process start. |
 | B/C | MySQL/Redis/Keycloak/broker theo cụm | Chỉ mở thành phần đang học, phiên bản/port/dữ liệu riêng và cách dừng/reset. |
@@ -22,7 +22,7 @@ Tuyến đầu là Windows + PowerShell + Java 21, PostgreSQL local khi đến S
 
 Đây là thao tác cho buổi thực hành tương lai, không phải xác nhận công cụ đã cài trên máy người học. Nếu máy đã có bản tương thích thì kiểm và dùng tiếp.
 
-1. **S00 — JDK/editor:** lấy JDK21 từ [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=21) hoặc nhà cung cấp JDK được chọn. Với Windows chọn installer đúng kiến trúc máy, bật tùy chọn PATH nếu cần. Mở terminal mới, chạy java/javac -version. JDK có compiler; chỉ JRE có thể chưa đủ. Chọn một IDE/editor, tạo file UTF-8, không cần cài nhiều IDE.
+1. **S00 — JDK/editor:** lấy JDK 21 từ [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=21) hoặc nhà cung cấp JDK được chọn. Với Windows chọn installer đúng kiến trúc máy, bật tùy chọn PATH nếu cần. Mở terminal mới, chạy java/javac -version. JDK có compiler; chỉ JRE có thể chưa đủ. Chọn một IDE/editor, tạo file UTF-8, không cần cài nhiều IDE.
 2. **S01-L07 — Maven/JUnit:** dùng Wrapper đã có ở [java-basics](examples/java-basics/README.md); copy mẫu sang lab khi thử sửa. Chạy từ thư mục có pom.xml. Không cần cài Maven global. Lần đầu cần mạng tải distribution/dependency; đợi tải hoàn tất, đọc lỗi đầu nếu mạng/proxy chặn.
 3. **S04 — PostgreSQL local:** dùng [bộ cài Windows chính thức được PostgreSQL dẫn tới](https://www.postgresql.org/download/windows/). Cài server/client; ghi port thật và giữ credential quản trị ngoài bài làm. Qua pgAdmin tạo login lab và database vnpt_fs_lab_dev/vnpt_fs_lab_test do login đó sở hữu, chỉ dữ liệu giả. Không đổi/xóa DB có sẵn. Nếu login lab chưa có quyền CREATE DATABASE, tạo DB mới bằng tài khoản quản trị cho đúng đích, không cấp superuser chỉ để chạy bài. Kiểm SELECT current_database(), current_user; theo [S04](../walkthroughs/S04.md).
 4. **S08/S09 — Node/npm:** lấy dòng tương thích từ [Node downloads](https://nodejs.org/en/download), mở terminal mới, kiểm node --version/npm.cmd --version và STACK_VERSIONS. TS/Angular CLI cài local qua lệnh pinned trong [S09](../walkthroughs/S09.md), không cần đổi PowerShell execution policy toàn máy; dùng npm.cmd/npx.cmd trên Windows. Static server S08 có thể dùng Python/editor đã có, không yêu cầu Node trước bài web.

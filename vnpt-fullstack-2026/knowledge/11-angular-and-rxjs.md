@@ -51,7 +51,7 @@ Observable biểu diễn chuỗi thông báo theo thời gian. HTTP Observable t
 
 Trước HTTP, có thể hiểu một pipeline nhỏ: `of(1, 2, 3).pipe(map(n => n * 2)).subscribe(value => console.log(value))` phát lần lượt 2, 4, 6 rồi complete; cần import of/map từ RxJS trong project đã có dependency. Mỗi lần phát đi qua map riêng, không phải toàn bộ array được nhân một lần. Đây là bước đệm trước luồng tìm kiếm từ sự kiện thực.
 
-Ví dụ tìm kiếm: input → debounce → đổi query → switchMap GET → state dữ liệu/lỗi. Chọn vị trí catchError để một lần lỗi không làm luồng tìm kiếm chết vĩnh viễn. Những operator chưa dùng không cần học thuộc theo danh sách.
+Khi tìm kiếm, nếu debounce đứng trước switchMap, kết quả cũ vẫn có thể đến trong thời gian chờ. [Thử hai truy vấn](../walkthroughs/S10.md#part-3) để thấy thời điểm đổi nguồn. Chọn vị trí catchError để một lần lỗi không làm luồng tìm kiếm chết vĩnh viễn. Những operator chưa dùng không cần học thuộc theo danh sách.
 
 <a id="signals-http"></a>
 ## Signals, HTTP và interceptor
@@ -68,12 +68,9 @@ Material cung cấp component UI; bạn vẫn phải đặt label, cấu trúc t
 TestBed tạo môi trường Angular để kiểm component/service. HttpTestingController giả lập request/response, nên có thể kiểm loading/error mà không mở server thật. Test đó không chứng minh CORS/cookie/proxy của browser thật; phần tích hợp/E2E có bằng chứng riêng.
 
 Nguồn tra: [Angular guides](https://angular.dev/overview), [Reactive Forms](https://angular.dev/guide/forms/reactive-forms), [RxJS operators](https://rxjs.dev/guide/operators). Chọn bài trong catalog, không đọc toàn chương một buổi.
-<!-- beginner-expansion-1.1 -->
 
-## Ghép component vào ứng dụng trước khi mở rộng
+## Khi component chưa xuất hiện
 
-Component có class, template và metadata. Viết file mới chưa làm nó xuất hiện: component cha phải import standalone child và đặt selector trong template. main.ts bootstrap root, router-outlet chọn view theo URL. Method xử lý click đổi signal; template đọc signal bằng lời gọi count().
+Lần từ `main.ts` tới component gốc. Với component con, kiểm tra cha đã import và đặt đúng selector trong template. Với trang theo URL, kiểm tra cấu hình route và `router-outlet`. Nếu nút hiện nhưng số không đổi, xem template có đọc signal bằng `count()` không.
 
-Service root có lifetime dùng chung nên phù hợp hành vi/data chia sẻ, không mặc định giữ selection riêng của mọi trang. computed mô tả state suy ra từ một nguồn. HTTP Observable cần nhìn next/error/complete và ai quản subscription; không coi hai subscribe luôn chia cùng request.
-
-[Walkthrough S09](../walkthroughs/S09.md) có tạo workspace/đặt file/chạy component; [S10](../walkthroughs/S10.md) có form, proxy, HTTP client, test và latest-query pipeline.
+[Walkthrough S09](../walkthroughs/S09.md) · [S10](../walkthroughs/S10.md)

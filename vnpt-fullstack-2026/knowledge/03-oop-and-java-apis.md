@@ -5,7 +5,7 @@
 
 Class là định nghĩa; object là một lần tạo theo định nghĩa đó. Constructor thiết lập trạng thái ban đầu. Field private giúp các đoạn code khác không thay đổi dữ liệu bỏ qua quy tắc.
 
-Một số kiểu sẽ xuất hiện trong ví dụ sau: `long` là số nguyên có miền lớn hơn int; `Long`/`Integer` là kiểu object bọc long/int, có thể nhận null và dùng trong generic như List<Integer> (không viết List<int>). Tự chuyển từ wrapper null sang primitive có thể ném NullPointerException. `var name = expression` chỉ nhờ compiler suy kiểu từ biểu thức khởi tạo, không là kiểu động như JavaScript; kiểu đã suy không tự đổi sau đó. Chưa cần dùng var khi đang luyện phân biệt kiểu, có thể viết kiểu tường minh.
+Một số kiểu sẽ xuất hiện trong ví dụ sau: `long` là số nguyên có miền lớn hơn int; `Long`/`Integer` là kiểu object bọc long/int, có thể nhận null và dùng trong generic như `List<Integer>` (không viết `List<int>`). Tự chuyển từ wrapper null sang primitive có thể ném NullPointerException. `var name = expression` chỉ nhờ compiler suy kiểu từ biểu thức khởi tạo, không là kiểu động như JavaScript; kiểu đã suy không tự đổi sau đó. Chưa cần dùng var khi đang luyện phân biệt kiểu, có thể viết kiểu tường minh.
 
 Trong ví dụ dưới, `throw new IllegalArgumentException(...)` báo input không hợp lệ và dừng luồng hiện tại, không trả một Counter có giá trị âm. Đây là giới thiệu tối thiểu để đọc constructor; chưa yêu cầu tự biết catch. [Walkthrough S02](../walkthroughs/S02.md) giải thích từng phần trước khi bài S02-L08 học xử lý exception đầy đủ.
 
@@ -31,6 +31,27 @@ Hai `new Counter(0)` là hai object khác nhau. Nếu `Counter b = a;`, b và a 
 Interface mô tả khả năng, ví dụ `Notifier.send(message)`. Một service nhận Notifier qua constructor để không tự gắn chặt với cách gửi cụ thể. Đây là composition: object dùng một object khác. Nó giúp test service bằng một implementation ghi nhận thông điệp mà không gửi email thật.
 
 Inheritance dùng cho quan hệ “là một loại” có hành vi thay thế hợp lệ. Đừng kế thừa chỉ để tránh chép hai dòng. Overriding thay implementation cùng hợp đồng; overloading là nhiều hàm cùng tên nhưng khác danh sách tham số. Abstract class có thể chứa trạng thái/hành vi chung, interface tập trung vào hợp đồng. Học qua một ví dụ nhỏ trước khi dùng nhiều tầng trừu tượng.
+
+<a id="transitions"></a>
+## Trạng thái và hành động
+
+`enum` liệt kê những giá trị hợp lệ. Phương thức quyết định khi nào được đổi giá trị. Ví dụ trong file `Lamp.java`:
+
+```java
+class Lamp {
+    enum State { OFF, ON }
+    private State state = State.OFF;
+
+    boolean turnOn() {
+        if (state != State.OFF) return false;
+        state = State.ON;
+        return true;
+    }
+    State state() { return state; }
+}
+```
+
+Với cùng một đèn, lần bật đầu trả `true`, lần hai trả `false` và trạng thái vẫn là ON. Vẽ từng dòng theo thứ tự “trước → hành động → kết quả → sau”. Nếu thao tác có thể ném lỗi, kiểm tra cả trạng thái sau khi bị từ chối.
 
 <a id="equality"></a>
 ## Nội dung bằng nhau và object giống nhau
@@ -82,12 +103,9 @@ try (var reader = Files.newBufferedReader(Path.of("titles.txt"), StandardCharset
 File có hai dòng `  Java  ` và `SQL` sẽ in hai dòng `Java`, `SQL`. Nếu không đọc được file, thông báo lỗi không được diễn giải thành “danh sách không có title”. Reader tự đóng khi rời try, không cần chờ garbage collection.
 
 Nguồn tra: [Java OOP](https://dev.java/learn/oop/), [Collections](https://dev.java/learn/api/collections-framework/). Bài luyện không yêu cầu thuộc toàn bộ API; hãy chọn một thao tác và chứng minh bằng ví dụ.
-<!-- beginner-expansion-1.1 -->
 
-## Nhìn object thay vì chỉ nhớ tên từ khóa
+## Kiểm tra hai biến có dùng chung dữ liệu
 
-Hai biến a, b trỏ cùng Wallet thì thay credits qua b cũng nhìn thấy qua a; object c tạo bằng new khác vẫn giữ state riêng. Vẽ mũi tên biến→object trước khi chạy thường giúp hiểu hơn nói “Java truyền tham chiếu”. Java truyền giá trị của reference; gán lại biến tham số không thay biến caller.
+Vẽ `a → Wallet ← b` và `c → Wallet khác`. Nếu gọi `b.add(2)`, cả a và b đều thấy số dư mới. Nếu gán lại b sang ví khác, a vẫn chỉ đến ví ban đầu. Thử dự đoán trước khi chạy.
 
-Constructor cần giữ trạng thái đầu hợp lệ. `throw new IllegalArgumentException` là tín hiệu dừng vì input sai; S02-L01 có giải thích tối thiểu, S02-L08 mới yêu cầu caller catch/đóng tài nguyên. Bạn không bị yêu cầu tự suy ra exception trước khi được giới thiệu. Enum giới hạn tên trạng thái; method vẫn phải kiểm chuyển trạng thái hợp lệ.
-
-[Walkthrough S02](../walkthroughs/S02.md) có Wallet, DI/interface và StringReader; [S03](../walkthroughs/S03.md) có collection, decimal, time và file với import/cách chạy.
+[Walkthrough S02](../walkthroughs/S02.md) · [S03](../walkthroughs/S03.md)

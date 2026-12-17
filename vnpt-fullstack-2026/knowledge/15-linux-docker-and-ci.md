@@ -40,12 +40,9 @@ Backup chỉ có giá trị khi restore đã được thử. Dùng dữ liệu g
 Metric như latency/error rate/pool wait bổ sung cho log. Đo trước/sau cùng điều kiện, không dựng Grafana chỉ để có screenshot. Quan sát nhiều dịch vụ và tracing sâu là tầng B/C.
 
 Tự kiểm tra: app container báo không nối được `localhost:5432`; hãy vẽ host/network và xác định localhost thuộc process nào. Nguồn: [Docker getting started](https://docs.docker.com/get-started/), [GitHub Actions](https://docs.github.com/en/actions), [Nginx guide](https://nginx.org/en/docs/beginners_guide.html).
-<!-- beginner-expansion-1.1 -->
 
-## Tái lập cần cả dấu hiệu thành công và cách dừng
+## Kiểm tra trước khi bàn giao
 
-Image là khuôn chạy, container là instance, volume giữ dữ liệu theo lifecycle riêng. Container started nhưng DB đang init chưa là ready; kiểm kết nối SQL phục vụ thật. Trong Compose, API gọi DB qua service name/internal port, browser gọi published port của proxy. Localhost của container không là host.
+Thử làm theo hướng dẫn trên thư mục sạch. Ghi phiên bản, thư mục chạy, cấu hình mẫu, lệnh khởi động và cách dừng. Kiểm tra một câu SQL sau khi DB sẵn sàng, một request qua proxy và dữ liệu sau khi phục hồi sang DB mới. Đánh dấu riêng bước nào mới đọc cấu hình và bước nào đã chạy.
 
-Runbook ghi tool/version, cwd, config giả, build/run/stop, port và backup/restore. YAML đã viết chưa là CI đã chạy. Backup file được tạo chưa chứng minh restore usable:cần kiểm row/schema/constraint trên database mới, không ghi đè nguồn.
-
-[Walkthrough S13](../walkthroughs/S13.md) có commands, Dockerfile/Compose/Nginx, Testcontainers và pg_dump/pg_restore; các phần runtime đã/chưa kiểm được báo riêng.
+[Walkthrough S13](../walkthroughs/S13.md)

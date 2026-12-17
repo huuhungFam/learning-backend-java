@@ -27,6 +27,14 @@ Chạy chỉ trong database lab mới đã thống nhất. CREATE tạo cấu tr
 
 NULL biểu diễn không có giá trị, không bằng chuỗi rỗng hay số 0. So sánh `column = NULL` không làm điều bạn mong đợi; dùng `IS NULL`. SQL có giá trị logic unknown: WHERE chỉ giữ điều kiện true. Ví dụ `assignee_id <> 7` không tự lấy cả row chưa có assignee; cần xét NULL theo đúng yêu cầu.
 
+Ví dụ trên dữ liệu hai sách ban đầu, câu sau chỉ trả Java notes với 12 trang. `DESC` là giảm dần, `ASC` là tăng dần. Nếu hai sách bằng số trang thì so ID.
+
+```sql
+SELECT title, pages FROM reading_items
+WHERE pages >= 10
+ORDER BY pages DESC, id ASC;
+```
+
 COUNT(*) đếm row; COUNT(column) bỏ row có NULL ở cột đó. Khi thống kê “người chưa có phiếu”, khác biệt này rất quan trọng.
 
 <a id="constraints"></a>
@@ -74,12 +82,9 @@ Index giống một cấu trúc tra cứu bổ sung, giúp một số kiểu tì
 EXPLAIN cho kế hoạch ước tính; EXPLAIN ANALYZE thực thi query và đo. Với query có tác dụng ghi, phải hiểu nó thực sự thay đổi dữ liệu trước khi dùng ANALYZE. So sánh trên cùng dữ liệu, cùng điều kiện và nhiều lần chạy, không chỉ nhìn một con số đẹp.
 
 Tự kiểm tra: vì sao một FK và một test ứng dụng cần tồn tại cùng nhau? Nguồn: [PostgreSQL tutorial](https://www.postgresql.org/docs/19/tutorial.html), [transaction isolation](https://www.postgresql.org/docs/19/transaction-iso.html).
-<!-- beginner-expansion-1.1 -->
 
-## Đừng để fixture tự thay đổi ý nghĩa bài
+## Chọn dữ liệu giúp phát hiện lỗi
 
-Fixture là bộ dữ liệu cố định để so kết quả. Nếu bài JOIN yêu cầu có người chưa có phiếu, thiếu row đó thì query INNER JOIN sai vẫn có thể xanh. Nếu thêm history một-nhiều mà COUNT ticket tăng gấp đôi, xác định cấp row của JOIN trước khi thêm DISTINCT.
+Trong bài JOIN, luôn thử một người chưa có phiếu. Thiếu người đó thì INNER JOIN có thể cho kết quả trông đúng. Nếu một phiếu có ba dòng lịch sử, sau khi nối có thể xuất hiện ba dòng cho một phiếu. Xác định đang đếm phiếu hay sự kiện trước khi viết COUNT.
 
-Mỗi bài dùng schema lab riêng để dữ liệu cũ không làm expected thay đổi. Bài booking công bố rõ fields, FK, code unique, seats dương, status và báo cáo CONFIRMED. Không tự suy bài đó có kiểm lịch trùng hoặc tổng sức chứa; đây là quy tắc khác cần transaction/design riêng.
-
-[Walkthrough S04](../walkthroughs/S04.md) chỉ cách kết nối, kiểm DB/schema, seed, JOIN và hai cửa sổ commit/rollback, cùng dữ liệu10k row cho EXPLAIN.
+[Walkthrough S04](../walkthroughs/S04.md)

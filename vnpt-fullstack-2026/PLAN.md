@@ -4,11 +4,11 @@
 > Trạng thái: đã bổ sung bài cụ thể, walkthrough và kiểm nhất quán. Source dự án Tickets và bài làm cá nhân vẫn là thực hành tương lai. Kiểm chứng kỹ thuật không thay việc quan sát học thực tế của người mới.
 > Nhánh dành cho bộ mới: `vnpt-fullstack-2026`. Số 2026 là tên bộ tài liệu, không phải hạn hoàn thành.
 
-**Rà cuối để học/xuất bản:** [quyết định và các sửa thêm](_support/verification/BEGINNER_READINESS.md). Chốt bắt đầu từ S00 với setup/ví dụ/đề/recall theo chặng; người học đã yêu cầu commit/push lên GitHub sau khi rà đạt. Quyền này áp dụng đợt xuất bản tài liệu hiện tại, giữ nguyên bài làm và nguồn tham chiếu.
+**Cách dùng** · Mở [hướng dẫn học](STUDY_GUIDE.md) để bắt đầu. Dùng [mục lục](CATALOG.md) để tra bài. Kế hoạch này lưu lý do chọn công nghệ, phạm vi và các quyết định trước đây.
 
-**Cập nhật nội dung 1.1:** sau tự đánh giá đã mở rộng20 chương, thêm17 walkthrough và viết lại115 đề có fixture/steps/expected/recall riêng, 345 mức gợi ý. Đã làm rõ PATCH/null/no-op/Page/history, scope404/409 và mức H ngày giờ/file. [Bảng đối chiếu sửa đổi](_support/verification/REVISION_REVIEW.md) ghi từng điểm và bằng chứng mới. Bản1.0 đủ khung nhưng còn thiếu hướng dẫn cho người mới; không dùng nhãn đã chốt để suy ra khả năng tự học xuyên suốt đã được kiểm nghiệm.
+**Lần rà soát tự học** · Giữ 17 chặng, 115 bài và 345 gợi ý. Rút gọn phần hướng dẫn lặp, bổ sung [các bước tích hợp Tickets](project/MILESTONES.md#tich-hop) và tách [ba lựa chọn của S14](ROADMAP.md#chon). Các mục ở phần nhật ký phản ánh thời điểm lập kế hoạch.
 
-Đợt dọn nhánh sau xuất bản: chỉ giữ bộ học mới và hai project tham chiếu; [biên bản](_support/verification/BRANCH_CLEANUP.md) ghi snapshot lưu trữ và kiểm toàn vẹn.
+Lịch sử · [Bản 1.1](_support/verification/REVISION_REVIEW.md) · [Kiểm chứng trước xuất bản](_support/verification/BEGINNER_READINESS.md) · [Dọn nhánh](_support/verification/BRANCH_CLEANUP.md).
 
 ## 1. Yêu cầu đã chốt và phạm vi của bản kế hoạch
 
@@ -31,7 +31,7 @@ Nhánh Git vẫn chia sẻ lịch sử và các file sẵn có của repository.
 | Tầng | Phạm vi | Ý nghĩa hoàn thành |
 | --- | --- | --- |
 | A — Nền Fullstack | Phần nền của S00–S13, các mốc sản phẩm A–G | Tự xây, giải thích, kiểm thử và chạy lại được ứng dụng Java/Spring/PostgreSQL/Angular có bảo mật cơ bản. Chuyên đề nâng sâu được ghi riêng không chặn mốc này. |
-| B — Củng cố stack | S14: MySQL, hiệu năng/Redis; S15: JWT/OAuth2/OIDC/Keycloak; các cụm nâng sâu của S12/S13 | Là phần học tiếp được đề xuất để bao quát stack mục tiêu. Có thể hoàn thành từng cụm, không phải điều kiện công nhận tầng A. |
+| B — Củng cố stack | S14: MySQL, hiệu năng/Redis; S15: JWT/OAuth2/OIDC/Keycloak; S12-L06 và S12-L07 | Là phần học tiếp được đề xuất để bao quát stack mục tiêu. Có thể hoàn thành từng cụm, không phải điều kiện công nhận tầng A. |
 | C — Chuyên đề chọn theo hướng | Oracle/PLSQL, Java web cũ, messaging/hệ phân tán/cloud/Kubernetes ở S16 và chuyên đề liên quan | Chọn theo nhu cầu hoặc sở thích sau nền tảng; không bắt học sâu mọi công nghệ để kết thúc chương trình chính. |
 
 Tầng A là cột mốc năng lực của bộ học, không tương đương chức danh hay cam kết tuyển dụng. “Học đầy đủ stack đề xuất” gồm A và các cụm B đã nêu; tầng C có thể bổ sung dần. Không có hạn hoàn thành cho bất kỳ tầng nào.
@@ -579,7 +579,7 @@ Sau khi hiểu ví dụ này mới giới thiệu API JDBC hoặc `@Transactiona
 
 Đây là mẫu văn phong cho giáo trình, chưa phải một bài học hoàn chỉnh hay lời xác nhận đã chạy lab.
 
-## 9. Cấu trúc bộ tài liệu dự kiến
+## 9. Cấu trúc bộ tài liệu
 
 Cấu trúc chính dưới đây đã được triển khai. Xem README/CATALOG để mở nội dung thật; ví dụ tác giả và công cụ có mục riêng, không trộn với đáp án người học.
 

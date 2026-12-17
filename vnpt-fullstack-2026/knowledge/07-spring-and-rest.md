@@ -61,12 +61,9 @@ OpenAPI mô tả shape, status, quyền và ví dụ; không chứng minh server
 Log cần đủ để nối một request với lỗi, nhưng không ghi token/mật khẩu. Correlation ID hỗ trợ lần theo luồng; không để client tự điều khiển nội dung log tùy ý mà không kiểm soát.
 
 Tự kiểm tra: thêm một quy tắc mới cần sửa DTO, service, constraint hay nhiều chỗ? Giải thích từng trách nhiệm. Nguồn: [Spring Boot reference](https://docs.spring.io/spring-boot/4.2/reference/index.html), [Spring error responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html).
-<!-- beginner-expansion-1.1 -->
 
-## Một endpoint chạy được cần những phần nào?
+## Kiểm tra một endpoint
 
-Annotation controller rời chưa là ứng dụng. Cần pom dependency phù hợp, application main, package scan đúng, config port và process đã khởi động. GET200 với JSON chứng minh mapping đó chạy; không chứng minh DB hoặc auth khi chưa thêm chúng. Nếu404, kiểm path/method/scan trước khi sửa datasource.
+Nếu GET /api/example trả 200 nhưng GET /api/hello trả 404, ứng dụng đã chạy. So đường dẫn và vị trí lớp controller với package của lớp khởi động. Nếu chỉ POST vào đường dẫn GET trả 405, kiểm tra phương thức HTTP. Chưa có lý do để đổi cấu hình database.
 
-DTO là allowlist hợp đồng. title cần normalize trước kiểm; description thiếu/null/rỗng có ý nghĩa riêng. Advice chuyển lỗi service thành response, không gom mọi exception thành200. Pagination cần dữ liệu và thứ tự cố định để kiểm trang biên.
-
-[Walkthrough S06](../walkthroughs/S06.md) có toàn bộ project tối thiểu và request PowerShell; bài S06-L08 đã có endpoint archive/restore notes cụ thể, không chờ AI tự nghĩ yêu cầu.
+[Walkthrough S06](../walkthroughs/S06.md)

@@ -44,17 +44,18 @@ PATH là danh sách nơi shell tìm chương trình như `java`. `java -version`
 <a id="git"></a>
 ## Lưu thay đổi có kiểm soát
 
-Git theo dõi thay đổi văn bản. `git status` cho biết file nào đổi; `git diff` cho thấy khác biệt đã có trong working tree. Với file chưa được Git theo dõi, cần mở nội dung file để xem; `git diff` thông thường không tự hiển thị toàn bộ file mới.
+Git theo dõi thay đổi văn bản. `git status` cho biết file nào đổi; `git diff` cho thấy thay đổi chưa đưa vào vùng chờ commit. Dùng `git diff --cached` để xem phần đã đưa vào vùng chờ. Với file chưa được Git theo dõi, cần mở nội dung file để xem; `git diff` thông thường không tự hiển thị toàn bộ file mới.
 
 Commit là một mốc lịch sử, không phải nút chạy chương trình. Branch là một tuyến phát triển từ lịch sử chung, không tự sao chép tất cả file thành thư mục khác. Học đọc diff trước khi học merge/rebase. Khi đến bài thực hành Git, dùng repository hoặc phạm vi đã thống nhất; học một bài không tự cho phép commit/push repository này.
 
 Tự kiểm tra: giải thích được mình đang sửa file nào, chạy từ đâu và output thuộc lần chạy nào. Nguồn tra thêm: [Dev.java — first steps](https://dev.java/learn/getting-started/), [Git book](https://git-scm.com/book/en/v2).
-<!-- beginner-expansion-1.1 -->
 
-## Ví dụ chẩn đoán theo từng lớp
+## Chẩn đoán theo dấu hiệu
 
-Bạn gõ `javac Hello.java` và thấy file not found. Trước tiên dùng Get-Location để biết terminal ở đâu, Get-ChildItem để xem file. Nếu file là Hello.java.txt, sửa phần mở rộng trong editor/File Explorer. Nếu terminal ở cha, đổi cwd hoặc ghi đường dẫn đúng. Không cần sửa vòng lặp trong main vì compiler còn chưa đọc được source.
+| Dấu hiệu | Kiểm tra trước |
+| --- | --- |
+| Không tìm thấy lệnh javac | Mở terminal mới, chạy `javac -version` và kiểm tra JDK, PATH. |
+| file not found | Dùng `Get-Location` rồi `Get-ChildItem`. Chú ý phần mở rộng bị ẩn như Hello.java.txt. |
+| Vẫn thấy thông điệp cũ | Kiểm tra đã lưu đúng file và lần biên dịch mới nhất có thành công không. |
 
-Nếu javac không được nhận diện, kiểm JDK/PATH rồi mở terminal mới. Nếu compile thành công nhưng chạy sai thông điệp, kiểm đã lưu và compile lại chưa. Ghi mỗi lần một input, lệnh, actual result; việc đó giúp thu nhỏ lỗi nhanh hơn đổi nhiều cài đặt cùng lúc.
-
-[Walkthrough S00](../walkthroughs/S00.md) có một file Java hoàn chỉnh, cây đường dẫn và hai cách nhìn thay đổi. Các từ source/compiler/JVM được giải nghĩa tại lúc dùng.
+[Walkthrough S00](../walkthroughs/S00.md)

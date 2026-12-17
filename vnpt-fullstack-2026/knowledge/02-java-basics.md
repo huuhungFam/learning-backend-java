@@ -30,7 +30,7 @@ Chỉ một nhánh được chạy. Với remaining bằng 0, kết quả là `F
 int sum = 0;
 for (int value : new int[]{2, -1, 3}) {
     if (value > 0) {
-        sum += value;
+        sum += value; // tương đương sum = sum + value với hai biến int ở đây
     }
 }
 System.out.println(sum);
@@ -60,7 +60,7 @@ Một bài toán dài nên chia thành đọc dữ liệu, xử lý và hiển t
 <a id="arrays-strings"></a>
 ## Array và String
 
-Array có độ dài cố định; `items.length` là số phần tử, không phải chỉ số cuối. String là văn bản bất biến: `trim()` trả chuỗi mới, không sửa chuỗi cũ. So sánh nội dung bằng `equals`, không dựa vào `==` của reference. Nếu chưa chắc giá trị có null, `"OPEN".equals(status)` tránh gọi phương thức trên null.
+Array có độ dài cố định; `items.length` là số phần tử, không phải chỉ số cuối. String là văn bản bất biến. [trim()](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#trim()) trả về kết quả đã loại ký tự từ U+0000 đến U+0020 ở hai đầu. Nếu không cần cắt, Java có thể trả lại chính chuỗi ban đầu. So sánh nội dung bằng `equals`, không dựa vào `==` của reference. Nếu chưa chắc giá trị có null, `"OPEN".equals(status)` tránh gọi phương thức trên null.
 
 Ví dụ tiêu đề `"  Printer  "` sau trim là `"Printer"`. Quy tắc “không được rỗng” nên áp sau trim. Độ dài ký tự hiển thị và UTF-16 code unit có khác biệt; bài nhập môn chỉ dùng dữ liệu đơn giản, phần Unicode đọc sau.
 
@@ -71,13 +71,20 @@ Test thiết lập input, gọi hàm, so sánh kết quả thật với mong đ�
 
 [Project ví dụ tối thiểu](../_support/examples/java-basics/README.md) có hàm và ba test để quan sát cách chạy. Đây là ví dụ đã giải; bài luyện và recall vẫn cần phần tự làm riêng.
 
+Khi kiểm tra chẵn lẻ, `n % 2` là phần dư khi chia n cho 2. Ví dụ `6 % 2` bằng 0, `7 % 2` bằng 1.
+
 Tự kiểm tra: đổi yêu cầu từ “số dương” thành “số chẵn”, tự xác định bảng ví dụ mới. Tra cú pháp: [Java language basics](https://dev.java/learn/language-basics/), [JUnit guide](https://docs.junit.org/current/user-guide/).
-<!-- beginner-expansion-1.1 -->
 
-## Vì sao cần bảng trace trước test?
+## Đang đếm hay đang tính tổng?
 
-Với array {1, -2, 4}, một hàm đếm số dương phải cho2, không phải tổng5. Bảng i/value/count bắt đầu count0, lần lượt1, 1, 2. Nếu actual là5, kiểm xem bạn đang cộng value thay vì tăng count. Nếu mảng rỗng vẫn báo2 sau lần gọi trước, kiểm accumulator có bị đặt thành field dùng chung không.
+Với mảng `{1, -2, 4}`, đặt hai biến ban đầu bằng 0. Mỗi lượt chỉ xử lý số dương.
 
-Viết hợp đồng trước: array không null, không sửa input, trả int, trường hợp rỗng là0. Các giá trị ngoài hợp đồng chưa phải case bị chấm sai hồi tố; muốn mở rộng cần công bố quy tắc trước. Khi tách hàm, main chỉ gọi/in, không bắt hàm tính toán tự quyết định giao diện.
+| Giá trị vừa đọc | Số phần tử dương | Tổng số dương |
+| --- | --- | --- |
+| 1 | 1 | 1 |
+| -2 | 1 | 1 |
+| 4 | 2 | 5 |
 
-[Walkthrough S01](../walkthroughs/S01.md) có chương trình chạy được, bảng từng vòng và đường sang project test nhỏ; học theo đúng phần của bài hiện tại.
+Nếu cần đếm mà lại ra 5, kiểm tra bạn đang cộng 1 hay cộng chính giá trị. Gọi lại hàm với mảng rỗng để xem biến tích lũy có được khởi tạo lại không.
+
+[Walkthrough S01](../walkthroughs/S01.md)

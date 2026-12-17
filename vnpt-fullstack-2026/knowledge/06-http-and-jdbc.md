@@ -59,12 +59,14 @@ Nếu mỗi statement autocommit riêng, bước một có thể đã lưu trư�
 Pool tái sử dụng kết nối thay vì mở mới cho mọi request. Pool lớn không tự làm hệ thống nhanh; database có giới hạn và query có thời gian giữ kết nối. Trước khi tối ưu pool, đo query và thời gian chờ.
 
 Tự kiểm tra: một POST báo thành công nhưng SELECT ở kết nối khác không thấy dữ liệu; hãy liệt kê điều cần quan sát về commit/database đích thay vì đoán lỗi browser. Nguồn: [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP), [JDBC Connection](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html).
-<!-- beginner-expansion-1.1 -->
 
-## Lần theo một request không có phép nhảy
+## Định vị lỗi từ một lần gửi biểu mẫu
 
-Browser gửi POST JSON; controller parse thành DTO; service kiểm input/quy tắc; JDBC bind giá trị vào SQL; database commit; ứng dụng mới trả success tương ứng. JSON không đi thẳng vào bảng và cookie không thay SQL password. Mỗi ranh giới có lỗi riêng: TCP refused trước HTTP, 400 do input, SQL constraint do dữ liệu vi phạm, 404 do tài nguyên không có trong scope.
+| Dấu hiệu | Kiểm tra |
+| --- | --- |
+| TCP refused | Địa chỉ, cổng và tiến trình. Chưa có phản hồi HTTP. |
+| HTTP 400 | Định dạng, tên trường và quy tắc nhập liệu trong hợp đồng. |
+| SQL báo lỗi khóa ngoại | Giá trị tham chiếu và bản ghi cha. |
+| Có phiếu nhưng thiếu lịch sử | Hai lệnh ghi có dùng cùng kết nối và cùng giao dịch không? |
 
-PreparedStatement giữ cấu trúc SQL riêng khỏi giá trị. Dấu ? không dùng cho tên table/sort; những thứ đó cần allowlist. Một transaction local dùng cùng Connection cho mọi write; mở connection mới cho history có thể làm mất all-or-nothing.
-
-[Walkthrough S05](../walkthroughs/S05.md) có pom, imports, file path, classpath Windows và khung rollback. Đọc output connection khác để xác nhận commit, không chỉ dòng INSERT đầu.
+[Walkthrough S05](../walkthroughs/S05.md)

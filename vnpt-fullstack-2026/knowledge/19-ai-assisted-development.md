@@ -29,12 +29,11 @@ Không đưa credential, cookie, token, dữ liệu khách hàng hoặc source n
 Mỗi lần xuất handoff là một snapshot: sửa bài thì xuất lại. Gói có STATE chưa học không được hiểu là đã hoàn thành vì có nhiều file. Hướng dẫn [bàn giao](../_support/HANDOFF.md) giữ đúng phạm vi và dấu vết trợ giúp.
 
 Tự luyện: chọn một gợi ý AI nghe có lý, viết test có thể bác bỏ nó. Tiêu chí là cách bạn kiểm chứng, không phải số dòng AI sinh ra. Đọc thêm các tài liệu chính thức của công nghệ đang dùng để đối chiếu API thay vì coi lời giải thích của AI là nguồn gốc duy nhất.
-<!-- beginner-expansion-1.1 -->
 
-## Một vòng dùng AI mà vẫn giữ phần tư duy
+## Cách nhờ gợi ý mà vẫn tự giải
 
-Trước: “Với {2, -1, 3}, tôi dự đoán tổng dương5 nhưng actual4. Chỉ giúp tôi chọn biến để trace, chưa viết lại hàm.” Sau gợi ý: ghi đã mở gợi ý nào, vẽ trace, chạy lại case lỗi và case cũ. Nếu đã xem logic lời giải, làm biến thể đếm chẵn ở lượt sau để kiểm tự chọn cách giải.
+“Với mảng {2, -1, 3}, tôi dự đoán tổng số dương là 5 nhưng kết quả là 4. Hãy gợi ý biến cần theo dõi, chưa viết lại hàm.”
 
-Khi AI sinh config, dừng ở câu hỏi import/artifact/version có đúng không rồi build mẫu nhỏ. Sửa expected theo actual để test xanh sẽ che cùng một lỗi hai lần. Handoff cần file thật, contract và nguồn evidence; đường dẫn trên máy bạn không là nội dung mà AI ngoài repo đã đọc.
+Ghi giá trị sau mỗi vòng để tìm lần đầu kết quả lệch. Sửa nguyên nhân, chạy lại cả trường hợp lỗi và trường hợp đã đúng. Nếu đã xem lời giải, sau khi nghỉ hãy đổi yêu cầu thành đếm số chẵn.
 
-[Walkthrough S16](../walkthroughs/S16.md) có bug-report/decision practice; [cách học](../STUDY_GUIDE.md) giải thích H/T và ba mức gợi ý để trợ giúp không trở thành áp lực.
+[Cách học và mức hỗ trợ](../STUDY_GUIDE.md#dich) · [Bàn giao bài làm](../_support/HANDOFF.md)

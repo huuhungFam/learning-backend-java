@@ -31,12 +31,10 @@ Nhìn cloud qua compute, storage, network, IAM và chi phí. Một VM cần patc
 Kubernetes điều phối workload, rollout, service và config; Helm đóng gói cấu hình triển khai. Chúng không làm code tự an toàn hoặc dữ liệu tự có backup. Học bằng local/sandbox đã thống nhất trước, không tạo tài nguyên trả phí hoặc public endpoint chỉ để hoàn thành một bài đọc.
 
 Tự kiểm tra: worker nhận cùng message hai lần; bạn muốn điều gì ở trạng thái dữ liệu cuối? Nguồn: [RabbitMQ work queues](https://www.rabbitmq.com/tutorials/tutorial-two-java), [Kafka introduction](https://kafka.apache.org/intro), [Kubernetes concepts](https://kubernetes.io/docs/concepts/).
-<!-- beginner-expansion-1.1 -->
 
-## Cache và message đều cần nghĩ về lỗi
+## Dự đoán lỗi theo thứ tự sự kiện
 
-Cache miss đọc DB rồi set TTL; write commit rồi evict vẫn có thể gặp reader set dữ liệu cũ muộn. TTL giới hạn thời gian sống, không tự chứng minh luôn mới. Key phải chứa scope/representation phù hợp, user2 không được dùng hit của user1 để bỏ quyền.
+- **Cache** · A đọc dữ liệu cũ. B cập nhật DB rồi xóa cache. A ghi giá trị cũ trở lại cache. TTL chỉ giới hạn thời gian tồn tại của bản cũ.
+- **Hàng đợi** · Consumer xử lý xong nhưng dừng trước khi xác nhận. Khi nhận lại cùng sự kiện, làm sao tránh cộng điểm hai lần? Với email bên ngoài, cần kiểm tra riêng cơ chế chống gửi trùng.
 
-Broker giao lại event sau consumer crash có thể tạo duplicate effect. Outbox giữ ý định gửi cùng transaction DB, relay vẫn có thể publish trùng. Với effect ngoài DB như email, cần policy/idempotency tương ứng, không tuyên bố UNIQUE marker tự giải quyết tất cả.
-
-[Walkthrough S14](../walkthroughs/S14.md) có Redis/TTL/cache-aside; [S16](../walkthroughs/S16.md) có lịch crash, outbox và cách chọn đúng một chuyên đề cloud/broker thay cài mọi thứ.
+[Walkthrough S14](../walkthroughs/S14.md) · [S16](../walkthroughs/S16.md)

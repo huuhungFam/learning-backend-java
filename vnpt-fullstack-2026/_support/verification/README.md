@@ -1,10 +1,19 @@
 # Bằng chứng kiểm chứng của người soạn
 
-Trạng thái cây thư mục hiện hành: [biên bản dọn nhánh](BRANCH_CLEANUP.md). Các báo cáo bảo toàn560 file trước đây ghi thời điểm trước dọn; hai project vẫn nguyên trên nhánh mới, bộ cũ giữ nguyên ở nhánh gốc.
+## Lần rà soát nội dung tự học sau khi dọn nhánh
 
-Kết luận hiện hành để bắt đầu học/xuất bản: [BEGINNER_READINESS](BEGINNER_READINESS.md), kết quả cuối [PUBLISH_CHECKS](PUBLISH_CHECKS.json). Các bản ghi phía dưới là lịch sử kiểm chứng, không phải bài làm hoặc năng lực của người học.
+Đối chiếu với `37c3602` trên nhánh vnpt-fullstack-2026. Giữ 115 bài, 345 gợi ý, 20 chương và 17 hướng dẫn theo chặng. Theo số cụm ký tự tách bởi khoảng trắng trong Markdown, phần đề ngắn hơn khoảng 43%, phần kiến thức ngắn hơn khoảng 7%. Hướng dẫn thực hành dài hơn do thêm các bước còn thiếu. Các số này đo độ dài văn bản, không đo mức hiểu của người học.
 
-Để chạy lại2 test Angular mới: thực hiện các file Color/input/output/router trong walkthrough S09 tại workspace lab, copy [walkthrough-ui.spec.ts](walkthrough-ui.spec.ts) vào `src/app/`, chạy `npm.cmd test -- --watch=false`. Các import của spec dùng đúng tên file đã hướng dẫn; đây là test của tác giả, không là bài làm của người học. Mẫu JPA hiện hành có7 test chạy bằng Wrapper trong examples/jpa-basics; báo cáo6 test ở vòng trước là mốc lịch sử.
+- Kiểm tra tự động bằng `python vnpt-fullstack-2026/_support/tools/validate_course.py --initial` từ gốc kho khi mẫu nộp còn trống. Sau khi đã làm bài, bỏ `--initial`. Đã đối chiếu điều kiện tiên quyết, liên kết nội bộ, đích học, nội dung đề, đúng thứ tự ba gợi ý và các ID trong TXT.
+- Chạy 13 ví dụ Java trong thư mục tạm, có đoạn cần thêm lớp hoặc main bao ngoài. Đã thử ví dụ kiểu Color của S09 và ví dụ RxJS Subject của S10. Kiểm các số đếm JOIN của S04-L05 trên SQLite, chưa chạy lại trên PostgreSQL trong lần rà này.
+- Kiểm checksum và phạm vi TXT trong bốn gói thử gồm S00-L01, S15-L03 và hai cách chọn ở S14-L04. Đối chiếu 115 TXT, STATE và SESSION_LOG với bản trước, cùng nội dung.
+- Chưa chạy lại toàn bộ lab tích hợp hoặc đánh giá trên người mới thực tế. Kết quả dưới đây được ghi tại thời điểm kiểm chứng từng mẫu.
+
+## Lịch sử kiểm chứng
+
+[Cây thư mục sau dọn nhánh](BRANCH_CLEANUP.md) · [Rà trước xuất bản](BEGINNER_READINESS.md) · [Kiểm tra lúc xuất bản](PUBLISH_CHECKS.json). Các báo cáo bảo toàn 560 file ghi thời điểm trước dọn nhánh.
+
+Để chạy lại 2 test Angular: thực hiện các file Color/input/output/router trong walkthrough S09 tại workspace lab, copy [walkthrough-ui.spec.ts](walkthrough-ui.spec.ts) vào `src/app/`, chạy `npm.cmd test -- --watch=false`. Các import của spec dùng đúng tên file đã hướng dẫn; đây là test của tác giả, không là bài làm của người học. Mẫu JPA hiện hành có 7 test chạy bằng Wrapper trong examples/jpa-basics; báo cáo 6 test ở vòng trước là mốc lịch sử.
 
 Ngày 17/12/2026 · Course `vnpt-fullstack-2026-v1`. Đây là fixture reading/notes nhỏ, không phải source lời giải dự án Tickets hoặc bài làm của người học. STATE/SESSION_LOG không nhận tiến độ từ các lần chạy này.
 

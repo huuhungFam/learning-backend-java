@@ -2,29 +2,39 @@
 
 ## Một lượt học
 
-Mốc gợi ý 60–90 phút có nghỉ, nhưng có thể chia ngắn hơn. Mở bài hiện tại từ STATE/catalog, đọc mục tiêu và một đoạn kiến thức. Tự dự đoán ví dụ rồi mới chạy. Làm một biến thể của bài; dừng khi có kết quả trung gian rõ nếu đã mệt.
+Mở [bài đầu](lessons/S00-L01.md) hoặc chọn bài đang học trong [mục lục](CATALOG.md). Mỗi lượt tập trung một ý. Nếu đã quen, thử giải thích và làm bài trước, chỉ tra ví dụ ở bước chưa rõ. Nếu mới học, đọc phần kiến thức được liên kết rồi chạy ví dụ trong thư mục lab riêng.
 
-Không cần đọc toàn chương, cài cả stack hoặc giải mọi câu trong một lần. Phần G/H/T nói bạn cần giải thích, thực hành có hướng dẫn hay tự làm; không phải điểm số. Các bài cổng áp dụng kiến thức cũ, không thêm một cuộc thi dài.
+| Trong đề và TXT | Việc cần làm |
+| --- | --- |
+| Q1 | Dự đoán trước khi chạy. Trả lời bằng tiếng Việt cũng được. |
+| LAB1 | Thực hành với dữ liệu của đề. Ghi file, lệnh và kết quả thật. Bài thiết kế dùng sơ đồ hoặc bảng. |
+| CHECK1 | So kết quả với yêu cầu. Nếu khác, giữ cả hai và chỉ ra bước đầu tiên khác dự đoán. |
+| RECALL1 | Sau khi nghỉ, thử tình huống mới. Được tra cú pháp, tránh nhìn lại lời giải. |
 
-Thứ tự đọc gợi ý: đề bài→đoạn kiến thức đang cần→phần tương ứng trong [walkthrough](walkthroughs/README.md)→thử ví dụ→làm đề riêng. Walkthrough dài hơn một buổi; không bắt đọc trọn mỗi lần được dẫn tới. Các bài ghi rõ fixture (dữ liệu đầu), steps (việc làm), expected (đối chiếu) và actual (kết quả thật của bạn).
+60–90 phút là gợi ý. Bạn có thể dừng ngay sau khi chạy thành công ví dụ, ghi bước tiếp theo rồi quay lại hôm khác.
 
-Ví dụ mẫu đã cho logic nên được tính là **H** khi làm theo. Nhãn T trong bài là đích sau khi tự làm đề/biến thể RECALL, không tuyên bố ngay lần copy mẫu đã đạt T. G/H nghĩa giải thích là lõi, thực hành có hướng dẫn theo lab được chọn; H/T ở tầng B là theo mẫu trước, biến thể độc lập sau. Chưa đạt T thì tiếp tục luyện đúng phần, không có deadline.
+<a id="dich"></a>
+## Đọc ký hiệu trên đề
+
+**Tầng A/B/C** cho biết phần cốt lõi, củng cố hoặc tự chọn. **Mốc A–H** cho biết dự án đang cần chức năng nào. Ví dụ S10-L06 thuộc tầng A, xây giao diện ở mốc D.
+
+| Đích | Cách tự kiểm |
+| --- | --- |
+| G | Giải thích được cơ chế bằng ví dụ của mình. |
+| H | Làm theo hướng dẫn, chỉ ra được từng bước có tác dụng gì. |
+| T | Tự chọn cách làm, kiểm kết quả và áp dụng được vào biến thể sau nghỉ. |
+| G/H | Giải thích là phần chính. Thực hành có hướng dẫn khi chọn lab đó. |
+| H/T | Làm theo mẫu trước, tự kiểm bằng biến thể của cụm đã chọn sau. |
+
+Nếu vừa xem lời giải, ghi lại phần được hỗ trợ. Bạn có thể chứng minh khả năng tự làm ở lần sau.
 
 ## Nộp phần đã làm
 
 Mỗi bài có TXT tại `answers/`. Ghi dưới đúng ID Q1/LAB1/CHECK1/RECALL1; giữ phần chưa làm trống. Với code/SQL, nêu đường dẫn vùng thực hành đã được thống nhất và đoạn liên quan. Với lệnh chạy, ghi thư mục, lệnh, phiên bản và kết quả cần thiết; che bí mật.
 
-Ví dụ cách ghi bằng chứng, không phải đáp án:
+Nếu chưa chạy, ghi “Chưa chạy vì …” và phần đã dự đoán. Có thể giữ nguyên dòng `Submission status: not submitted` trong mẫu, người chấm sẽ đọc nội dung đã điền.
 
-```text
-Execution: not run yet.
-Prediction: ...
-Reason: ...
-Help used: API lookup only.
-Next unfinished step: ...
-```
-
-Chấm một phần vẫn có ích. “Chưa nộp” khác “sai”; đọc tĩnh khác đã chạy. Bạn không cần tự sửa trạng thái “not submitted” trong header TXT để được chấm: reviewer đọc nội dung thực đã điền. Chỉ lời yêu cầu lưu checkpoint/chấm và lưu tiến độ mới cập nhật STATE/log.
+Bạn có thể tự học nhiều bài rồi nhờ chấm một lượt. Ví dụ “Chấm phần tôi đã làm ở S00 và S01, giải thích lỗi theo từng bài, giữ nguyên TXT và code.” Muốn cập nhật [tiến độ](_support/STATE.md), thêm “và lưu tiến độ”. Nếu chưa lưu, dùng ghi chú cuối TXT gần nhất để nhớ chỗ dừng.
 
 ## Mẫu trình bày một bài đã chạy
 
@@ -37,7 +47,9 @@ Prediction: Một dòng Echo ready. Tôi cần compile lại sau khi sửa sourc
 DEMO-LAB1:
 File: C:\CODING\vnpt-study-lab\java-console\EchoDemo.java
 Working folder: C:\CODING\vnpt-study-lab\java-console
-Commands: javac EchoDemo.java ; java EchoDemo
+Commands:
+  javac EchoDemo.java
+  java EchoDemo
 Actual output: Echo ready
 
 DEMO-CHECK1:
@@ -47,9 +59,7 @@ Help used: Theo khung main của walkthrough; tra cách in một dòng.
 Next unfinished step: Chưa làm biến thể sau nghỉ.
 ```
 
-Hai command trong ví dụ ghi nhận nên chạy từng dòng ở terminal; dấu `;` ở bản ghi chỉ ngăn cách hai lệnh. Dùng **ID thật** Q1/LAB1/CHECK1 trong TXT của bài đang học, giữ phần RECALL trống cho tới khi làm lượt sau. Nếu code dài, ghi file/hàm liên quan và đoạn nhỏ cần review; khi gửi AI ngoài máy, phải gửi nội dung file thật hoặc gói bàn giao. Đường dẫn đơn độc chỉ giúp AI đang có quyền đọc repo/lab.
-
-CHECK1 là phần bạn đối chiếu, không là quyền tự ghi đã hoàn thành vào STATE. Được tra API khi tự kiểm; nếu expected khác actual, giữ cả hai và mô tả khác biệt, không thay expected để test xanh.
+Chạy từng lệnh trong terminal. Khi gửi AI ngoài máy, đính kèm nội dung liên quan hoặc [gói bàn giao](_support/HANDOFF.md) và source lab cần xem. Đường dẫn trên máy bạn chỉ hữu ích nếu người chấm có quyền đọc thư mục đó.
 
 ## Dùng dữ liệu mẫu đúng ngữ cảnh
 

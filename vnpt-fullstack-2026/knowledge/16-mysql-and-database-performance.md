@@ -35,12 +35,8 @@ TTL không giải mọi vấn đề: nhiều request cùng miss có thể cùng 
 Lab chuyển DBMS có database riêng và hướng dẫn reset. Export dữ liệu không tự giữ đầy đủ mọi quyền, extension hoặc cấu hình; mô tả phạm vi backup. Restore xong cần query đối chiếu, không chỉ thấy lệnh exit 0.
 
 Tự kiểm tra: API báo “đã đổi tiêu đề” nhưng danh sách vẫn hiện cũ; tìm bằng chứng để phân biệt cache backend, state frontend và query đọc sai. Nguồn: [MySQL manual](https://dev.mysql.com/doc/refman/8.4/en/), [Redis concepts](https://redis.io/docs/latest/develop/).
-<!-- beginner-expansion-1.1 -->
 
-## Một phép port nhỏ vẫn cần kiểm hành vi
+<a id="review"></a>
+## Tổng kết cụm đã chọn
 
-PostgreSQL identity sang MySQL AUTO_INCREMENT là khác biệt dễ nhìn. Collation/equality, timestamp, isolation, SQLSTATE và SQL dialect có thể khó thấy hơn. Giữ dataset/case giống nhau, viết khác biệt trước khi sửa expected. Driver mới chỉ đổi cách kết nối, chưa đổi schema/query đúng.
-
-Hiệu năng cần câu hỏi cụ thể, baseline và result đúng. Hai mươi lần local lookup không chứng minh capacity production; cache, warmup, network và row count có thể làm số đo khác. Nếu thay index khiến query không nhanh lên, cũng là kết quả hợp lệ cần giải thích.
-
-[Walkthrough S14](../walkthroughs/S14.md) có lab MySQL riêng, migration nhỏ, case constraint và protocol đo từng bước. Không phải đổi DB gốc để hoàn thành bài đối chiếu.
+Mỗi kết luận cần đi kèm phép thử cụ thể. Dữ liệu đọc đúng sau khi đổi DB chưa cho biết ràng buộc còn hoạt động. Truy vấn nhanh hơn chưa cho biết ghi có chậm đi. Một lần đọc cache đúng chưa cho biết người dùng khác có bị lộ dữ liệu. Chọn câu hỏi tương ứng với cụm của bạn rồi ghi [kết quả và giới hạn](../walkthroughs/S14.md#review).

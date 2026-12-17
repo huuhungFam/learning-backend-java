@@ -46,15 +46,14 @@ Flyway chạy các migration có phiên bản, ví dụ thêm table rồi thêm 
 
 Đọc version 3 rồi ghi dựa trên version đó giúp phát hiện dữ liệu đã đổi. JPA `@Version` hỗ trợ optimistic locking khi nhiều transaction cập nhật cùng entity; nếu tất cả request đều tải bản mới rồi ghi mà bỏ version client mong đợi, bạn vẫn có thể bỏ sót ý định người dùng.
 
-Cần kiểm cả expectedVersion của hợp đồng và cơ chế bảo vệ thao tác DB cạnh tranh. Người thua không ghi đè âm thầm: chỉ nhận409 khi vẫn có quyền đọc; ngoài phạm vi đọc nhận404 theo [contract](../project/API_CONTRACT.md#concurrency). Lab read scope cố định phải được ghi khác với hai AGENT Tickets. Kiểm bằng hai transaction/kết nối thật theo lịch trình xác định, không chỉ gọi lần lượt trên một object rồi kết luận an toàn đồng thời. [Walkthrough S12](../walkthroughs/S12.md) cung cấp lịch chờ/commit/rollback và cách kiểm history.
+Cần kiểm cả expectedVersion của hợp đồng và cơ chế bảo vệ thao tác DB cạnh tranh. Người thua không ghi đè âm thầm: chỉ nhận 409 khi vẫn có quyền đọc; ngoài phạm vi đọc nhận 404 theo [contract](../project/API_CONTRACT.md#concurrency). Lab read scope cố định phải được ghi khác với hai AGENT Tickets. Kiểm bằng hai transaction/kết nối thật theo lịch trình xác định, không chỉ gọi lần lượt trên một object rồi kết luận an toàn đồng thời. [Walkthrough S12](../walkthroughs/S12.md) cung cấp lịch chờ/commit/rollback và cách kiểm history.
 
 Nguồn tra: [Hibernate ORM guide](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html), [Spring transactions](https://docs.spring.io/spring-framework/reference/data-access/transaction.html). Bài đầu chỉ cần entity/query/transaction nhỏ; khóa và fetch phức tạp được tách buổi.
-<!-- beginner-expansion-1.1 -->
 
-## Quan sát SQL không đồng nghĩa quan sát commit
+## Đọc log sau khi lưu
 
-Trong transaction, saveAndFlush có thể đã gửi INSERT ra DB. Nếu service sau đó ném lỗi được rollback, connection ngoài vẫn không thấy row đã bỏ. Vì thế “tôi nhìn thấy INSERT trong log” chưa chứng minh ghi bền. Ở chiều ngược, managed entity đổi field có thể được Hibernate flush dù bạn không gọi save lần hai.
+Thấy INSERT sau `saveAndFlush` chỉ cho biết SQL đã được gửi. Nếu sau đó giao dịch bị rollback, kết nối khác sẽ không thấy dòng mới. Hãy đọc lại bằng kết nối khác sau khi service kết thúc.
 
-Ví dụ read-only object đã detached khác entity đang managed; DTO giúp ranh giới giao tiếp rõ. `@Version` trong mẫu dạy cơ chế, không tự đưa field version vào mọi API ở mốc C. Kỳ vọng404/409 theo scope và contract, không theo một catch optimistic exception chung cho mọi user.
+Một entity có thể vẫn được theo dõi trong giao dịch chỉ đọc. Detached nghĩa là đã tách khỏi persistence context. Đừng dùng hai thuật ngữ này thay cho nhau.
 
-[Walkthrough S07](../walkthroughs/S07.md) dẫn từng file của mẫu JPA/Flyway và cách gọi service local; [S12](../walkthroughs/S12.md) mới kiểm lịch cạnh tranh thật.
+[Walkthrough S07](../walkthroughs/S07.md) · [S12](../walkthroughs/S12.md)

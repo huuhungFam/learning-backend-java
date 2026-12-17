@@ -30,6 +30,15 @@
 | S15 | Token và IAM | [S15-L04](lessons/S15-L04.md), tầng B |
 | S16 | Chuyên đề theo hướng | [S16-L04](lessons/S16-L04.md), tầng C |
 
+<a id="chon"></a>
+## Chọn phần củng cố
+
+Sau [S12-L05](lessons/S12-L05.md), tuyến A đi thẳng đến [S13-L01](lessons/S13-L01.md). Hai bài [khóa DB](lessons/S12-L06.md) và [timeout](lessons/S12-L07.md) thuộc B.
+
+- S14 có ba lựa chọn độc lập gồm [MySQL](lessons/S14-L01.md), [đo hiệu năng](lessons/S14-L02.md) và [Redis](lessons/S14-L03.md). Sau một hay nhiều cụm, [tổng kết phần đã chọn](lessons/S14-L04.md).
+- Có thể học [IAM](lessons/S15-L01.md) khi đủ tiên quyết ghi trong bài, kể cả khi bỏ qua S14.
+- [Chuyên đề C](lessons/S16-L01.md) bắt đầu sau S13, tùy mục tiêu.
+
 ## Cách chuyển tiếp
 
 Đọc prerequisite trực tiếp trong catalog và bài liên quan; gate áp dụng cụm đã học, không thêm bài thi nhiều giờ. Review chỉ phần đã nộp; nếu một quy tắc dữ liệu/quyền chưa đúng thì ôn phần đó, không bù bằng giao diện hoặc tiếng Anh. Xác nhận độc lập bằng biến thể sau nghỉ theo GRADING_GUIDE.

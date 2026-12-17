@@ -700,7 +700,7 @@ Khóa phụ giúp xử lý giá trị bằng nhau.
 
 <details><summary>Mức 1</summary>
 
-NULL không là số0.
+NULL không là số 0.
 
 </details>
 
@@ -754,7 +754,7 @@ COUNT khóa ticket bỏ dòng NULL do join.
 
 <details><summary>Mức 3</summary>
 
-Điều kiện vào WHERE có thể loại hàng cần giữ count0.
+Điều kiện vào WHERE có thể loại hàng cần giữ count 0.
 
 </details>
 
@@ -838,7 +838,7 @@ Lọc booking CONFIRMED mà vẫn giữ room rỗng.
 
 <details><summary>Mức 3</summary>
 
-Tách count booking và sum seats; COALESCE tổng NULL về0 theo ý nghĩa báo cáo.
+Tách count booking và sum seats; COALESCE tổng NULL về 0 theo ý nghĩa báo cáo.
 
 </details>
 
@@ -895,7 +895,7 @@ Origin là bộ ba chính xác.
 
 <details><summary>Mức 2</summary>
 
-localhost và127.0.0.1 là hai host string khác nhau.
+localhost và 127.0.0.1 là hai host string khác nhau.
 
 </details>
 
@@ -916,7 +916,7 @@ Dấu ? là placeholder giá trị.
 
 <details><summary>Mức 2</summary>
 
-JDBC index parameter bắt đầu1.
+JDBC index parameter bắt đầu 1.
 
 </details>
 
@@ -1078,7 +1078,7 @@ Không dùng cùng catch-all cho lỗi input và not-found.
 
 <details><summary>Mức 1</summary>
 
-Page index bắt đầu0.
+Page index bắt đầu 0.
 
 </details>
 
@@ -1321,7 +1321,7 @@ Computed style cho biết rule thắng.
 
 <details><summary>Mức 3</summary>
 
-Padding32 cộng border4 tạo36px khác biệt.
+Padding 32 cộng border 4 tạo 36px khác biệt.
 
 </details>
 
@@ -1678,7 +1678,7 @@ Browser origin và target API là hai góc nhìn.
 
 <details><summary>Mức 3</summary>
 
-Không gửi request trực tiếp URL18080 nếu mục tiêu đang học same-origin proxy.
+Không gửi request trực tiếp URL 18080 nếu mục tiêu đang học same-origin proxy.
 
 </details>
 
@@ -1951,7 +1951,7 @@ Chỉ ghi history nếu update thành công trong cùng transaction.
 
 <details><summary>Mức 3</summary>
 
-Sau conflict phải xác định scope bằng transaction đọc phù hợp trước chọn404/409.
+Sau conflict phải xác định scope bằng transaction đọc phù hợp trước chọn 404/409.
 
 </details>
 

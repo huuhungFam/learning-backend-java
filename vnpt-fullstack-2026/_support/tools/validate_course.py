@@ -28,8 +28,9 @@ def main():
         if key in visited:return
         if key not in by_id:errors.append('Unknown prerequisite: '+key);return
         visiting.add(key)
-        for upstream in by_id[key]['prerequisites']:visit(upstream)
+        for upstream in by_id[key]['prerequisites']+by_id[key].get('any_of',[]):visit(upstream)
         visiting.remove(key);visited.add(key)
+    catalog_lines=(root/'CATALOG.md').read_text(encoding='utf-8').splitlines()
     for entry in entries:
         visit(entry['id'])
         for field in ('lesson','answer'):
@@ -37,10 +38,31 @@ def main():
         if entry['kind']=='gate' and not entry['recall']:errors.append('Gate without recall '+entry['id'])
         lesson=(root/entry['lesson']).read_text(encoding='utf-8')
         if entry.get('brief_revision')=='1.1':
-            catalog_line=next((line for line in (root/'CATALOG.md').read_text(encoding='utf-8').splitlines() if line.startswith('| ['+entry['id']+' ')), '')
+            key=entry['id']
+            catalog_line=next((line for line in catalog_lines if line.startswith('| ['+key+' ')), '')
+            upstream=entry['prerequisites']+entry.get('any_of',[])
+            prior=next((line for line in lesson.splitlines() if line.startswith('Tiên quyết:')), '')
+            for source in (prior,catalog_line.split(' | ')[2] if ' | ' in catalog_line else ''):
+                if re.findall(r'\[(S\d{2}-L\d{2})\]',source)!=upstream:
+                    errors.append('Stale prerequisites '+key)
+                if bool(entry.get('any_of'))!=('Một hoặc nhiều bài' in source):
+                    errors.append('Stale prerequisite choice '+key)
+            for path in entry['readings']:
+                if '('+path+')' not in lesson or '('+path.removeprefix('../')+')' not in catalog_line:
+                    errors.append('Stale reading '+key+': '+path)
+            for path in [entry['answer'],entry['walkthrough'],entry['hint_file'],*entry['contracts']]:
+                if '(../'+path+')' not in lesson:errors.append('Stale lesson link '+key+': '+path)
+            following=entry.get('next_suggested')
+            if following and (following not in by_id or '('+following+'.md)' not in lesson):
+                errors.append('Stale next lesson '+key)
+            answer=(root/entry['answer']).read_text(encoding='utf-8')
+            for marker in ('Q1','LAB1','CHECK1','RECALL1'):
+                tag=key+'-'+marker
+                if lesson.count('**'+tag+'**')!=1 or tag not in answer:
+                    errors.append('Missing or repeated activity '+tag)
             if f"| {entry['tier']} / {entry['target']} |" not in catalog_line:
                 errors.append('Stale target in catalog table '+entry['id'])
-            for field in ('question','fixture','expected','recall'):
+            for field in ('task','environment','question','fixture','expected','criteria','recall'):
                 value=entry.get(field,'')
                 if not value or value not in lesson:errors.append('Missing/stale '+field+' '+entry['id'])
             if len(entry.get('practice_steps',[]))<3:errors.append('Incomplete steps '+entry['id'])
@@ -65,8 +87,9 @@ def main():
             if len({e[field] for e in revised})!=len(revised):errors.append('Repeated lesson-specific '+field)
         hints_text=(root/'_support/HINTS.md').read_text(encoding='utf-8')
         for entry in revised:
-            for hint in entry['hints']:
-                if hint not in hints_text:errors.append('Stale hint '+entry['id'])
+            section=hints_text.partition('## '+entry['id']+'\n')[2].partition('\n## ')[0]
+            panels=re.findall(r'<details><summary>.*?</summary>\s*(.*?)\s*</details>',section,re.S)
+            if panels!=entry['hints']:errors.append('Stale hint '+entry['id'])
         if hints_text.count('<details>')!=3*len(revised):errors.append('Incorrect hint panel count')
     markdown=[p for p in root.rglob('*.md') if not any(part in {'node_modules','target','dist','.angular','__pycache__'} for part in p.relative_to(root).parts)]
     markdown += [root.parent/'README.md',root.parent/'AGENTS.md',root.parent/'.agents/skills/java-backend-socratic/SKILL.md']

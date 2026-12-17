@@ -52,12 +52,9 @@ Realm tổ chức một miền danh tính; client biểu diễn ứng dụng; ro
 Lab tầng B: tạo realm/client/tài khoản giả, redirect URI cụ thể, tích hợp OIDC bằng client/Resource Server chuẩn, kiểm token sai/thiếu quyền và logout. Đọc [lab](../lessons/S15-L03.md) theo đúng môi trường được phép. Không nhập token thật vào website giải mã công khai. Session/BFF và SPA token là những lựa chọn có đánh đổi; học token không buộc thay kiến trúc bản nền.
 
 Nguồn: [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [Spring CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html), [Keycloak securing apps](https://www.keycloak.org/securing-apps/overview).
-<!-- beginner-expansion-1.1 -->
 
-## Kiểm quyền bằng request trực tiếp
+## Kiểm quyền bằng hai tài khoản
 
-Ẩn nút hoặc route guard chỉ giúp UI. Người dùng có thể gửi HTTP khác, đổi id hoặc owner field. Server cần lấy actor từ identity xác thực và áp scope ở list/detail/history. Sau login vẫn có thể không được xem tài nguyên người khác; với Tickets, ngoài scope404, đọc được nhưng thiếu quyền action403.
+Với Tickets, đăng nhập USER1 rồi thử đọc phiếu của USER2. Sau khi xác thực, cả chi tiết và lịch sử đều phải trả 404. Thử tiếp thao tác nhận phiếu của chính USER1 với CSRF hợp lệ. Người dùng đọc được phiếu nhưng thiếu quyền nhận nên kết quả là 403. Đối chiếu [phạm vi đọc](../project/SPEC.md) trước khi giải thích lỗi.
 
-Cookie phiên/CSRF cookie không cùng nhiệm vụ. Login/logout có thể đổi token, vì vậy luồng SPA lấy token theo cấu hình, không tắt CSRF chỉ để mutation chạy. Bài IAM tầng B chuyển sang OIDC lab riêng, không ép đổi session của app nền.
-
-[Walkthrough S11](../walkthroughs/S11.md) có chạy sample local bằng DB riêng và đọc Network; [S15](../walkthroughs/S15.md) hướng dẫn realm/client/audience/role, Resource Server và SPA adapter, không còn vòng dẫn chương→bài→chương thiếu thao tác.
+[Walkthrough S11](../walkthroughs/S11.md) · [S15](../walkthroughs/S15.md)

@@ -17,7 +17,12 @@ Không cần học thuộc bảng trước buổi đầu. Gặp từ nào thì �
 | Interface | Hợp đồng khả năng để các implementation có thể thực hiện. |
 | Generic | Tham số kiểu giúp giữ thông tin loại dữ liệu. |
 | Exception | Tín hiệu đường xử lý không hoàn thành bình thường. |
-| Collection | Cấu trúc gom phần tử, như List/Set/Map. |
+| Collection / Map | Trong Java, List và Set là Collection. Map lưu cặp khóa và giá trị, có interface riêng. |
+| Seed | Tạo dữ liệu ban đầu để chạy lại một tình huống. |
+| Schema | Trong PostgreSQL, không gian đặt tên cho bảng và các đối tượng khác trong một database. |
+| Expected / actual | Kết quả mong đợi theo đề / kết quả quan sát được khi chạy. |
+| Contract | Quy tắc đã thống nhất về dữ liệu vào, kết quả và lỗi. |
+| Gate / cổng | Bài ôn cuối chặng, kết hợp những ý đã học. |
 | Big O | Mô tả cách chi phí tăng theo kích thước input. |
 | Debug | Tái hiện, quan sát, kiểm giả thuyết và sửa nguyên nhân lỗi. |
 | Fixture | Dữ liệu/cấu trúc mẫu để kiểm thử có thể lặp lại. |
@@ -68,7 +73,7 @@ Không cần học thuộc bảng trước buổi đầu. Gặp từ nào thì �
 | Caller / callee | Nơi gọi hàm / hàm được gọi; giúp chỉ ai nhận và ai xử lý lỗi. |
 | Invariant | Quy tắc cần luôn đúng sau mỗi thao tác, như tồn kho không âm. |
 | Accumulator | Biến tích lũy kết quả khi duyệt, như total hoặc count. |
-| Boundary case | Trường hợp ở ranh giới, như0, rỗng hoặc đúng giới hạn120. |
+| Boundary case | Trường hợp ở ranh giới, như 0, rỗng hoặc đúng giới hạn 120. |
 | Overload / override | Cùng tên khác tham số / thay implementation của method theo hợp đồng kế thừa. |
 | Dependency / fake | Thành phần được dùng / bản mô phỏng có hành vi đơn giản để kiểm thử. |
 | Bean scope / lifetime | Phạm vi dùng chung / thời gian object được giữ sống. |

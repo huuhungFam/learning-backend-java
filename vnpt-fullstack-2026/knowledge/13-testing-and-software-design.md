@@ -44,12 +44,9 @@ Acceptance criteria diễn tả điều quan sát được, ví dụ “USER kh�
 Một thay đổi nhỏ có diff dễ đọc, test liên quan và mô tả trước/sau. Bug report cần bước tái hiện, expected/actual, phạm vi môi trường, không chỉ ảnh đỏ. PR/review kiểm tác động và bằng chứng; không suy ra code an toàn chỉ vì build xanh.
 
 Tự kiểm tra: nếu test transaction tự được framework rollback sau bài, làm sao biết service cũng rollback đúng khi lỗi? Nguồn tra: [JUnit guide](https://docs.junit.org/current/user-guide/), [Spring testing](https://docs.spring.io/spring-boot/reference/testing/index.html), [Angular HTTP testing](https://angular.dev/guide/http/testing).
-<!-- beginner-expansion-1.1 -->
 
-## Một test cần phát hiện được một lỗi có nghĩa
+## Một test cần phát hiện được lỗi gì?
 
-Với rule qty<=stock, case qty=stock giúp bắt dấu < thay <=; case qty>stock phải kiểm cả exception và state giữ nguyên. Chỉ assert service gọi repository.save chưa chứng minh rule đúng. Arrange đặt fixture, Act gọi một hành vi, Assert đối chiếu yêu cầu độc lập với implementation.
+Yêu cầu cho rút tối đa số hàng còn lại. Thử kho có 3 món, rút đúng 3 để phát hiện lỗi viết `<` thay cho `<=`. Dùng kho mới có 3 món, thử rút 4. Kiểm cả thông báo từ chối và số lượng sau đó vẫn là 3. Chỉ kiểm việc gọi hàm lưu sẽ bỏ sót lỗi trừ hàng trước khi kiểm tra.
 
-Với rollback, query DB sau service transaction kết thúc; với quyền, cần request trực tiếp hai danh tính; với client mapping, có thể dùng HttpTestingController. Một browser journey không thay mọi DB race schedule. Chạy lại cùng test kiểm ổn định, biến thể đổi rule/data mới kiểm thêm khả năng chuyển giao.
-
-[Walkthrough S10](../walkthroughs/S10.md) có HTTP test hoàn chỉnh; [S12](../walkthroughs/S12.md) có lịch DB; [S13](../walkthroughs/S13.md) dẫn lớp Testcontainers và lifecycle/fixture cụ thể.
+[Walkthrough S10](../walkthroughs/S10.md) · [S12](../walkthroughs/S12.md) · [S13](../walkthroughs/S13.md)

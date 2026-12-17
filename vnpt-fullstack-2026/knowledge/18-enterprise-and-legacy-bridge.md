@@ -37,12 +37,9 @@ Khi đọc mapper, nối method Java → SQL/XML/annotation → tham số → re
 5. Ghi điều đã xác minh, điều mới chỉ suy luận và phần cần người có ngữ cảnh xác nhận.
 
 Tự kiểm tra: thấy lỗi sau một lần nâng framework; bạn cần bằng chứng nào để phân biệt đổi API, đổi schema và thay đổi cấu hình? Nguồn: [Oracle PL/SQL](https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/), [Jakarta Servlet](https://jakarta.ee/specifications/servlet/), [MyBatis guide](https://mybatis.org/mybatis-3/).
-<!-- beginner-expansion-1.1 -->
 
 ## Đọc một luồng trước khi thay framework
 
-Ví dụ request /orders tới filter rồi servlet/service/mapper/procedure: ghi từng nơi nhận input, kiểm quyền, mở transaction và tạo response. Nếu trigger thêm history, service code không chứa INSERT history vẫn có thể phát sinh dữ liệu. Cần đọc schema objects và kiểm runtime trước khi kết luận “code thừa”.
+Lần theo `/orders` từ filter tới servlet, service và câu SQL. Đánh dấu chỗ kiểm quyền và mở giao dịch. Nếu không thấy lệnh thêm lịch sử trong Java nhưng database vẫn có bản ghi, hãy tìm trigger hoặc thủ tục trong DB. Với MyBatis, đọc một truy vấn trước khi mở rộng sang module khác.
 
-javax/jakarta, executable JAR/WAR và version server là điều kiện tương thích, chưa phải lời khuyên search-replace toàn repo. Oracle lab phải có engine thật để kiểm dialect; chỉ đọc vẫn là G, không phải đã chạy H. MyBatis là nhánh đọc thêm, khoanh một query trước, không bắt xây backend thứ hai.
-
-[Walkthrough S16](../walkthroughs/S16.md) cho mẫu contract lựa chọn chuyên đề và bằng chứng nhỏ; không cần hoàn thành mọi nhánh để công nhận nền.
+[Walkthrough S16](../walkthroughs/S16.md)

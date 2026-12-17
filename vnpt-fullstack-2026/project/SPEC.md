@@ -24,11 +24,11 @@ Danh sách, chi tiết và history áp cùng phạm vi đọc. Một USER đổi
 - PATCH đổi title/description thực sự tạo UPDATED history cùng transaction; no-op trả DTO hiện tại, không history/version/update timestamp mới. Quy tắc thiếu/null/rỗng và DTO ví dụ nằm trong API_CONTRACT.
 - Không có trạng thái IN_PROGRESS mà không có assignee hoặc OPEN mà đã có người nhận theo quy tắc bản nền.
 - Chuyển trạng thái sai không ghi history thành công. Bản ghi history phản ánh việc đã thực sự commit.
-- Từ mốc F, request gửi expectedVersion; kiểm ý định client cùng cơ chế đồng thời DB. Hai AGENT tranh một phiếu chỉ một người nhận thành công, bên còn lại nhận xung đột nếu vẫn có quyền đọc ở thời điểm lỗi theo contract.
+- Từ mốc F, PATCH, claim và resolve gửi expectedVersion; kiểm ý định client cùng cơ chế đồng thời DB. Hai AGENT tranh một phiếu chỉ một người nhận thành công, bên còn lại nhận xung đột nếu vẫn có quyền đọc ở thời điểm lỗi theo contract.
 
 ## Ranh giới của mốc
 
-Mốc A/B/C chưa có auth thật: dùng danh tính mẫu cố định phía server và ghi rõ. Đừng cho client tự đặt owner rồi quên thay khi vào S11. Mốc E áp AuthN/AuthZ thật trên môi trường lab riêng.
+Mốc A–D chưa có auth thật: dùng danh tính mẫu cố định phía server và ghi rõ. Đừng cho client tự đặt owner rồi quên thay khi vào S11. Mốc E áp AuthN/AuthZ thật trên môi trường lab riêng.
 
 Mốc C cho create/edit mặc định actor USER1; lab claim/resolve dùng actor AGENT riêng được cấu hình phía server và ghi rõ trước chạy, không mở API chọn role. Những bài notes/booking/reading_entries là lab độc lập có contract ngay trong đề; không cần đọc toàn SPEC Tickets để làm các bài đó. S07-L06 preview version trong work item riêng, không đưa version vào API Tickets trước F.
 

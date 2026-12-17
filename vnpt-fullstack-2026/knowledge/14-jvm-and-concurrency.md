@@ -44,12 +44,11 @@ Executor quản lý chạy task; phải nghĩ về hàng chờ, số task, thờ
 CompletableFuture phối hợp kết quả bất đồng bộ, không làm query tự nhanh. Virtual thread giúp mô hình thread-per-task trong những tình huống phù hợp, không làm database có thêm connection hay xóa race condition. Đo bottleneck trước khi thêm concurrency.
 
 Tự kiểm tra: cùng một bài thử chạy 100 lần đều đúng có đủ chứng minh không có race không? Hãy thiết kế thứ tự hai transaction để buộc lộ tình huống cạnh tranh. Nguồn: [Dev.java tools/JVM](https://dev.java/learn/), [PostgreSQL explicit locking](https://www.postgresql.org/docs/19/explicit-locking.html).
-<!-- beginner-expansion-1.1 -->
 
-## Tách ba câu hỏi khi gặp hai request
+## Ba câu hỏi khi hai yêu cầu cùng chạy
 
-Một: chúng có chia object không? Singleton service thường có. Hai: field đó có thể đổi không? final List vẫn có thể add. Ba: nhóm thao tác có atomic không? Kiểm remaining rồi trừ là hai bước logic, một atomic decrement riêng chưa giữ toàn bộ invariant.
+1. Hai yêu cầu có cùng dùng một object, ví dụ service singleton không?
+2. Object có dữ liệu thay đổi được không? `final List` vẫn có thể cho phép thêm phần tử.
+3. Phần nào cần thực hiện như một thao tác duy nhất? Nếu phải kiểm số dư rồi trừ tiền, chỉ bảo vệ phép trừ vẫn có thể làm số dư âm.
 
-Stack/heap là mô hình giải thích cơ bản, chưa cần đoán mọi tối ưu JVM hoặc tự tune GC. Timeout là hết đợi, chưa nói task server đã rollback; retry write cần policy/idempotency. G/H trong cụm này là giải thích trước, lab có hướng dẫn khi đã chọn, không ép thành bài thi đa luồng nâng cao của tầng A.
-
-[Walkthrough S12](../walkthroughs/S12.md) có trace lost update, barrier thay sleep và lịch SQL rõ. Phần container/test lifecycle ở [S13](../walkthroughs/S13.md).
+[Walkthrough S12](../walkthroughs/S12.md) · [S13](../walkthroughs/S13.md)

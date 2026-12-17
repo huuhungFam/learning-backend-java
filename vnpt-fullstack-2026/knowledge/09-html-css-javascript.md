@@ -36,6 +36,8 @@ const pending = items.filter(item => !item.done).map(item => item.title);
 console.log(pending); // ['Java']
 ```
 
+Đọc từ trái qua phải. `item => !item.done` nhận một phần tử và trả true khi công việc chưa xong. `filter` giữ phần tử đó. Tiếp theo `map` lấy trường title của mỗi phần tử còn lại.
+
 filter/map trả array mới, nhưng object bên trong không tự được sao chép sâu. Sửa một object chia sẻ vẫn có thể ảnh hưởng dữ liệu gốc.
 
 <a id="dom"></a>
@@ -63,15 +65,16 @@ Một màn hình có ít nhất loading, có dữ liệu, rỗng và lỗi. Nế
 <a id="browser-state"></a>
 ## Lưu trạng thái đúng mục đích
 
-Local/session storage là nơi ứng dụng lưu dữ liệu browser, không phải database chung nhiều người. Xóa cache trình duyệt có thể xóa state local, không phải rollback dữ liệu server. Cookie/session có vòng đời riêng; không đặt mật khẩu hoặc token dài hạn trong ví dụ storage chỉ để làm tiện.
+Local/session storage là nơi ứng dụng lưu dữ liệu browser, không phải database chung nhiều người. Xóa các file đã lưu trong bộ nhớ đệm HTTP có thể vẫn giữ localStorage. Xóa dữ liệu trang web sẽ ảnh hưởng tới vùng lưu trữ của trang, còn dữ liệu đã ghi trên máy chủ vẫn giữ nguyên. Cookie/session có vòng đời riêng; không đặt mật khẩu hoặc token dài hạn trong ví dụ storage chỉ để làm tiện.
 
 Tự kiểm tra: tắt mạng trong lúc gửi form, kết quả trên màn hình phải ra sao? Có thể request đã tới server nhưng client chưa nhận response, nên “thử lại” không tự bảo đảm không tạo trùng. Nguồn: [MDN curriculum](https://developer.mozilla.org/en-US/curriculum/), [Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
-<!-- beginner-expansion-1.1 -->
 
-## Từ cấu trúc tới hành vi theo từng lớp
+## Kiểm tra theo triệu chứng
 
-Trước tiên form cần label/input/button đúng. Sau đó CSS quyết định bố cục, JS xử lý submit và state, request lấy data. Nếu bấm Enter làm reload, kiểm event submit/preventDefault; nếu request404, kiểm URL/server; nếu data đúng nhưng UI cũ, kiểm render/state. Không thêm framework để che một lỗi DOM chưa hiểu.
+| Triệu chứng | Nơi kiểm tra |
+| --- | --- |
+| Nhấn Enter làm tải lại trang | Sự kiện submit và `preventDefault()`. |
+| GET trả 404 | Đường dẫn, tên file và thư mục chạy máy chủ tĩnh. |
+| GET trả 200 nhưng không có kết quả | Xem JSON, điều kiện lọc rồi đến đoạn hiển thị. Mảng rỗng hợp lệ khác với JSON lỗi. |
 
-Bốn trạng thái UI gồm loading, data, empty, error. Empty là đọc thành công không có row, khác không đọc được. Hiển thị input bằng textContent để giữ nó là text. Browser chạy JS, không chạy kiểu TypeScript hay code Java server.
-
-[Walkthrough S08](../walkthroughs/S08.md) có đủ HTML/CSS/JS/fixture, static server, các output và cách thử offline/404/keyboard.
+[Walkthrough S08](../walkthroughs/S08.md)

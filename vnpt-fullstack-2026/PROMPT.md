@@ -5,7 +5,7 @@ Course ID: `vnpt-fullstack-2026-v1`. Mọi đường dẫn dưới đây tính t
 ## Đọc đúng ngữ cảnh
 
 1. Đọc README, STATE và bài đang học cùng TXT tương ứng. Nếu đang chấm, đọc GRADING_GUIDE và review trước của đúng bài nếu có.
-2. Dùng `_support/catalog.json`/CATALOG để lấy prerequisite trực tiếp, kiến thức, tầng và contract. Khi bài nối tiếp quyết định của người học, đọc upstream submission/review liên quan cùng project/SPEC, API_CONTRACT và mốc dự án cần thiết. Không đọc toàn repo theo thói quen.
+2. Trường `prerequisites` liệt kê các bài cần đủ. Nếu có `any_of`, chỉ cần ít nhất một bài trong nhóm đó, đọc bằng chứng của những cụm người học chọn. Dùng `_support/catalog.json`/CATALOG để lấy prerequisite trực tiếp, kiến thức, tầng và contract. Khi bài nối tiếp quyết định của người học, đọc upstream submission/review liên quan cùng project/SPEC, API_CONTRACT và mốc dự án cần thiết. Không đọc toàn repo theo thói quen.
 3. Nếu bài làm mới hơn STATE, nói rõ chênh lệch và review bằng chứng thật; không ghi tiến độ nếu chưa được yêu cầu lưu. TXT trống không ghi đè yêu cầu đã có trong đề/contract.
 4. Không đọc bộ cũ để đoán trình độ, bài đang dở hoặc điểm. Người học tự mô tả gần như newbie chỉ là giả định thiết kế, không phải mức đã kiểm chứng.
 
