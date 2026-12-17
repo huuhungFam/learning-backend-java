@@ -1,5 +1,19 @@
 # Bằng chứng kiểm chứng của người soạn
 
+## Mở rộng tự chọn · 17/12/2026
+
+Đối chiếu với `1535403`. Giữ nguyên 115 đề, TXT và mục catalog tương ứng, STATE và SESSION_LOG. Thêm 20 bài, tổng cộng 135 bài, 405 gợi ý, 23 chương kiến thức và 20 hướng dẫn theo chặng. Kiểm cấu trúc với `validate_course.py --initial` và kiểm mã băm, phạm vi TXT, tệp cấu hình của gói S19-L07. Đây là kiểm thử của người soạn.
+
+| Mẫu cục bộ | Quan sát |
+| --- | --- |
+| S13-L08 | Đã thử cả hai thứ tự phát hành. Bản bad bị từ chối và quay về phiên bản trước. Bản v2 chứa nội dung v1 cũng bị từ chối. Dùng bản sao script với tên project Compose riêng. |
+| S16-L05 | RabbitMQ với N7 N7 N8 cho notice 4 lượt giao, audit 3. Khi tắt giao lại, mỗi hàng có 3 lượt. Cả hai lần đều có 2 tác dụng mỗi hàng. |
+| S17 | Maven verify qua một unit test. HTTP 200, 503, 200 cho ok=2, error=1. Đối chiếu trace cha/con, Prometheus và truy vấn qua nguồn Grafana. Khi API dừng, up về 0. Tạo bảng hai ô và đọc lại sau stop/start qua API Grafana. Hai bộ đếm tăng 3 và 2. Chưa thử thao tác bằng chuột trong giao diện. |
+| S18 | Biên dịch, đọc bytecode và thấy HeapLab.allocate trong mẫu JFR. Chạy thử mỗi cấu hình rồi đo ba cặp với 16 20. Trung vị tổng thời gian Pause trên máy thử là 6,331 ms ở 32 MiB và 4,261 ms ở 64 MiB. Đây là số đo mẫu. Lần kiểm tra sau dùng jdb xác nhận hai khung có cùng đối tượng live. Đối chiếu tổng PowerShell bằng cách đọc riêng sáu log mới, thử cả tệp hợp lệ không có Pause. |
+| S19 | Nginx chia 10 GET thành 5/5. Đã thử dừng từng backend, dừng proxy và phục hồi. Khi dừng cả hai backend, proxy còn chạy trả 504 trong lần thử, sau đó phục hồi được. Redis 8 Alpine tạm trả v6 với TTL còn 29 giây, sau đó khóa hết hạn. |
+
+Chỉ chạy trên một máy với dữ liệu giả. Phiên nhiều API, độ trễ sao chép DB và tải Tickets là tình huống mô phỏng. Chưa triển khai cloud, cụm Redis hay hệ thống có tính sẵn sàng cao thực tế. [Chọn bài](../../ROADMAP.md#mo-rong).
+
 ## Lần rà soát nội dung tự học sau khi dọn nhánh
 
 Đối chiếu với `37c3602` trên nhánh vnpt-fullstack-2026. Giữ 115 bài, 345 gợi ý, 20 chương và 17 hướng dẫn theo chặng. Theo số cụm ký tự tách bởi khoảng trắng trong Markdown, phần đề ngắn hơn khoảng 43%, phần kiến thức ngắn hơn khoảng 7%. Hướng dẫn thực hành dài hơn do thêm các bước còn thiếu. Các số này đo độ dài văn bản, không đo mức hiểu của người học.

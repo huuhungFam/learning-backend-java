@@ -46,3 +46,14 @@ Tự kiểm tra: app container báo không nối được `localhost:5432`; hãy
 Thử làm theo hướng dẫn trên thư mục sạch. Ghi phiên bản, thư mục chạy, cấu hình mẫu, lệnh khởi động và cách dừng. Kiểm tra một câu SQL sau khi DB sẵn sàng, một request qua proxy và dữ liệu sau khi phục hồi sang DB mới. Đánh dấu riêng bước nào mới đọc cấu hình và bước nào đã chạy.
 
 [Walkthrough S13](../walkthroughs/S13.md)
+
+<a id="s13-l08"></a>
+## S13-L08 · Phát hành và quay lui (B, tự chọn)
+
+Nếu muốn quan sát lỗi trong một API sau khi chạy, có thể học riêng [S17](../lessons/S17-L01.md) ở tầng D ngay sau S13-L07.
+
+CI kiểm tra thay đổi bằng build và test. Với **continuous delivery**, bản đã kiểm có thể đưa lên môi trường đích sau quyết định phát hành. Nếu tự động đưa lên môi trường thật ngay khi qua đủ kiểm tra thì đó là **continuous deployment**.
+
+Ví dụ một bản web đã qua test. Bạn chọn bản, đưa nó lên máy, thử nhanh một chức năng quan trọng (smoke test) rồi quyết định giữ hay quay về bản tốt gần nhất (rollback). Trang báo bảo trì vẫn có thể trả 200. Vì thế cần so cả nội dung mong đợi với phiên bản vừa chọn.
+
+Trong [lab](../walkthroughs/S13.md#s13-l08), ba tệp HTML đóng vai các bản đã đóng gói. Chỉ bước triển khai trên máy, kiểm và quay lui được tự động hóa. Không có pipeline phát hành thật. Thay container có thể gây gián đoạn. Quay lui ứng dụng cũng không tự hoàn tác thay đổi schema hay dữ liệu. [Làm bài](../lessons/S13-L08.md).

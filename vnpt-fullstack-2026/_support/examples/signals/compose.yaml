@@ -1,0 +1,20 @@
+services:
+  api:
+    image: eclipse-temurin:21-jre
+    command: ["java", "-jar", "/app.jar"]
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+    volumes: ["./target/signals-1.0.jar:/app.jar:ro"]
+    ports: ["127.0.0.1:18087:18087"]
+  prom:
+    image: prom/prometheus:v3.5.0
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:19090:9090"]
+  grafana:
+    image: grafana/grafana:12.2.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: demo-local-only
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes: ["./source.yml:/etc/grafana/provisioning/datasources/source.yml:ro"]
+    ports: ["127.0.0.1:13000:3000"]

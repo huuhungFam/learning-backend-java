@@ -16,7 +16,7 @@ Mở [bài đầu](lessons/S00-L01.md) hoặc chọn bài đang học trong [m�
 <a id="dich"></a>
 ## Đọc ký hiệu trên đề
 
-**Tầng A/B/C** cho biết phần cốt lõi, củng cố hoặc tự chọn. **Mốc A–H** cho biết dự án đang cần chức năng nào. Ví dụ S10-L06 thuộc tầng A, xây giao diện ở mốc D.
+**Tầng A/B/C/D** lần lượt là cốt lõi, củng cố, chuyên đề tự chọn và nâng cao tự chọn. [Chọn bài mở rộng](ROADMAP.md#mo-rong) khi cần. **Mốc A–H** cho biết dự án đang cần chức năng nào. Ví dụ S10-L06 thuộc tầng A, xây giao diện ở mốc D.
 
 | Đích | Cách tự kiểm |
 | --- | --- |

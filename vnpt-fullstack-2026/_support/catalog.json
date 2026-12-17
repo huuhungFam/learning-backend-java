@@ -4682,6 +4682,51 @@
       "brief_revision": "1.1"
     },
     {
+      "id": "S13-L08",
+      "stage": "S13",
+      "stage_title": "Đóng gói và vận hành",
+      "title": "Đưa bản mới lên máy và quay lui",
+      "tier": "B",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S13-L07"
+      ],
+      "readings": [
+        "../knowledge/15-linux-docker-and-ci.md#s13-l08"
+      ],
+      "lesson": "lessons/S13-L08.md",
+      "answer": "answers/S13-L08.txt",
+      "review": "reviews/S13-L08.md",
+      "environment": "PowerShell, Docker Compose, curl.exe và bản sao release.",
+      "task": "Deploy a candidate and check a rollback.",
+      "criteria": "Chỉ ra chỗ kiểm tra nội dung và vì sao quy trình vẫn phải báo lỗi dù dịch vụ cũ đã phục hồi.",
+      "hint": "Một trang bảo trì cũng có thể trả 200.",
+      "recall": "Trong bản sao mới, chạy v1. Chép nội dung v1.html vào v2.html rồi thử phát hành v2. Nếu trang cuối vẫn hiện ready v1, dựa vào đâu để phân biệt phát hành thành công và quay lui?",
+      "milestone": "Extension S13",
+      "contract_version": "lab-s13-l08-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s13-l08",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Why can HTTP 200 still fail the check?",
+      "fixture": "Dùng lab release. Bắt đầu ở v1, thử bản bad trước, sau đó mới đưa v2 lên. Không xuất bản ra Internet.",
+      "practice_steps": [
+        "Xác nhận nội dung v1 ở cổng 18088 rồi ghi mã băm của ba tệp HTML bằng `Get-FileHash *.html`.",
+        "Thử bad với Previous v1. Ghi trạng thái lệnh và nội dung nhận được sau khi quay lui.",
+        "Chạy v2 với Previous v1. Đọc lại trang và so mã băm các tệp gốc."
+      ],
+      "expected": "Lần bad báo thất bại và khôi phục ready v1. Lần v2 thành công, trả ready v2. Ba tệp nguồn giữ nguyên.",
+      "hints": [
+        "Một trang bảo trì cũng có thể trả 200.",
+        "Đọc cả nội dung lẫn mã thoát.",
+        "Previous là bản tốt đang chạy, không cố định là v1."
+      ],
+      "walkthrough": "walkthroughs/S13.md#s13-l08",
+      "brief_revision": "1.1"
+    },
+    {
       "id": "S14-L01",
       "stage": "S14",
       "stage_title": "Củng cố DB và cache",
@@ -5229,6 +5274,894 @@
         "Nêu dữ liệu/đo lường nào sẽ khiến bạn đổi quyết định."
       ],
       "walkthrough": "walkthroughs/S16.md#part-4",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S16-L05",
+      "stage": "S16",
+      "stage_title": "Chuyên đề theo hướng",
+      "title": "Phát sự kiện và xử lý giao lại bằng RabbitMQ",
+      "tier": "C",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S16-L02"
+      ],
+      "readings": [
+        "../knowledge/17-cache-messaging-and-cloud.md#s16-l05"
+      ],
+      "lesson": "lessons/S16-L05.md",
+      "answer": "answers/S16-L05.txt",
+      "review": "reviews/S16-L05.md",
+      "environment": "JDK 21, Maven Wrapper, Docker Compose và bản sao events.",
+      "task": "Publish an event to two queues and count effects.",
+      "criteria": "Phân biệt gửi trùng với giao lại. Giải thích vì sao tập ID trong RAM mất tác dụng sau khởi động lại.",
+      "hint": "Một sự kiện phát tới cả hai hàng đợi.",
+      "recall": "Đổi thành `A B A C`, bật lại retry. Dự đoán trước khi chạy và thiết kế cách giữ ID theo từng bên nhận nếu tiến trình dừng.",
+      "milestone": "Extension S16",
+      "contract_version": "lab-s16-l05-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s16-l05",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Is a duplicate ID always a broker retry?",
+      "fixture": "Lab events với ba lần gửi `N7 N7 N8`. Hai hàng đợi độc lập. Chỉ notice yêu cầu giao lại đúng một lần.",
+      "practice_steps": [
+        "Dự đoán số lượt giao và số tác dụng của từng hàng đợi. Chạy lệnh Java với ba đối số theo đề.",
+        "Với mỗi dòng N7, ghi tin có được giao lại không (`redelivery`) và có tạo tác dụng mới không (`action`). So hai hàng.",
+        "Trong bản sao đổi đối số cuối của lời gọi drain cho notice thành false, biên dịch lại rồi chạy cùng dữ liệu."
+      ],
+      "expected": "Ban đầu notice có 4 lượt giao, audit có 3. Mỗi bên xử lý có hiệu lực 2 lần. Tắt giao lại thì cả hai có 3 lượt, vẫn chỉ 2 tác dụng mỗi bên.",
+      "hints": [
+        "Một sự kiện phát tới cả hai hàng đợi.",
+        "Tính số ID khác nhau bên trong từng hàng.",
+        "Mỗi nack kèm requeue ở đây tăng số lượt giao thêm một, không sinh ID mới."
+      ],
+      "walkthrough": "walkthroughs/S16.md#s16-l05",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S17-L01",
+      "stage": "S17",
+      "stage_title": "Giám sát và truy vết",
+      "title": "Lần theo một yêu cầu trong log",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S13-L07"
+      ],
+      "readings": [
+        "../knowledge/20-observability.md#s17-l01"
+      ],
+      "lesson": "lessons/S17-L01.md",
+      "answer": "answers/S17-L01.txt",
+      "review": "reviews/S17-L01.md",
+      "environment": "JDK 21, Maven Wrapper, Docker Compose và bản sao signals.",
+      "task": "Follow one failed request in the logs.",
+      "criteria": "Một dòng lỗi cuối chưa chỉ ra nguyên nhân thật ở DB. Trong ví dụ, cờ fail tạo lỗi có chủ đích.",
+      "hint": "Lọc theo kết quả trước.",
+      "recall": "Đảo thứ tự, tạo hai lỗi liên tiếp rồi tách chúng bằng ID. Nếu chỉ có timestamp đến giây thì điều gì khó phân biệt?",
+      "milestone": "Extension S17",
+      "contract_version": "lab-s17-l01-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s17-l01",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S17-L02",
+      "question": "How do you separate two requests in mixed logs?",
+      "fixture": "Lab signals đang chạy. Gửi hai GET /demo và một GET /demo?fail=true theo thứ tự thành công, lỗi, thành công.",
+      "practice_steps": [
+        "Ghi ba mã HTTP và thời điểm thử.",
+        "Lọc các dòng phase của lần lỗi theo trace lấy từ dòng result=error.",
+        "Lập bảng thứ tự ba bước của riêng lần lỗi. Ghi hai loại dữ liệu không nên đưa vào log."
+      ],
+      "expected": "Mã HTTP lần lượt 200, 503, 200. Cùng một trace lỗi có start, lookup và end với result=error.",
+      "hints": [
+        "Lọc theo kết quả trước.",
+        "Chọn trường trace thay vì tên thread.",
+        "Dùng chính giá trị trace ở dòng end để tìm ngược các dòng phase."
+      ],
+      "walkthrough": "walkthroughs/S17.md#s17-l01",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S17-L02",
+      "stage": "S17",
+      "stage_title": "Giám sát và truy vết",
+      "title": "Actuator và bộ đếm theo kết quả",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S17-L01"
+      ],
+      "readings": [
+        "../knowledge/20-observability.md#s17-l02"
+      ],
+      "lesson": "lessons/S17-L02.md",
+      "answer": "answers/S17-L02.txt",
+      "review": "reviews/S17-L02.md",
+      "environment": "JDK 21, Maven Wrapper, Docker Compose và bản sao signals.",
+      "task": "Measure calls without counting health checks.",
+      "criteria": "Chỉ đúng nơi tăng bộ đếm trong Java. Giải thích vì sao không thêm mã phiếu vào nhãn.",
+      "hint": "Chọn đúng họ số liệu lab_calls_total.",
+      "recall": "Thử một khoảng chỉ gọi health. Ghi điều gì xảy ra với mẫu số và cách biểu diễn khi không có lưu lượng.",
+      "milestone": "Extension S17",
+      "contract_version": "lab-s17-l02-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s17-l02",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S17-L03",
+      "question": "Can a healthy process return an error?",
+      "fixture": "Ghi số đếm hiện tại của ok và error. Gửi 4 yêu cầu thành công, 2 yêu cầu lỗi, 3 lần đọc health trong cùng lần chạy.",
+      "practice_steps": [
+        "Chụp hai dòng lab_calls_total trước khi thử, nếu nhãn chưa từng xuất hiện ghi chú điều đó.",
+        "Gửi các yêu cầu, đọc lại bộ đếm và lấy chênh lệch theo mỗi nhãn.",
+        "Tính tỷ lệ lỗi của sáu lượt nghiệp vụ. So với trạng thái health."
+      ],
+      "expected": "Chênh lệch ok là 4, error là 2. Tỷ lệ lỗi 2/6, xấp xỉ 33,3%. Health vẫn UP trong mẫu.",
+      "hints": [
+        "Chọn đúng họ số liệu lab_calls_total.",
+        "Lấy số sau trừ số trước trong cùng tiến trình.",
+        "Mẫu số là tổng hai chênh lệch, không cộng lần đọc health."
+      ],
+      "walkthrough": "walkthroughs/S17.md#s17-l02",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S17-L03",
+      "stage": "S17",
+      "stage_title": "Giám sát và truy vết",
+      "title": "Prometheus thu thập số liệu",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S17-L02"
+      ],
+      "readings": [
+        "../knowledge/20-observability.md#s17-l03"
+      ],
+      "lesson": "lessons/S17-L03.md",
+      "answer": "answers/S17-L03.txt",
+      "review": "reviews/S17-L03.md",
+      "environment": "JDK 21, Maven Wrapper, Docker Compose và bản sao signals.",
+      "task": "Observe a missed scrape and recovery.",
+      "criteria": "Nêu hai nguyên nhân khác nhau khiến Prometheus không đọc được mục tiêu. Đừng kết luận mất DB từ chỉ số up.",
+      "hint": "Truy vấn đúng job.",
+      "recall": "Giữ API chạy, gửi ba HTTP 503 có chủ đích. Đối chiếu up và bộ đếm lỗi sau một chu kỳ.",
+      "milestone": "Extension S17",
+      "contract_version": "lab-s17-l03-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s17-l03",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S17-L04",
+      "question": "What does up=0 tell you?",
+      "fixture": "Prometheus đọc mỗi 5 giây. Giữ prom chạy, tạm dừng riêng api trong ít nhất hai chu kỳ.",
+      "practice_steps": [
+        "Kiểm tra mục tiêu signals và ghi thời điểm up bằng 1.",
+        "Dừng api, đợi hai chu kỳ, xem up và lỗi của mục tiêu.",
+        "Khởi động lại api, đợi health và up phục hồi. Gọi một GET /demo rồi kiểm bộ đếm mới."
+      ],
+      "expected": "Có chuỗi 1 → 0 → 1. Sau khi khởi động lại, bộ đếm trong tiến trình mới bắt đầu lại. Mẫu cũ có thể vẫn hiện trên đồ thị lịch sử.",
+      "hints": [
+        "Truy vấn đúng job.",
+        "Đừng dừng toàn bộ Compose.",
+        "Phân biệt yêu cầu đọc /actuator/prometheus với yêu cầu tới /demo."
+      ],
+      "walkthrough": "walkthroughs/S17.md#s17-l03",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S17-L04",
+      "stage": "S17",
+      "stage_title": "Giám sát và truy vết",
+      "title": "Grafana và cách đọc biểu đồ",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S17-L03"
+      ],
+      "readings": [
+        "../knowledge/20-observability.md#s17-l04"
+      ],
+      "lesson": "lessons/S17-L04.md",
+      "answer": "answers/S17-L04.txt",
+      "review": "reviews/S17-L04.md",
+      "environment": "JDK 21, Maven Wrapper, Docker Compose và bản sao signals.",
+      "task": "Build a two-panel dashboard.",
+      "criteria": "Phân biệt tổng tích lũy với số yêu cầu mỗi giây và phân biệt thiếu dữ liệu với giá trị 0.",
+      "hint": "Kiểm tra nguồn Lab trước khi sửa truy vấn.",
+      "recall": "Thử lọc nhãn chưa tồn tại rồi đổi lại nhãn đúng. Nêu vì sao không nên tô xanh ô trống.",
+      "milestone": "Extension S17",
+      "contract_version": "lab-s17-l04-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s17-l04",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S17-L05",
+      "question": "Which panel shows a failed business call?",
+      "fixture": "Dùng nguồn Lab. Sau khi có mốc ban đầu, tạo 3 lượt ok, chờ 10 giây rồi tạo 2 lượt lỗi. Giữ nguyên tiến trình API.",
+      "practice_steps": [
+        "Tạo hai ô cho up và số lượt theo kết quả. Lưu bảng rồi mở lại, kiểm đủ hai ô.",
+        "Chọn 5 phút gần nhất. Ghi số đếm ban đầu, sau đợt ok và sau đợt lỗi. Đợi lấy mẫu rồi mới đọc.",
+        "So số đếm với Prometheus cùng thời điểm. Ghi tên đơn vị và điều kiện khiến ô trống."
+      ],
+      "expected": "up vẫn là 1. Hai đường tích lũy tăng riêng 3 và 2. Ô theo dõi up không phản ánh lỗi nghiệp vụ.",
+      "hints": [
+        "Kiểm tra nguồn Lab trước khi sửa truy vấn.",
+        "Dùng đúng khung thời gian và nhãn result.",
+        "So từng chuỗi với giá trị ban đầu của chính nó."
+      ],
+      "walkthrough": "walkthroughs/S17.md#s17-l04",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S17-L05",
+      "stage": "S17",
+      "stage_title": "Giám sát và truy vết",
+      "title": "Ghép trace và chẩn đoán sự cố",
+      "tier": "D",
+      "target": "H",
+      "kind": "gate",
+      "prerequisites": [
+        "S17-L04"
+      ],
+      "readings": [
+        "../knowledge/20-observability.md#s17-l05"
+      ],
+      "lesson": "lessons/S17-L05.md",
+      "answer": "answers/S17-L05.txt",
+      "review": "reviews/S17-L05.md",
+      "environment": "JDK 21, Maven Wrapper, Docker Compose và bản sao signals.",
+      "task": "Explain a failure using logs, metrics and a trace.",
+      "criteria": "Không suy thời gian DB từ tên lookup. Một lần 200 chưa đủ kết luận mọi lỗi đã hết.",
+      "hint": "Số liệu cho biết có bao nhiêu lượt lỗi.",
+      "recall": "So sánh một khoảng mất kết nối thu thập với một khoảng API trả 503. Chọn tín hiệu để nhận biết từng trường hợp.",
+      "milestone": "Extension S17",
+      "contract_version": "lab-s17-l05-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s17-l05",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Can two spans belong to the same request?",
+      "fixture": "API giả lập nhận 5 yêu cầu, lượt 2 và 5 dùng fail=true. Tiếp theo một yêu cầu thành công. Không có người dùng khác trong lab.",
+      "practice_steps": [
+        "Đo chênh lệch bộ đếm và up trong năm lượt đầu.",
+        "Chọn lỗi thứ hai, ghép span cha với lookup và vẽ cây theo trace ID.",
+        "Gửi lượt kiểm lại, lập báo cáo ngắn về tác động, bằng chứng, điều chưa biết và cách xác minh."
+      ],
+      "expected": "Hai lỗi trong năm lượt đầu, up vẫn 1. Cùng trace có hai span phân biệt. parent của lookup là span của start. Lượt kiểm lại trả 200.",
+      "hints": [
+        "Số liệu cho biết có bao nhiêu lượt lỗi.",
+        "Tra log theo từng trace của hai lỗi.",
+        "Ghép parent với span, không dùng ID của cả trace làm ID cha."
+      ],
+      "walkthrough": "walkthroughs/S17.md#s17-l05",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S18-L01",
+      "stage": "S18",
+      "stage_title": "JVM và hiệu năng",
+      "title": "Từ mã nguồn tới JVM",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S12-L03"
+      ],
+      "readings": [
+        "../knowledge/21-jvm-performance.md#s18-l01"
+      ],
+      "lesson": "lessons/S18-L01.md",
+      "answer": "answers/S18-L01.txt",
+      "review": "reviews/S18-L01.md",
+      "environment": "JDK 21 đầy đủ và bản sao HeapLab.java.",
+      "task": "Find a method call in bytecode.",
+      "criteria": "Nêu vai trò của javac, JVM và JIT. Bytecode chưa cho biết phương thức nào đã được tối ưu khi chạy.",
+      "hint": "Phân biệt file mã nguồn và file lớp.",
+      "recall": "Chạy cùng file class với tham số 5 1. Giải thích tại sao không phải biên dịch lại.",
+      "milestone": "Extension S18",
+      "contract_version": "lab-s18-l01-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s18-l01",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S18-L02",
+      "question": "Does javap show native CPU instructions?",
+      "fixture": "Dùng HeapLab.java, chạy với giới hạn 3 mảng trong 2 vòng. Mỗi mảng mang 64 KiB dữ liệu.",
+      "practice_steps": [
+        "Biên dịch với thông tin gỡ lỗi. Ghi file nào mới xuất hiện.",
+        "Tìm lời gọi allocate trong phần main bằng javap. Ghi kiểu tham số của phương thức.",
+        "Chạy 3 2 và so hai dòng kết quả với dự đoán."
+      ],
+      "expected": "Thấy HeapLab.class, main gọi allocate bằng invokestatic. Cả hai vòng có kept=3 và payloadKiB=192.",
+      "hints": [
+        "Phân biệt file mã nguồn và file lớp.",
+        "Tìm tên allocate trong phần thân main.",
+        "Chỉ thay tham số dòng lệnh, theo dõi giá trị kept."
+      ],
+      "walkthrough": "walkthroughs/S18.md#s18-l01",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S18-L02",
+      "stage": "S18",
+      "stage_title": "JVM và hiệu năng",
+      "title": "Stack, heap và tham chiếu",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S18-L01"
+      ],
+      "readings": [
+        "../knowledge/21-jvm-performance.md#s18-l02"
+      ],
+      "lesson": "lessons/S18-L02.md",
+      "answer": "answers/S18-L02.txt",
+      "review": "reviews/S18-L02.md",
+      "environment": "JDK 21 đầy đủ và bản sao HeapLab.java.",
+      "task": "Draw two stack frames and one shared object.",
+      "criteria": "Phân biệt vòng đời của biến cục bộ và đối tượng còn được tham chiếu. Dung lượng tính tay chưa bao gồm chi phí đối tượng.",
+      "hint": "Vẽ khung gọi trước khi vẽ đối tượng.",
+      "recall": "Thử 0 2. Dù hàng đợi rỗng cuối vòng, JVM có từng cấp phát mảng trong mã mẫu không?",
+      "milestone": "Extension S18",
+      "contract_version": "lab-s18-l02-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s18-l02",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S18-L03",
+      "question": "Does the method receive a second queue?",
+      "fixture": "Chạy HeapLab với tham số `4 2`. Dùng trình gỡ lỗi để quan sát trước và sau khi hàm allocate trả về.",
+      "practice_steps": [
+        "Trong lúc dừng tại addLast, vẽ hai khung gọi. Đánh dấu r, i và hai biến live.",
+        "Vẽ hàng đợi và các mảng còn được giữ sau vòng đầu. Tính dung lượng dữ liệu trong hàng.",
+        "So sánh với kết quả thực. Gạch bỏ khung allocate khi trở về main."
+      ],
+      "expected": "Hai biến live cùng trỏ đến một hàng đợi. Sau mỗi vòng giữ 4 mảng, tổng dữ liệu 256 KiB.",
+      "hints": [
+        "Vẽ khung gọi trước khi vẽ đối tượng.",
+        "Tham số Java nhận bản sao giá trị tham chiếu.",
+        "Xóa một mũi tên không xóa hàng đợi mà main đang giữ."
+      ],
+      "walkthrough": "walkthroughs/S18.md#s18-l02",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S18-L03",
+      "stage": "S18",
+      "stage_title": "JVM và hiệu năng",
+      "title": "Đọc log thu gom rác",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S18-L02"
+      ],
+      "readings": [
+        "../knowledge/21-jvm-performance.md#s18-l03"
+      ],
+      "lesson": "lessons/S18-L03.md",
+      "answer": "answers/S18-L03.txt",
+      "review": "reviews/S18-L03.md",
+      "environment": "JDK 21 đầy đủ và bản sao HeapLab.java.",
+      "task": "Read one GC pause from a bounded run.",
+      "criteria": "Giải thích cách tái sử dụng bộ nhớ và lý do heap sau thu gom còn chứa đối tượng khác.",
+      "hint": "Mỗi vòng tạo 64 mảng.",
+      "recall": "Đổi giới hạn thành 32, giữ 24 vòng. Đại lượng nào có thể dự đoán chính xác trước khi chạy?",
+      "milestone": "Extension S18",
+      "contract_version": "lab-s18-l03-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s18-l03",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S18-L04",
+      "question": "Does every allocation trigger a collection?",
+      "fixture": "Chạy 8 24 với heap 32 MiB, ghi log riêng gc-eight.log. Dữ liệu được cấp phát liên tục, hàng đợi bị giới hạn.",
+      "practice_steps": [
+        "Tính tổng dữ liệu mảng tạo ra trong 24 vòng và lượng còn trong hàng cuối mỗi vòng.",
+        "Tìm một dòng Pause. Ghi nguyên nhân, lượng trước/sau và thời lượng nếu có.",
+        "So lượng còn lại trong heap với dữ liệu hàng đợi. Nếu chưa thấy pause, thử 8 48 và ghi lại điều đã đổi."
+      ],
+      "expected": "24 vòng tạo 96 MiB dữ liệu mảng, cuối mỗi vòng còn 512 KiB trong hàng. Số lần và thời gian GC tùy JVM.",
+      "hints": [
+        "Mỗi vòng tạo 64 mảng.",
+        "Một mảng có 64 KiB dữ liệu.",
+        "So tổng cấp phát trong cả lượt với số mảng còn được hàng giữ tại một thời điểm."
+      ],
+      "walkthrough": "walkthroughs/S18.md#s18-l03",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S18-L04",
+      "stage": "S18",
+      "stage_title": "JVM và hiệu năng",
+      "title": "Phân biệt giữ dữ liệu với rò rỉ",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S18-L03"
+      ],
+      "readings": [
+        "../knowledge/21-jvm-performance.md#s18-l04"
+      ],
+      "lesson": "lessons/S18-L04.md",
+      "answer": "answers/S18-L04.txt",
+      "review": "reviews/S18-L04.md",
+      "environment": "JDK 21 đầy đủ và bản sao HeapLab.java.",
+      "task": "Test a retention hypothesis with two limits.",
+      "criteria": "Phân biệt giữ thừa có giới hạn với rò rỉ tăng theo thời gian. Chỉ rõ tham chiếu nào giữ mảng.",
+      "hint": "Xem dãy kept trước khi xem RAM toàn máy.",
+      "recall": "Nếu yêu cầu đổi thành cần 24 mảng, chọn giới hạn mới và kiểm cả dung lượng lẫn số phần tử hữu dụng.",
+      "milestone": "Extension S18",
+      "contract_version": "lab-s18-l04-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s18-l04",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S18-L05",
+      "question": "Does a rising heap prove a leak?",
+      "fixture": "So sánh hai lượt 128 5 và 16 5 với cùng JVM. Giả định ứng dụng chỉ cần 16 mảng gần nhất.",
+      "practice_steps": [
+        "Ghi kept và payloadKiB từng vòng cho cả hai lượt.",
+        "Xác định vòng mà mỗi hàng đợi ngừng tăng và phần dữ liệu vượt nhu cầu.",
+        "Đề xuất giới hạn giữ dữ liệu. Thử lại với 16 10 để kiểm mức ổn định lâu hơn."
+      ],
+      "expected": "Lượt 128 tăng từ 64 tới 128 mảng rồi dừng ở 8192 KiB. Lượt 16 giữ 1024 KiB. Chênh lệch khi ổn định là 7168 KiB.",
+      "hints": [
+        "Xem dãy kept trước khi xem RAM toàn máy.",
+        "Kiểm tra điều kiện gọi removeFirst.",
+        "Nếu hàng đã đạt trần mà tiến trình vẫn tăng, cần thêm bằng chứng về đối tượng khác."
+      ],
+      "walkthrough": "walkthroughs/S18.md#s18-l04",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S18-L05",
+      "stage": "S18",
+      "stage_title": "JVM và hiệu năng",
+      "title": "Tìm nơi cấp phát bằng JFR",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S18-L04"
+      ],
+      "readings": [
+        "../knowledge/21-jvm-performance.md#s18-l05"
+      ],
+      "lesson": "lessons/S18-L05.md",
+      "answer": "answers/S18-L05.txt",
+      "review": "reviews/S18-L05.md",
+      "environment": "JDK 21 đầy đủ và bản sao HeapLab.java.",
+      "task": "Locate an allocation site in a recording.",
+      "criteria": "Phân biệt nơi tạo đối tượng với nguyên nhân đối tượng còn sống. Không dùng số mẫu như số lần cấp phát chính xác.",
+      "hint": "Kiểm tra tên file và số sự kiện trước.",
+      "recall": "Ghi lượt 0 24. Tìm bằng chứng JVM vẫn cấp phát dù kept cuối lượt là 0.",
+      "milestone": "Extension S18",
+      "contract_version": "lab-s18-l05-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s18-l05",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S18-L06",
+      "question": "Is the busiest allocation site necessarily a leak?",
+      "fixture": "Ghi phiên JFR riêng cho HeapLab 12 24. Chỉ phân tích chương trình mẫu với dữ liệu giả.",
+      "practice_steps": [
+        "Xem summary để chọn loại sự kiện liên quan đến cấp phát.",
+        "Đọc một mẫu có stack trace, tìm tên lớp, hàm và kiểu object. Nếu thiếu mẫu, ghi lại với 48 vòng.",
+        "So vị trí tạo mảng với nơi giữ tham chiếu. Nêu giới hạn của phép lấy mẫu."
+      ],
+      "expected": "Tệp đọc được bằng jfr. Thường thấy byte[] và HeapLab.allocate. Nếu không có mẫu phù hợp, ghi chưa đủ bằng chứng thay vì tự điền stack.",
+      "hints": [
+        "Kiểm tra tên file và số sự kiện trước.",
+        "Tìm ObjectAllocationSample rồi xem stackTrace.",
+        "Đọc từ khung HeapLab.allocate tới main, so với thao tác thêm vào hàng đợi."
+      ],
+      "walkthrough": "walkthroughs/S18.md#s18-l05",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S18-L06",
+      "stage": "S18",
+      "stage_title": "JVM và hiệu năng",
+      "title": "Đánh giá một thay đổi cấu hình JVM",
+      "tier": "D",
+      "target": "H",
+      "kind": "gate",
+      "prerequisites": [
+        "S18-L05"
+      ],
+      "readings": [
+        "../knowledge/21-jvm-performance.md#s18-l06"
+      ],
+      "lesson": "lessons/S18-L06.md",
+      "answer": "answers/S18-L06.txt",
+      "review": "reviews/S18-L06.md",
+      "environment": "JDK 21 đầy đủ và bản sao HeapLab.java.",
+      "task": "Compare heap settings under equal work.",
+      "criteria": "Phân biệt thời gian dừng GC với tổng thời gian chạy. Không áp thẳng kết luận từ bài giả lập lên Tickets.",
+      "hint": "Chỉ thay một yếu tố giữa A và B.",
+      "recall": "Đổi giới hạn giữ thành 64, lặp lại một cặp thăm dò và giải thích vì sao chưa gộp với sáu lượt cũ.",
+      "milestone": "Extension S18",
+      "contract_version": "lab-s18-l06-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s18-l06",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Which result would make you reject a change?",
+      "fixture": "Cùng HeapLab 16 20, so heap cố định 32 MiB với 64 MiB. Mục tiêu là giảm tổng thời gian dừng GC mà vẫn giữ kết quả đúng. Không dùng JFR trong so sánh này.",
+      "practice_steps": [
+        "Chạy thử mỗi cấu hình một lần. Sau đó đo ba cặp A/B, ghi nhật ký riêng cho từng lượt.",
+        "Kiểm kept cuối lượt. Cộng tay thời gian Pause của một tệp rồi tính các tệp còn lại bằng tay hoặc bằng lệnh mẫu. So trung vị của A và B.",
+        "Ghi cấu hình đề xuất, giá phải trả về bộ nhớ và cách quay về A. Nếu số đo không rõ, giữ A."
+      ],
+      "expected": "Mọi lượt kết thúc kept=16, payloadKiB=1024. Bảng gồm sáu kết quả đo có đơn vị. Không bắt buộc 64 MiB nhanh hơn.",
+      "hints": [
+        "Chỉ thay một yếu tố giữa A và B.",
+        "Một lần GC dài có thể quan trọng hơn nhiều lần ngắn.",
+        "Sắp ba tổng tăng dần rồi lấy giá trị ở giữa."
+      ],
+      "walkthrough": "walkthroughs/S18.md#s18-l06",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S19-L01",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Ước lượng tải trước khi mở rộng",
+      "tier": "D",
+      "target": "G",
+      "kind": "lesson",
+      "prerequisites": [
+        "S13-L07"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l01"
+      ],
+      "lesson": "lessons/S19-L01.md",
+      "answer": "answers/S19-L01.txt",
+      "review": "reviews/S19-L01.md",
+      "environment": "Giấy hoặc Markdown. Ghi rõ các giả định.",
+      "task": "Estimate capacity from a measured limit.",
+      "criteria": "Nêu vai trò của tải đỉnh, giới hạn DB và phần dự phòng ít ỏi khi chỉ còn hai bản.",
+      "hint": "Chia tải cho số bản còn phục vụ.",
+      "recall": "Tải tăng lên 170 yêu cầu/giây. Tính lại số bản khi được phép mất một bản và giải thích phần làm tròn.",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l01-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l01",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Can two instances survive the loss of one?",
+      "fixture": "Mỗi bản API trong mô hình xử lý được 80 yêu cầu/giây với độ trễ chấp nhận được. Giờ cao điểm có 150 yêu cầu/giây. Giả sử phân phối đều và DB chưa nghẽn.",
+      "practice_steps": [
+        "Tính tải trung bình mỗi bản nếu chạy 2 và 3 bản.",
+        "Tính số bản tối thiểu để vẫn đủ tải khi một bản dừng.",
+        "Chỉ ra hai giả định phải kiểm trước khi dùng phép tính này để chọn hạ tầng."
+      ],
+      "expected": "Hai bản chịu 75 mỗi bản, ba bản chịu 50. Cần tối thiểu ba bản theo mô hình chịu mất một bản.",
+      "hints": [
+        "Chia tải cho số bản còn phục vụ.",
+        "Kiểm cả trước và sau sự cố.",
+        "Làm tròn lên số bản đủ phục vụ rồi cộng một bản dự phòng."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l01",
+      "brief_revision": "1.1",
+      "next_options": [
+        "S19-L02",
+        "S19-L05"
+      ]
+    },
+    {
+      "id": "S19-L02",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Cân bằng tải qua một địa chỉ",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S19-L01"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l02"
+      ],
+      "lesson": "lessons/S19-L02.md",
+      "answer": "answers/S19-L02.txt",
+      "review": "reviews/S19-L02.md",
+      "environment": "Docker Compose, PowerShell và bản sao balance.",
+      "task": "Observe two backends behind one proxy.",
+      "criteria": "Luân phiên yêu cầu chưa đảm bảo thời gian xử lý bằng nhau hay phiên đăng nhập dùng chung.",
+      "hint": "Xem mục ports trước.",
+      "recall": "Đổi cổng host của proxy trong bản sao, giữ nguyên hai dịch vụ. Kiểm địa chỉ nào thực sự thay đổi.",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l02-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l02",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": "S19-L03",
+      "question": "Does one client URL imply one server?",
+      "fixture": "Lab balance có một Nginx ở cổng 18089 và hai trang giả lập blue, green. Cả hai đã sẵn sàng.",
+      "practice_steps": [
+        "Vẽ cổng mà trình duyệt gọi và hai đích bên trong mạng Compose.",
+        "Gửi 10 GET tuần tự, đếm từng nội dung trả về.",
+        "Đối chiếu với access log của hai dịch vụ. Giải thích giới hạn của phép thử."
+      ],
+      "expected": "Một URL cho cả blue và green. Tổng số phản hồi hợp lệ bằng 10. Khi cả hai khỏe, cấu hình mẫu thường chia đều.",
+      "hints": [
+        "Xem mục ports trước.",
+        "Xem tên sau proxy_pass trong edge.conf.",
+        "Đếm nội dung từng phản hồi và so với số dòng GET mới ở từng backend."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l02",
+      "brief_revision": "1.1"
+    },
+    {
+      "id": "S19-L03",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Khả dụng và điểm lỗi duy nhất",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S19-L02"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l03"
+      ],
+      "lesson": "lessons/S19-L03.md",
+      "answer": "answers/S19-L03.txt",
+      "review": "reviews/S19-L03.md",
+      "environment": "Bản sao balance và Docker Compose.",
+      "task": "Stop one replica and test recovery.",
+      "criteria": "Phân biệt lỗi kết nối với HTTP 5xx. Nêu vì sao một máy Docker vẫn là điểm lỗi chung.",
+      "hint": "Theo dõi từng dịch vụ bằng compose ps.",
+      "recall": "Giữ edge chạy, dừng cả blue và green. Dùng `curl.exe -i --max-time 6 $url`. So kết quả với khi chỉ dừng edge. Bật lại từng dịch vụ, chờ qua 5 giây và kiểm đường truy cập sau mỗi bước.",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l03-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l03",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Which component can still stop all traffic?",
+      "fixture": "Tiếp tục lab balance đã chạy. Chỉ thao tác trong project Compose của bài.",
+      "practice_steps": [
+        "Ghi 4 phản hồi ban đầu, dừng riêng green rồi gửi 4 GET mới.",
+        "Khởi động lại green, chờ qua thời gian đánh dấu lỗi rồi kiểm cả hai màu.",
+        "Dừng riêng edge trong khi hai backend chạy. Ghi kết quả, bật lại edge và xác nhận hồi phục."
+      ],
+      "expected": "Khi green dừng, các GET thành công trả blue. Khi phục hồi thấy lại cả hai. Khi edge dừng, URL công khai của lab mất kết nối.",
+      "hints": [
+        "Theo dõi từng dịch vụ bằng compose ps.",
+        "Cho phép thời gian phát hiện và khôi phục.",
+        "Hai bản ứng dụng không nhân đôi proxy hay máy chủ vật lý."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l03",
+      "brief_revision": "1.1",
+      "next_options": [
+        "S19-L04",
+        "S19-L05"
+      ]
+    },
+    {
+      "id": "S19-L04",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Phiên đăng nhập khi có nhiều bản API",
+      "tier": "D",
+      "target": "G",
+      "kind": "lesson",
+      "prerequisites": [
+        "S19-L03",
+        "S11-L06"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l04"
+      ],
+      "lesson": "lessons/S19-L04.md",
+      "answer": "answers/S19-L04.txt",
+      "review": "reviews/S19-L04.md",
+      "environment": "Giấy hoặc Markdown. Ghi rõ các giả định.",
+      "task": "Trace a session across two instances.",
+      "criteria": "Giải thích vì sao cùng DB nghiệp vụ chưa có nghĩa cùng kho phiên. Chỉ rõ đây là mô hình, chưa chạy Spring Session.",
+      "hint": "Cookie chỉ mang thông tin nhận dạng phiên trong ví dụ.",
+      "recall": "So với cấu hình luôn đưa một người về A. Nếu A dừng thì còn lợi ích gì, mất gì?",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l04-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l04",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Why might a valid login look lost?",
+      "fixture": "Mô phỏng trên giấy. Hai API A và B dùng chung DB nghiệp vụ nhưng lưu phiên riêng trong RAM. A tạo phiên S1. Giả sử trình duyệt vẫn gửi đúng cookie S1 khi gọi GET /api/auth/me ở B rồi A.",
+      "practice_steps": [
+        "Vẽ kho phiên của mỗi bên trước và sau login.",
+        "Dự đoán hai mã HTTP rồi thay bằng kho phiên dùng chung, cùng cấu hình và thời hạn.",
+        "Cho B logout thành công với CSRF hợp lệ. Kiểm GET me ở A sau khi việc xóa phiên đã có hiệu lực."
+      ],
+      "expected": "Kho riêng cho 401 tại B và 200 tại A. Kho chung cho 200 ở cả hai trước logout và 401 ở A sau logout.",
+      "hints": [
+        "Cookie chỉ mang thông tin nhận dạng phiên trong ví dụ.",
+        "Kiểm tra từng máy có tra được S1 không.",
+        "Đăng xuất cần làm mất hiệu lực phiên ở nơi mọi máy cùng tra."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l04",
+      "brief_revision": "1.1",
+      "next_options": [
+        "S19-L05",
+        "S19-L07"
+      ]
+    },
+    {
+      "id": "S19-L05",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Bản sao đọc và độ trễ sao chép",
+      "tier": "D",
+      "target": "G",
+      "kind": "lesson",
+      "prerequisites": [
+        "S19-L01",
+        "S12-L04"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l05"
+      ],
+      "lesson": "lessons/S19-L05.md",
+      "answer": "answers/S19-L05.txt",
+      "review": "reviews/S19-L05.md",
+      "environment": "Giấy hoặc Markdown. Ghi rõ các giả định.",
+      "task": "Choose where to read after a write.",
+      "criteria": "Phân biệt độ trễ hiển thị và mất dữ liệu. Không dùng bản sao chậm để chốt quyền hay ghi đè phiên bản.",
+      "hint": "Tách kịch bản bình thường và sự cố.",
+      "recall": "Nếu bản sao cần 2 giây và báo cáo chỉ cho trễ 1 giây, thiết kế cách chuyển nguồn đọc hoặc hoãn báo cáo.",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l05-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l05",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Can a successful write be followed by an old read?",
+      "fixture": "Mô phỏng một phiếu có phiên bản 3. Máy chính xác nhận bản 4 ở 100 ms, bản sao áp dụng xong lúc 450 ms. Không có lần ghi khác. Cùng người đọc vẫn có quyền.",
+      "practice_steps": [
+        "Vẽ thời điểm đọc lúc 120 và 500 ms trên cả hai máy.",
+        "Chọn nơi đọc cho màn hình vừa sửa và báo cáo chấp nhận trễ một giây.",
+        "Nếu máy chính mất kết nối lúc 200 ms, liệt kê dữ kiện cần biết trước khi chuyển vai trò."
+      ],
+      "expected": "Ở 120 ms, máy chính có bản 4, bản sao có bản 3. Ở 500 ms cả hai có bản 4 trong kịch bản không sự cố. Độ trễ áp dụng là 350 ms.",
+      "hints": [
+        "Tách kịch bản bình thường và sự cố.",
+        "So thời điểm truy vấn với lúc bản sao áp dụng xong.",
+        "Chưa áp dụng thay đổi không đồng nghĩa chưa nhận nhật ký ghi."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l05",
+      "brief_revision": "1.1",
+      "next_options": [
+        "S19-L07",
+        "S19-L02",
+        "S19-L03",
+        "S19-L04",
+        "S19-L06"
+      ]
+    },
+    {
+      "id": "S19-L06",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Cache phân tán và dữ liệu cũ",
+      "tier": "D",
+      "target": "H",
+      "kind": "lesson",
+      "prerequisites": [
+        "S19-L05",
+        "S14-L03"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l06"
+      ],
+      "lesson": "lessons/S19-L06.md",
+      "answer": "answers/S19-L06.txt",
+      "review": "reviews/S19-L06.md",
+      "environment": "Redis lab riêng ở S14-L03 và bảng thời gian giả lập.",
+      "task": "Simulate two writers using one Redis cache.",
+      "criteria": "So sánh chia khóa sang nhiều nút với sao chép một phần dữ liệu. Một Redis đơn chỉ kiểm thứ tự ghi và TTL.",
+      "hint": "Giá trị A đọc có trước lần ghi của B.",
+      "recall": "Nếu quyền đọc bị thu hồi ngay sau khi ghi cache, chỉ ra bước nào phải chặn phản hồi dù khóa vẫn còn.",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l06-1.1",
+      "contracts": [],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l06",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "Can evicting a key still lead to stale data?",
+      "fixture": "Hai API dùng cache chung. A đọc phiếu giả bản 6 lúc 0 s. B ghi bản 7 rồi xóa cache ở 1 s. A ghi bản 6 vào cache ở 2 s với TTL 30 s. Không có lần ghi tiếp.",
+      "practice_steps": [
+        "Vẽ DB và cache tại 0, 1, 2, 3 và 33 giây.",
+        "Đề xuất cách tránh ghi ngược bản cũ và cách kiểm phạm vi người dùng trước khi trả cache.",
+        "Dùng một khóa giả mới trong Redis để thử SET → DEL → SET. Ghi giá trị lúc 3 giây và kiểm khóa còn tồn tại sau khi hết hạn không."
+      ],
+      "expected": "Ở 3 s, DB mô phỏng có bản 7 nhưng cache có thể trả 6. Hết hạn khóa chỉ tạo cache miss. Phải đọc lại nguồn chuẩn trong phạm vi quyền.",
+      "hints": [
+        "Giá trị A đọc có trước lần ghi của B.",
+        "TTL bắt đầu từ lần SET sau cùng.",
+        "Xóa khóa cũng làm mất dấu phiên bản nếu bạn chỉ so với giá trị trong khóa đó."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l06",
+      "brief_revision": "1.1",
+      "next_options": [
+        "S19-L07",
+        "S19-L02",
+        "S19-L03",
+        "S19-L04"
+      ]
+    },
+    {
+      "id": "S19-L07",
+      "stage": "S19",
+      "stage_title": "Mở rộng và thiết kế hệ thống",
+      "title": "Thiết kế Support Desk dưới tải",
+      "tier": "D",
+      "target": "G",
+      "kind": "gate",
+      "prerequisites": [
+        "S19-L04",
+        "S19-L05"
+      ],
+      "readings": [
+        "../knowledge/22-system-design.md#s19-l07"
+      ],
+      "lesson": "lessons/S19-L07.md",
+      "answer": "answers/S19-L07.txt",
+      "review": "reviews/S19-L07.md",
+      "environment": "Giấy hoặc Markdown. Ghi rõ các giả định.",
+      "task": "Defend the smallest design that meets a target.",
+      "criteria": "Phân biệt mục tiêu 60 giây với số đo thật. Nêu điểm lỗi còn lại và chỗ phải kiểm tải. Có thể dùng bảng công việc trong DB cùng giao dịch, chưa cần broker riêng.",
+      "hint": "Tính công suất sau khi mất một API.",
+      "recall": "Đỉnh giảm còn 60 nhưng DB ghi đã bão hòa. Đánh giá lại số API, chọn số đo và một thay đổi cần thử trước khi tách dịch vụ.",
+      "milestone": "Extension S19",
+      "contract_version": "lab-s19-l07-1.1",
+      "contracts": [
+        "project/ARCHITECTURE.md",
+        "project/SPEC.md",
+        "project/API_CONTRACT.md"
+      ],
+      "review_guide": "_support/GRADING_GUIDE.md",
+      "hint_file": "_support/HINTS.md#s19-l07",
+      "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
+      "next_suggested": null,
+      "question": "What must stay correct when a node fails?",
+      "fixture": "Bài thiết kế Tickets mốc F. Đỉnh 180 yêu cầu/giây, mỗi API chịu 100, mất một API vẫn phải đủ tải. Hai AGENT tranh nhận cùng phiếu OPEN phiên bản 3. Lịch sử và quyền phải đúng ngay, thông báo giả cho phép trễ 60 giây.",
+      "practice_steps": [
+        "**Phần 1 · Tải và phiên.** Vẽ đường đọc và ghi, tính số bản API. Ghi giả định về DB và cách tra phiên khi đổi máy.",
+        "**Phần 2 · Nhận phiếu.** Vẽ hai lệnh claim cùng phiên bản. Đánh dấu lúc kiểm quyền, ghi có điều kiện và lưu lịch sử. Ghi kết quả cho từng AGENT.",
+        "**Phần 3 · Phục hồi.** Vẽ tình huống tiến trình gửi thông báo dừng trước khi xác nhận. Lập bảng ba sự cố theo mẫu. Nêu một thành phần chưa cần thêm."
+      ],
+      "expected": "Tối thiểu 3 API theo giả định. Chỉ một người nhận, phiên bản 4 và đúng một CLAIMED mới. Người thua mất phạm vi đọc nhận 404 sau kiểm lại. Gửi lại sự kiện không lặp tác dụng.",
+      "hints": [
+        "Tính công suất sau khi mất một API.",
+        "Ràng buộc nhận phiếu cần được bảo vệ tại DB.",
+        "Ghi lịch sử và ý định thông báo cùng giao dịch, xử lý lại theo ID sự kiện."
+      ],
+      "walkthrough": "walkthroughs/S19.md#s19-l07",
       "brief_revision": "1.1"
     }
   ]

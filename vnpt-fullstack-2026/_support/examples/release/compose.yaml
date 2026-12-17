@@ -1,0 +1,5 @@
+services:
+  web:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:18088:80"]
+    volumes: ["./${LAB_BUILD:?select a build}.html:/usr/share/nginx/html/index.html:ro"]

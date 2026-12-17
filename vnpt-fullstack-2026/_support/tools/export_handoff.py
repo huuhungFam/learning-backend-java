@@ -38,7 +38,8 @@ def main():
             if not any(relative==entries[key]['answer'] for key in selected):continue
         if relative.startswith('reviews/') and relative!='reviews/README.md':
             if not any(relative==entries[key]['review'] for key in selected):continue
-        if path.suffix.lower() not in {'.md','.txt','.json','.py','.java','.xml','.properties','.sql','.ts','.html','.scss','.css','.mjs','.yaml','.yml'} and path.name not in {'mvnw','mvnw.cmd','Dockerfile'}:continue
+        if path.suffix.lower() not in {'.md','.txt','.json','.py','.java','.xml','.properties','.sql','.ts','.html','.scss','.css','.mjs','.yaml','.yml'} and path.name not in {'mvnw','mvnw.cmd','Dockerfile'}:
+            if relative not in {'_support/examples/release/Release.ps1', '_support/examples/balance/edge.conf'}:continue
         files[relative]=path.read_bytes()
     header=f'''# Handoff snapshot
 

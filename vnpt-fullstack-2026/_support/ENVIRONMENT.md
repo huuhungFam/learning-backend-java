@@ -13,6 +13,23 @@
 | S10/S11 | API và dev proxy `/api` | HTTP thường chạy trước auth; quan sát cookie/token ở đúng origin. |
 | S13 | Docker runtime/Compose rồi Testcontainers | Kiểm điều kiện máy, container/volume thuộc lab riêng; DB ready thật, không chỉ process start. |
 | B/C | MySQL/Redis/Keycloak/broker theo cụm | Chỉ mở thành phần đang học, phiên bản/port/dữ liệu riêng và cách dừng/reset. |
+| D | Chỉ cần JDK 21 ở S18. S17 và S19-L02/L03 dùng Compose. S19-L06 dùng Redis của S14. | Lệnh jfr có trong JDK. Lab nào cần Docker thì kiểm `docker version` và `docker compose version`. |
+
+<a id="lab-docker"></a>
+## Chuẩn bị chung cho các bài Docker tự chọn
+
+1. Chọn **một dòng** dưới đây. Từ `_support/examples/`, chép cả thư mục mẫu vào vùng thực hành riêng. Với events và signals, chép thêm java-basics cạnh nó, giữ `.mvn` và `mvnw.cmd`. Bỏ qua mọi thư mục `target`. Lần đầu cần mạng để tải thư viện và image.
+2. Mở PowerShell ngay trong thư mục mẫu vừa chép, cạnh `compose.yaml`. Chạy `docker compose ls -a` và `Get-NetTCPConnection -State Listen | Select-Object LocalPort`. Khi dựng mới, tên project và các cổng của dòng đã chọn phải còn trống. Nếu bị trùng, kiểm tra chủ sở hữu trước khi tiếp tục.
+3. Chỉ dùng dữ liệu giả trên 127.0.0.1. Quay lại bài bằng liên kết ở cột đầu, chạy từng lệnh và dừng nếu bước chuẩn bị lỗi.
+
+| Bài | Thư mục mẫu | Project Compose | Cổng trên máy |
+| --- | --- | --- | --- |
+| [Phát hành](../walkthroughs/S13.md#s13-l08) | release | vnpt-release-lab | 18088 |
+| [RabbitMQ](../walkthroughs/S16.md#s16-l05) | events | vnpt-events | 15683 |
+| [Giám sát](../walkthroughs/S17.md#setup) | signals | vnpt-signals | API 18087, Prometheus 19090, Grafana 13000 |
+| [Cân tải](../walkthroughs/S19.md#s19-l02) | balance | vnpt-balance | 18089 |
+
+Khi nghỉ, dùng lệnh dừng của đúng bài. Giữ lại bằng chứng trước khi dọn lab.
 
 ## Một cách chạy chính trong mỗi bài
 

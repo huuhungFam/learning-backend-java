@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S18-L02 — Stack, heap và tham chiếu
+Submission status: not submitted
+
+S18-L02-Q1:
+
+
+S18-L02-LAB1:
+
+
+S18-L02-CHECK1:
+
+
+S18-L02-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

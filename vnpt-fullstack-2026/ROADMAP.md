@@ -5,8 +5,9 @@
 ## Đường chính và đường mở rộng
 
 - **A:** S00–S13 cho nền Java/Spring/PostgreSQL/Angular, quyền tài nguyên, test và chạy lại.
-- **B:** MySQL/hiệu năng/Redis ở S14, IAM ở S15, JVM/đồng thời nâng sâu S12-L06/L07. Hoàn thành từng cụm bằng bằng chứng riêng.
+- **B:** MySQL/hiệu năng/Redis ở S14, IAM ở S15, khóa và timeout S12-L06/L07, phát hành cục bộ S13-L08. Hoàn thành từng cụm bằng bằng chứng riêng.
 - **C:** S16 cùng chuyên đề Oracle/legacy; chọn một nhu cầu, không nợ toàn bộ danh sách.
+- **D** gồm ba chặng nâng cao tự chọn, độc lập với C. Chỉ mở khi có câu hỏi muốn giải quyết.
 
 ## Các chặng
 
@@ -29,6 +30,9 @@
 | S14 | Củng cố DB và cache | [S14-L04](lessons/S14-L04.md), tầng B |
 | S15 | Token và IAM | [S15-L04](lessons/S15-L04.md), tầng B |
 | S16 | Chuyên đề theo hướng | [S16-L04](lessons/S16-L04.md), tầng C |
+| S17 | Giám sát và truy vết | [S17-L05](lessons/S17-L05.md), tầng D |
+| S18 | JVM và hiệu năng | [S18-L06](lessons/S18-L06.md), tầng D |
+| S19 | Mở rộng và thiết kế hệ thống | [S19-L07](lessons/S19-L07.md), tầng D |
 
 <a id="chon"></a>
 ## Chọn phần củng cố
@@ -38,6 +42,26 @@ Sau [S12-L05](lessons/S12-L05.md), tuyến A đi thẳng đến [S13-L01](lesson
 - S14 có ba lựa chọn độc lập gồm [MySQL](lessons/S14-L01.md), [đo hiệu năng](lessons/S14-L02.md) và [Redis](lessons/S14-L03.md). Sau một hay nhiều cụm, [tổng kết phần đã chọn](lessons/S14-L04.md).
 - Có thể học [IAM](lessons/S15-L01.md) khi đủ tiên quyết ghi trong bài, kể cả khi bỏ qua S14.
 - [Chuyên đề C](lessons/S16-L01.md) bắt đầu sau S13, tùy mục tiêu.
+
+<a id="mo-rong"></a>
+## Chọn bài mở rộng khi cần
+
+**Bạn có thể dừng ở S13-L07.** Các bài dưới đây không thay đổi tiêu chí của tầng A. Nếu muốn học thêm, chọn một dòng, đọc ví dụ rồi thử trên bản sao riêng. Mỗi buổi tập trung một câu hỏi. [Sơ đồ Support Desk](project/ARCHITECTURE.md) cho thấy mỗi phần giải quyết vấn đề gì.
+
+| Câu hỏi | Bắt đầu khi nào? | Kết quả có thể tự kiểm |
+| --- | --- | --- |
+| Bản mới hỏng, làm sao quay lại? | Sau S13-L07 → [S13-L08](lessons/S13-L08.md) · B | Trang cũ hoạt động và lần phát hành lỗi vẫn được báo |
+| Tin đến hai lần có gây tác dụng hai lần? | Sau S16-L02 → [S16-L05](lessons/S16-L05.md) · C | Đếm lượt giao và tác dụng trên hai hàng đợi RabbitMQ |
+| API còn chạy nhưng trả lỗi ở đâu? | Sau S13-L07 → [S17-L01](lessons/S17-L01.md) · D, 5 bài | Đối chiếu log, số đo và dấu vết của một yêu cầu |
+| Java giữ bộ nhớ ở đâu, nên chỉnh gì? | Sau S12-L03 → [S18-L01](lessons/S18-L01.md) · D, 6 bài | Đọc GC log, JFR và so hai cấu hình bằng JDK 21 |
+| Nếu một máy dừng thì sao? | Sau S13-L07 → [S19-L01](lessons/S19-L01.md) · D, 7 bài | Tính tải, thử Nginx, giải thích thiết kế khi có lỗi |
+
+**S19 có hai nhánh sau L01.** Học nhánh nào trước cũng được.
+
+- Cân tải và phiên đi theo [L02](lessons/S19-L02.md) → [L03](lessons/S19-L03.md) → [L04](lessons/S19-L04.md). L04 cần S11-L06.
+- Bản sao dữ liệu bắt đầu ở [L05](lessons/S19-L05.md) khi đã học S12-L04. Chỉ chọn thêm [L06 về cache](lessons/S19-L06.md) nếu đã học S14-L03.
+
+Xong L04 và L05 là đủ để làm [L07](lessons/S19-L07.md). Có thể chia bài thiết kế thành ba buổi theo ba phần trong đề.
 
 ## Cách chuyển tiếp
 

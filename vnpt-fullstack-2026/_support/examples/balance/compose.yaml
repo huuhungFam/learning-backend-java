@@ -1,0 +1,12 @@
+services:
+  blue:
+    image: nginx:1.28-alpine
+    volumes: ["./blue.html:/usr/share/nginx/html/index.html:ro"]
+  green:
+    image: nginx:1.28-alpine
+    volumes: ["./green.html:/usr/share/nginx/html/index.html:ro"]
+  edge:
+    image: nginx:1.28-alpine
+    depends_on: [blue, green]
+    volumes: ["./edge.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["127.0.0.1:18089:80"]

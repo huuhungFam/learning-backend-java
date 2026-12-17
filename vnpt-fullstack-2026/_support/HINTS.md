@@ -2416,3 +2416,423 @@ Tách process thêm lỗi phân tán và vận hành.
 Nêu dữ liệu/đo lường nào sẽ khiến bạn đổi quyết định.
 
 </details>
+
+<a id="s13-l08"></a>
+## S13-L08
+
+<details><summary>Mức 1</summary>
+
+Một trang bảo trì cũng có thể trả 200.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Đọc cả nội dung lẫn mã thoát.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Previous là bản tốt đang chạy, không cố định là v1.
+
+</details>
+
+<a id="s16-l05"></a>
+## S16-L05
+
+<details><summary>Mức 1</summary>
+
+Một sự kiện phát tới cả hai hàng đợi.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Tính số ID khác nhau bên trong từng hàng.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Mỗi nack kèm requeue ở đây tăng số lượt giao thêm một, không sinh ID mới.
+
+</details>
+
+<a id="s17-l01"></a>
+## S17-L01
+
+<details><summary>Mức 1</summary>
+
+Lọc theo kết quả trước.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Chọn trường trace thay vì tên thread.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Dùng chính giá trị trace ở dòng end để tìm ngược các dòng phase.
+
+</details>
+
+<a id="s17-l02"></a>
+## S17-L02
+
+<details><summary>Mức 1</summary>
+
+Chọn đúng họ số liệu lab_calls_total.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Lấy số sau trừ số trước trong cùng tiến trình.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Mẫu số là tổng hai chênh lệch, không cộng lần đọc health.
+
+</details>
+
+<a id="s17-l03"></a>
+## S17-L03
+
+<details><summary>Mức 1</summary>
+
+Truy vấn đúng job.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Đừng dừng toàn bộ Compose.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Phân biệt yêu cầu đọc /actuator/prometheus với yêu cầu tới /demo.
+
+</details>
+
+<a id="s17-l04"></a>
+## S17-L04
+
+<details><summary>Mức 1</summary>
+
+Kiểm tra nguồn Lab trước khi sửa truy vấn.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Dùng đúng khung thời gian và nhãn result.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+So từng chuỗi với giá trị ban đầu của chính nó.
+
+</details>
+
+<a id="s17-l05"></a>
+## S17-L05
+
+<details><summary>Mức 1</summary>
+
+Số liệu cho biết có bao nhiêu lượt lỗi.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Tra log theo từng trace của hai lỗi.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Ghép parent với span, không dùng ID của cả trace làm ID cha.
+
+</details>
+
+<a id="s18-l01"></a>
+## S18-L01
+
+<details><summary>Mức 1</summary>
+
+Phân biệt file mã nguồn và file lớp.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Tìm tên allocate trong phần thân main.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Chỉ thay tham số dòng lệnh, theo dõi giá trị kept.
+
+</details>
+
+<a id="s18-l02"></a>
+## S18-L02
+
+<details><summary>Mức 1</summary>
+
+Vẽ khung gọi trước khi vẽ đối tượng.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Tham số Java nhận bản sao giá trị tham chiếu.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Xóa một mũi tên không xóa hàng đợi mà main đang giữ.
+
+</details>
+
+<a id="s18-l03"></a>
+## S18-L03
+
+<details><summary>Mức 1</summary>
+
+Mỗi vòng tạo 64 mảng.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Một mảng có 64 KiB dữ liệu.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+So tổng cấp phát trong cả lượt với số mảng còn được hàng giữ tại một thời điểm.
+
+</details>
+
+<a id="s18-l04"></a>
+## S18-L04
+
+<details><summary>Mức 1</summary>
+
+Xem dãy kept trước khi xem RAM toàn máy.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Kiểm tra điều kiện gọi removeFirst.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Nếu hàng đã đạt trần mà tiến trình vẫn tăng, cần thêm bằng chứng về đối tượng khác.
+
+</details>
+
+<a id="s18-l05"></a>
+## S18-L05
+
+<details><summary>Mức 1</summary>
+
+Kiểm tra tên file và số sự kiện trước.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Tìm ObjectAllocationSample rồi xem stackTrace.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Đọc từ khung HeapLab.allocate tới main, so với thao tác thêm vào hàng đợi.
+
+</details>
+
+<a id="s18-l06"></a>
+## S18-L06
+
+<details><summary>Mức 1</summary>
+
+Chỉ thay một yếu tố giữa A và B.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Một lần GC dài có thể quan trọng hơn nhiều lần ngắn.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Sắp ba tổng tăng dần rồi lấy giá trị ở giữa.
+
+</details>
+
+<a id="s19-l01"></a>
+## S19-L01
+
+<details><summary>Mức 1</summary>
+
+Chia tải cho số bản còn phục vụ.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Kiểm cả trước và sau sự cố.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Làm tròn lên số bản đủ phục vụ rồi cộng một bản dự phòng.
+
+</details>
+
+<a id="s19-l02"></a>
+## S19-L02
+
+<details><summary>Mức 1</summary>
+
+Xem mục ports trước.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Xem tên sau proxy_pass trong edge.conf.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Đếm nội dung từng phản hồi và so với số dòng GET mới ở từng backend.
+
+</details>
+
+<a id="s19-l03"></a>
+## S19-L03
+
+<details><summary>Mức 1</summary>
+
+Theo dõi từng dịch vụ bằng compose ps.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Cho phép thời gian phát hiện và khôi phục.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Hai bản ứng dụng không nhân đôi proxy hay máy chủ vật lý.
+
+</details>
+
+<a id="s19-l04"></a>
+## S19-L04
+
+<details><summary>Mức 1</summary>
+
+Cookie chỉ mang thông tin nhận dạng phiên trong ví dụ.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Kiểm tra từng máy có tra được S1 không.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Đăng xuất cần làm mất hiệu lực phiên ở nơi mọi máy cùng tra.
+
+</details>
+
+<a id="s19-l05"></a>
+## S19-L05
+
+<details><summary>Mức 1</summary>
+
+Tách kịch bản bình thường và sự cố.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+So thời điểm truy vấn với lúc bản sao áp dụng xong.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Chưa áp dụng thay đổi không đồng nghĩa chưa nhận nhật ký ghi.
+
+</details>
+
+<a id="s19-l06"></a>
+## S19-L06
+
+<details><summary>Mức 1</summary>
+
+Giá trị A đọc có trước lần ghi của B.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+TTL bắt đầu từ lần SET sau cùng.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Xóa khóa cũng làm mất dấu phiên bản nếu bạn chỉ so với giá trị trong khóa đó.
+
+</details>
+
+<a id="s19-l07"></a>
+## S19-L07
+
+<details><summary>Mức 1</summary>
+
+Tính công suất sau khi mất một API.
+
+</details>
+
+<details><summary>Mức 2</summary>
+
+Ràng buộc nhận phiếu cần được bảo vệ tại DB.
+
+</details>
+
+<details><summary>Mức 3</summary>
+
+Ghi lịch sử và ý định thông báo cùng giao dịch, xử lý lại theo ID sự kiện.
+
+</details>

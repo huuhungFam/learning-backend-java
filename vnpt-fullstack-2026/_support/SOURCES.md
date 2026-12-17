@@ -49,3 +49,9 @@ Khi đổi API/major, ghi phiên bản và chạy lại mẫu trước khi công
 ## Khả năng truy cập trong lần kiểm cuối
 
 Kiểm HTTP HEAD ban đầu trên 60 URL: 54 trả 200, 6 bị chặn/lỗi kết nối (MySQL manual, một LinkedIn, VNPT AI và ba TopCV). Đây là kiểm đường dẫn, không phải kiểm nội dung hoặc kết luận URL đã chết. Giữ nguồn chính thức và nhãn hạn chế phù hợp. Xem [bản ghi](verification/EXTERNAL_LINK_CHECK.json); nguồn tuyển dụng cần mở lại nội dung khi dùng làm căn cứ mới.
+
+## Tra cứu thêm cho lab tự chọn
+
+- [Docker Compose và tên dịch vụ](https://docs.docker.com/compose/how-tos/networking/) giải thích vì sao Prometheus gọi API theo tên api trong khi trình duyệt dùng cổng máy học.
+- [RabbitMQ về xác nhận](https://www.rabbitmq.com/docs/confirms) giúp phân biệt bên phát với bên nhận. [Bài mẫu fanout](https://www.rabbitmq.com/tutorials/tutorial-three-java) minh họa cách phân phối.
+- Các chương [giám sát](../knowledge/20-observability.md), [JVM](../knowledge/21-jvm-performance.md) và [thiết kế](../knowledge/22-system-design.md) dẫn tới tài liệu của từng công cụ ngay tại chủ đề.

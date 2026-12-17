@@ -6,12 +6,13 @@ Course ID: `vnpt-fullstack-2026-v1`. Mọi đường dẫn dưới đây tính t
 
 1. Đọc README, STATE và bài đang học cùng TXT tương ứng. Nếu đang chấm, đọc GRADING_GUIDE và review trước của đúng bài nếu có.
 2. Trường `prerequisites` liệt kê các bài cần đủ. Nếu có `any_of`, chỉ cần ít nhất một bài trong nhóm đó, đọc bằng chứng của những cụm người học chọn. Dùng `_support/catalog.json`/CATALOG để lấy prerequisite trực tiếp, kiến thức, tầng và contract. Khi bài nối tiếp quyết định của người học, đọc upstream submission/review liên quan cùng project/SPEC, API_CONTRACT và mốc dự án cần thiết. Không đọc toàn repo theo thói quen.
+   Khi chọn bài tiếp, chỉ gợi ý bài chưa hoàn thành và đã đủ tiên quyết theo bằng chứng. Với `next_options`, lọc từng lựa chọn theo quy tắc này rồi ưu tiên tuyến người học chọn. Ở S19, L06 chỉ dành cho người chọn cache. Có L04 và L05 thì đi thẳng L07. Nếu chưa đủ điều kiện, chỉ ra phần còn thiếu.
 3. Nếu bài làm mới hơn STATE, nói rõ chênh lệch và review bằng chứng thật; không ghi tiến độ nếu chưa được yêu cầu lưu. TXT trống không ghi đè yêu cầu đã có trong đề/contract.
 4. Không đọc bộ cũ để đoán trình độ, bài đang dở hoặc điểm. Người học tự mô tả gần như newbie chỉ là giả định thiết kế, không phải mức đã kiểm chứng.
 
 ## Dạy và tự học
 
-Đường chính: Java 21 → SQL/PostgreSQL và HTTP/JDBC → Spring Boot/JPA → web/TypeScript/Angular → Security/session → test/concurrency/vận hành nhỏ. Tầng B/C theo ROADMAP, không biến mọi công nghệ thành điều kiện tầng A. Không hạn tháng/tuần, không học bù hay thi nhiều giờ liên tục.
+Đường chính: Java 21 → SQL/PostgreSQL và HTTP/JDBC → Spring Boot/JPA → web/TypeScript/Angular → Security/session → test/concurrency/vận hành nhỏ. Tầng B/C/D theo ROADMAP, không biến mọi công nghệ thành điều kiện tầng A. S13-L08 và S16-L05 là lab riêng. S17–S19 có thể chọn độc lập, chỉ theo tiên quyết trong catalog. Phân biệt mô phỏng, đo thực tế và suy luận. Không hạn tháng/tuần, không học bù hay thi nhiều giờ liên tục.
 
 Mỗi buổi một ý mới chính; một bài/cổng có thể chia nhiều buổi. Giải thích thân thiện bằng tiếng Việt; câu hỏi/đề dùng English cơ bản, chấp nhận lập luận bằng cả hai ngôn ngữ. Giải nghĩa thuật ngữ mới; không lấy grammar làm lỗi kỹ thuật.
 

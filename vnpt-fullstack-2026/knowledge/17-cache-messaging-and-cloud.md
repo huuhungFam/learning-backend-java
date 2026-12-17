@@ -38,3 +38,28 @@ Tự kiểm tra: worker nhận cùng message hai lần; bạn muốn điều gì
 - **Hàng đợi** · Consumer xử lý xong nhưng dừng trước khi xác nhận. Khi nhận lại cùng sự kiện, làm sao tránh cộng điểm hai lần? Với email bên ngoài, cần kiểm tra riêng cơ chế chống gửi trùng.
 
 [Walkthrough S14](../walkthroughs/S14.md) · [S16](../walkthroughs/S16.md)
+
+<a id="s16-l05"></a>
+## S16-L05 · Một sự kiện, hai bên nhận (C, tự chọn)
+
+Khi tạo phiếu E1, ta muốn vừa gửi thông báo vừa ghi nhận hoạt động. RabbitMQ là máy chủ nhận và chuyển tin (broker). Trong mẫu, bộ định tuyến fanout gửi một bản đến mỗi hàng đợi đã nối.
+
+```text
+                              ┌→ hàng notice → thông báo
+Ứng dụng phát E1 → fanout ────┤
+                              └→ hàng audit  → ghi nhận hoạt động
+```
+
+Hai hàng riêng giúp cả hai bên nhận E1. Nếu cùng lấy từ một hàng, hai bên sẽ chia việc.
+
+| Tín hiệu | Ai gửi? | Ý nghĩa |
+| --- | --- | --- |
+| Publisher confirm | Broker → bên phát | Broker xác nhận lần gửi. Bên nhận có thể chưa xử lý. |
+| Ack | Bên nhận → broker | Đã xử lý xong lượt giao này. |
+| Nack kèm requeue | Bên nhận → broker | Đưa tin về hàng để giao lại. |
+
+Ví dụ notice xử lý E1 rồi yêu cầu giao lại. Khi gặp E1 lần nữa, notice bỏ qua tác dụng lặp. Audit vẫn xử lý E1 một lần. Đây là cách xử lý lặp mà kết quả không đổi (idempotent). Kiểm ID **riêng cho từng bên** vì hai lần phát mới cùng ID có thể đều có `redelivery=false`.
+
+Mẫu giữ ID trong RAM, khi tắt sẽ mất. Khi cần chống trùng qua lần khởi động lại, xem [ví dụ lưu ID cùng thay đổi nghiệp vụ](../walkthroughs/S16.md).
+
+[Fanout](https://www.rabbitmq.com/tutorials/tutorial-three-java) · [Xác nhận của RabbitMQ](https://www.rabbitmq.com/docs/confirms) · [Chạy mẫu](../walkthroughs/S16.md#s16-l05)

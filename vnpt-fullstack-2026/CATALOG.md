@@ -6,6 +6,8 @@ Bản nội dung 1.1: mỗi bài có câu hỏi, dữ liệu, ít nhất 3 bư�
 
 Tầng A đi S00–S13; sau S12-L05 đi S13-L01, S12-L06/L07 là củng cố B. S08 có thể bắt đầu sau HTTP S05-L01; phần fetch dùng API mẫu hoặc S06. S14/S15 là các cụm B sau điều kiện của chúng; S16 là C. S14-L01/L02/L03 độc lập. Chọn ít nhất một cụm để tổng kết tại S14-L04. S15 không phụ thuộc S14.
 
+S13-L08 (B) và S16-L05 (C) là lab riêng. [S17–S19](ROADMAP.md#mo-rong) thuộc D, có thể chọn độc lập. Cột Extension chỉ bài mở rộng, không tạo mốc dự án mới.
+
 [Roadmap](ROADMAP.md) · [Cách học](STUDY_GUIDE.md) · [Phạm vi dự án](project/SPEC.md) · [Contract](project/API_CONTRACT.md) · [Máy đọc: catalog.json](_support/catalog.json)
 
 ## S00 — Làm quen với chương trình
@@ -180,6 +182,7 @@ Tầng A đi S00–S13; sau S12-L05 đi S13-L01, S12-L06/L07 là củng cố B. 
 | [S13-L05 — Testcontainers](lessons/S13-L05.md) | A / T | [S13-L04](lessons/S13-L04.md) | [Test từng ranh giới](knowledge/13-testing-and-software-design.md#integration) | G |
 | [S13-L06 — Backup, restore và runbook](lessons/S13-L06.md) | A / T | [S13-L05](lessons/S13-L05.md) | [Log, backup và khôi phục](knowledge/15-linux-docker-and-ci.md#operations) | G |
 | [S13-L07 — Ôn vận hành nhỏ](lessons/S13-L07.md) | A / T | [S13-L06](lessons/S13-L06.md) | [Log, backup và khôi phục](knowledge/15-linux-docker-and-ci.md#operations) | G |
+| [S13-L08 — Đưa bản mới lên máy và quay lui](lessons/S13-L08.md) | B / H | [S13-L07](lessons/S13-L07.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#s13-l08) | Extension S13 |
 
 ## S14 — Củng cố DB và cache
 
@@ -207,3 +210,37 @@ Tầng A đi S00–S13; sau S12-L05 đi S13-L01, S12-L06/L07 là củng cố B. 
 | [S16-L02 — Event và ranh giới dịch vụ](lessons/S16-L02.md) | C / G/H | [S16-L01](lessons/S16-L01.md) | [Event stream và ranh giới transaction](knowledge/17-cache-messaging-and-cloud.md#events) | Specialization |
 | [S16-L03 — Cloud, hệ thống cũ hoặc Kubernetes](lessons/S16-L03.md) | C / G/H | [S16-L02](lessons/S16-L02.md) | [Cloud căn bản và Kubernetes](knowledge/17-cache-messaging-and-cloud.md#cloud), [Oracle và PL/SQL](knowledge/18-enterprise-and-legacy-bridge.md#oracle), [Servlet, JSP và hệ thống web truyền thống](knowledge/18-enterprise-and-legacy-bridge.md#servlet) | Specialization |
 | [S16-L04 — Tổng kết hướng mở rộng](lessons/S16-L04.md) | C / G/H | [S16-L03](lessons/S16-L03.md) | [Tách dịch vụ có chi phí](knowledge/17-cache-messaging-and-cloud.md#distributed) | Specialization |
+| [S16-L05 — Phát sự kiện và xử lý giao lại bằng RabbitMQ](lessons/S16-L05.md) | C / H | [S16-L02](lessons/S16-L02.md) | [Đọc](knowledge/17-cache-messaging-and-cloud.md#s16-l05) | Extension S16 |
+
+## S17 — Giám sát và truy vết
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S17-L01 — Lần theo một yêu cầu trong log](lessons/S17-L01.md) | D / H | [S13-L07](lessons/S13-L07.md) | [Đọc](knowledge/20-observability.md#s17-l01) | Extension S17 |
+| [S17-L02 — Actuator và bộ đếm theo kết quả](lessons/S17-L02.md) | D / H | [S17-L01](lessons/S17-L01.md) | [Đọc](knowledge/20-observability.md#s17-l02) | Extension S17 |
+| [S17-L03 — Prometheus thu thập số liệu](lessons/S17-L03.md) | D / H | [S17-L02](lessons/S17-L02.md) | [Đọc](knowledge/20-observability.md#s17-l03) | Extension S17 |
+| [S17-L04 — Grafana và cách đọc biểu đồ](lessons/S17-L04.md) | D / H | [S17-L03](lessons/S17-L03.md) | [Đọc](knowledge/20-observability.md#s17-l04) | Extension S17 |
+| [S17-L05 — Ghép trace và chẩn đoán sự cố](lessons/S17-L05.md) | D / H | [S17-L04](lessons/S17-L04.md) | [Đọc](knowledge/20-observability.md#s17-l05) | Extension S17 |
+
+## S18 — JVM và hiệu năng
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S18-L01 — Từ mã nguồn tới JVM](lessons/S18-L01.md) | D / H | [S12-L03](lessons/S12-L03.md) | [Đọc](knowledge/21-jvm-performance.md#s18-l01) | Extension S18 |
+| [S18-L02 — Stack, heap và tham chiếu](lessons/S18-L02.md) | D / H | [S18-L01](lessons/S18-L01.md) | [Đọc](knowledge/21-jvm-performance.md#s18-l02) | Extension S18 |
+| [S18-L03 — Đọc log thu gom rác](lessons/S18-L03.md) | D / H | [S18-L02](lessons/S18-L02.md) | [Đọc](knowledge/21-jvm-performance.md#s18-l03) | Extension S18 |
+| [S18-L04 — Phân biệt giữ dữ liệu với rò rỉ](lessons/S18-L04.md) | D / H | [S18-L03](lessons/S18-L03.md) | [Đọc](knowledge/21-jvm-performance.md#s18-l04) | Extension S18 |
+| [S18-L05 — Tìm nơi cấp phát bằng JFR](lessons/S18-L05.md) | D / H | [S18-L04](lessons/S18-L04.md) | [Đọc](knowledge/21-jvm-performance.md#s18-l05) | Extension S18 |
+| [S18-L06 — Đánh giá một thay đổi cấu hình JVM](lessons/S18-L06.md) | D / H | [S18-L05](lessons/S18-L05.md) | [Đọc](knowledge/21-jvm-performance.md#s18-l06) | Extension S18 |
+
+## S19 — Mở rộng và thiết kế hệ thống
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S19-L01 — Ước lượng tải trước khi mở rộng](lessons/S19-L01.md) | D / G | [S13-L07](lessons/S13-L07.md) | [Đọc](knowledge/22-system-design.md#s19-l01) | Extension S19 |
+| [S19-L02 — Cân bằng tải qua một địa chỉ](lessons/S19-L02.md) | D / H | [S19-L01](lessons/S19-L01.md) | [Đọc](knowledge/22-system-design.md#s19-l02) | Extension S19 |
+| [S19-L03 — Khả dụng và điểm lỗi duy nhất](lessons/S19-L03.md) | D / H | [S19-L02](lessons/S19-L02.md) | [Đọc](knowledge/22-system-design.md#s19-l03) | Extension S19 |
+| [S19-L04 — Phiên đăng nhập khi có nhiều bản API](lessons/S19-L04.md) | D / G | [S19-L03](lessons/S19-L03.md), [S11-L06](lessons/S11-L06.md) | [Đọc](knowledge/22-system-design.md#s19-l04) | Extension S19 |
+| [S19-L05 — Bản sao đọc và độ trễ sao chép](lessons/S19-L05.md) | D / G | [S19-L01](lessons/S19-L01.md), [S12-L04](lessons/S12-L04.md) | [Đọc](knowledge/22-system-design.md#s19-l05) | Extension S19 |
+| [S19-L06 — Cache phân tán và dữ liệu cũ](lessons/S19-L06.md) | D / H | [S19-L05](lessons/S19-L05.md), [S14-L03](lessons/S14-L03.md) | [Đọc](knowledge/22-system-design.md#s19-l06) | Extension S19 |
+| [S19-L07 — Thiết kế Support Desk dưới tải](lessons/S19-L07.md) | D / G | [S19-L04](lessons/S19-L04.md), [S19-L05](lessons/S19-L05.md) | [Đọc](knowledge/22-system-design.md#s19-l07) | Extension S19 |

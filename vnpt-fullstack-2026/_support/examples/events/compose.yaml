@@ -1,0 +1,8 @@
+services:
+  broker:
+    image: rabbitmq:4-alpine
+    tmpfs: ["/var/lib/rabbitmq:uid=100,gid=101,mode=0700"]
+    environment:
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: demo-local-only
+    ports: ["127.0.0.1:15683:5672"]

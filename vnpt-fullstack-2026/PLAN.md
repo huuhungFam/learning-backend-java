@@ -6,7 +6,9 @@
 
 **Cách dùng** · Mở [hướng dẫn học](STUDY_GUIDE.md) để bắt đầu. Dùng [mục lục](CATALOG.md) để tra bài. Kế hoạch này lưu lý do chọn công nghệ, phạm vi và các quyết định trước đây.
 
-**Lần rà soát tự học** · Giữ 17 chặng, 115 bài và 345 gợi ý. Rút gọn phần hướng dẫn lặp, bổ sung [các bước tích hợp Tickets](project/MILESTONES.md#tich-hop) và tách [ba lựa chọn của S14](ROADMAP.md#chon). Các mục ở phần nhật ký phản ánh thời điểm lập kế hoạch.
+**Hiện tại** · 20 chặng, 135 bài, 405 gợi ý. [20 bài bổ sung](ROADMAP.md#mo-rong) đều tự chọn. Tuyến A vẫn kết thúc ở S13-L07. Xem [kiến trúc qua năm bước](project/ARCHITECTURE.md).
+
+**Đợt rà soát trước khi mở rộng** · Giữ 17 chặng, 115 bài và 345 gợi ý. Rút gọn phần hướng dẫn lặp, bổ sung [các bước tích hợp Tickets](project/MILESTONES.md#tich-hop) và tách [ba lựa chọn của S14](ROADMAP.md#chon). Các mục ở phần nhật ký phản ánh thời điểm lập kế hoạch.
 
 Lịch sử · [Bản 1.1](_support/verification/REVISION_REVIEW.md) · [Kiểm chứng trước xuất bản](_support/verification/BEGINNER_READINESS.md) · [Dọn nhánh](_support/verification/BRANCH_CLEANUP.md).
 
@@ -31,10 +33,11 @@ Nhánh Git vẫn chia sẻ lịch sử và các file sẵn có của repository.
 | Tầng | Phạm vi | Ý nghĩa hoàn thành |
 | --- | --- | --- |
 | A — Nền Fullstack | Phần nền của S00–S13, các mốc sản phẩm A–G | Tự xây, giải thích, kiểm thử và chạy lại được ứng dụng Java/Spring/PostgreSQL/Angular có bảo mật cơ bản. Chuyên đề nâng sâu được ghi riêng không chặn mốc này. |
-| B — Củng cố stack | S14: MySQL, hiệu năng/Redis; S15: JWT/OAuth2/OIDC/Keycloak; S12-L06 và S12-L07 | Là phần học tiếp được đề xuất để bao quát stack mục tiêu. Có thể hoàn thành từng cụm, không phải điều kiện công nhận tầng A. |
+| B — Củng cố stack | S14: MySQL, hiệu năng/Redis; S15: JWT/OAuth2/OIDC/Keycloak; S12-L06/L07 và lab phát hành S13-L08 | Là phần học tiếp được đề xuất để bao quát stack mục tiêu. Có thể hoàn thành từng cụm, không phải điều kiện công nhận tầng A. |
 | C — Chuyên đề chọn theo hướng | Oracle/PLSQL, Java web cũ, messaging/hệ phân tán/cloud/Kubernetes ở S16 và chuyên đề liên quan | Chọn theo nhu cầu hoặc sở thích sau nền tảng; không bắt học sâu mọi công nghệ để kết thúc chương trình chính. |
+| D — Nâng cao tự chọn | S17 giám sát, S18 JVM, S19 thiết kế | Chọn chặng theo nhu cầu, không cần hoàn tất tầng C. |
 
-Tầng A là cột mốc năng lực của bộ học, không tương đương chức danh hay cam kết tuyển dụng. “Học đầy đủ stack đề xuất” gồm A và các cụm B đã nêu; tầng C có thể bổ sung dần. Không có hạn hoàn thành cho bất kỳ tầng nào.
+Tầng A là cột mốc năng lực của bộ học, không tương đương chức danh hay cam kết tuyển dụng. Giữ các cụm B ban đầu để củng cố stack. S13-L08, tầng C và D có thể bổ sung dần. Không có hạn hoàn thành cho bất kỳ tầng nào.
 
 Ba mức đích dùng trong chương trình: **G — giải thích được**, **H — thực hành được với hướng dẫn**, **T — tự làm được một biến thể và kiểm chứng**. Đây là yêu cầu đầu ra của nội dung, chưa phải mức đã đạt của người học. Quy trình thu bằng chứng nằm ở phần 5.2.
 
@@ -45,9 +48,10 @@ Ba mức đích dùng trong chương trình: **G — giải thích được**, *
 | S08–S10: web nền, TypeScript, Angular và tích hợp | T cho luồng giao diện chính; không yêu cầu tự xây UI kit hoặc state framework. |
 | S11: xác thực, quyền tài nguyên và bảo vệ session | T cho cấu hình/hành vi đã học và test âm; cơ chế mật mã ở G. |
 | S12 phần nền: module, shared state, xung đột và test hệ thống | T cho một cách xử lý xung đột; G/H cho JVM và đồng thời căn bản. |
-| S13 phần nền: chạy lại, đóng gói, CI, log và phục hồi lab | T theo runbook đã xác định; hạ tầng chuyên sâu ở H hoặc tầng C. |
+| S13 phần nền: chạy lại, đóng gói, CI, log và phục hồi lab | T theo runbook đã xác định. Lab phát hành cục bộ S13-L08 ở B có đích H. |
 | S14/S15: chuyển đổi DBMS, cache và IAM | H cho tích hợp mẫu, sau đó T cho một thay đổi nhỏ và kiểm chứng trong từng cụm được chọn hoàn thành. |
 | Tầng C | G để định vị; H/T chỉ với lab chuyên đề đã chọn, không áp cho toàn bộ danh mục. |
+| Tầng D | H cho các lab có hướng dẫn, G cho bài tính và thiết kế trên giấy. |
 
 Số chặng thể hiện thứ tự đọc mặc định, không phải mọi chặng trước đều là tiên quyết bắt buộc. Các nhánh độc lập và điều kiện cụ thể được ghi tại phần 6. Đọc mục 1.1 để biết đích, mục 5 để biết cách học, mục 6 để biết nội dung; phần nguồn và triển khai dành cho việc tra cứu/soạn giáo trình.
 
@@ -179,6 +183,7 @@ Tuyến chạy đầu tiên dự kiến là **Windows + PowerShell + JDK 21**, P
 | Đầu S13 | Docker/container runtime đáp ứng máy và điều kiện sử dụng; Compose | Chạy một container mẫu, đọc log, hiểu dữ liệu nào tạm/dữ liệu nào giữ. Kiểm tra điều kiện máy theo T17. |
 | Sau phần Docker cơ bản của S13 | Testcontainers và runtime tương thích T18 | Chạy lại một nhóm test DB với container riêng, quan sát vòng đời và dọn dẹp; không coi “skipped” là đã kiểm tra DB. |
 | Tầng B/C | MySQL/Redis/Keycloak/broker theo từng lab | Chỉ mở thành phần của lab đang học; khóa phiên bản, port và dữ liệu riêng, có hướng dẫn dừng/reset. |
+| Tầng D | [Môi trường lab](_support/ENVIRONMENT.md) | S18 chỉ cần JDK 21. S17 và phần thực hành Nginx của S19 dùng Compose. S19-L06 cần Redis của S14. |
 
 Quy ước môi trường dự kiến:
 
@@ -348,7 +353,7 @@ Số chặng là đơn vị tổ chức tài liệu, không phải số tuần. 
 ### S12 — Thiết kế, JVM, đồng thời và kiểm thử hệ thống
 
 - **Điều kiện:** nền Java, transaction và dự án nhỏ đã hoạt động.
-- **Học:** các cụm riêng: thiết kế module/SOLID; JVM/process/thread/shared state; test xung đột và optimistic locking; test hệ thống/E2E. Phần nền cần hiểu một request có thể chạy cùng request khác và chọn một cách giữ đúng quy tắc. Executor/timeout, pessimistic locking/deadlock/isolation và chẩn đoán JVM sâu có lab nâng dần thuộc tầng B.
+- **Học:** các cụm riêng: thiết kế module/SOLID; JVM/process/thread/shared state; test xung đột và optimistic locking; test hệ thống/E2E. Phần nền cần hiểu một request có thể chạy cùng request khác và chọn một cách giữ đúng quy tắc. Executor/timeout, pessimistic locking/deadlock/isolation thuộc tầng B. Chẩn đoán JVM sâu ở S18, tầng D.
 - **Ví dụ:** hai nhân viên cùng nhận phiếu; tái hiện lỗi, chọn cách đảm bảo quy tắc và kiểm thử. Dùng Playwright cho một số hành trình quan trọng khi đã tích hợp.
 - **Đầu ra:** tầng A tự tái hiện xung đột, dùng một cách xử lý đúng và giải thích/test được kết quả; giải thích stack/heap/shared state ở mức G/H. Thread dump/profiling và các chiến lược khóa khác là tầng B, không chặn hoàn thành nền. Không yêu cầu tự viết thư viện concurrency.
 - **Chia buổi:** đây là nhiều cụm bài riêng; chỉ bắt đầu concurrency sau khi biến, reference và transaction đã vững.
@@ -361,7 +366,7 @@ Số chặng là đơn vị tổ chức tài liệu, không phải số tuần. 
 - **Ví dụ:** dựng ứng dụng + database + reverse proxy từ hướng dẫn; cố ý làm sai cấu hình rồi phân biệt lỗi app/database/network.
 - **Đầu ra:** người khác chạy lại được trên môi trường đã mô tả; pipeline kiểm tra build/test; biết dừng/khởi động và phục hồi dữ liệu lab.
 - **Phạm vi:** kế hoạch có học triển khai; quyền triển khai thật, cài công cụ, thay cấu hình máy hoặc xuất bản được xác định riêng khi đến bước đó.
-- **Phân tầng:** tầng A cần đóng gói/chạy lại, CI, đọc log và phục hồi lab theo hướng dẫn. Sau Docker cơ bản, chuyển nhóm test DB sang Testcontainers; việc này có bằng chứng riêng. Tối ưu container, tracing/metric sâu và vận hành nhiều node thuộc B/C.
+- **Phân tầng:** tầng A cần đóng gói/chạy lại, CI, đọc log và phục hồi lab theo hướng dẫn. Sau Docker cơ bản, chuyển nhóm test DB sang Testcontainers; việc này có bằng chứng riêng. Phát hành cục bộ thuộc B. Quan sát API và bài tập cân tải nằm ở S17 và S19 thuộc D.
 
 ### S14 — Củng cố database, hiệu năng và Redis
 
@@ -388,6 +393,22 @@ Số chặng là đơn vị tổ chức tài liệu, không phải số tuần. 
 - **Đầu ra:** giải thích lý do thêm broker/tách dịch vụ và tác động khi một thành phần lỗi.
 - **Mức độ:** phần mở rộng có bài thực hành chọn lọc, không đòi học sâu cả RabbitMQ lẫn Kafka hay mọi nhà cung cấp cloud để công nhận nền Fullstack.
 - **Phân tầng:** tầng C. Chọn một bài toán rồi mới chọn lab hàng đợi/stream/cloud; ghi cụ thể đầu ra G/H/T của lab được chọn. Không tự giao toàn bộ danh mục như phần còn nợ của tầng A/B.
+
+### Mở rộng theo nhu cầu
+
+Hai lab riêng gồm [phát hành và quay lui cục bộ](lessons/S13-L08.md) sau S13-L07 và [giao lại sự kiện qua RabbitMQ](lessons/S16-L05.md) sau S16-L02. Mỗi lab có thể chia buổi dựng mẫu và buổi thử lỗi.
+
+### S17 — Giám sát và truy vết
+
+Sau S13-L07, lần theo log, đọc bộ đếm Actuator, kiểm Prometheus, tạo bảng Grafana và nối trace với lỗi. Đầu ra là báo cáo một lỗi có bằng chứng và giới hạn kết luận.
+
+### S18 — JVM và hiệu năng
+
+Sau S12-L03, đi từ bytecode, stack và heap tới GC, tham chiếu giữ lâu, JFR và so hai mức heap. Đầu ra là bảng đo lặp, giải thích khi nào nên giữ nguyên cấu hình.
+
+### S19 — Mở rộng và thiết kế hệ thống
+
+Sau S13-L07, tính tải rồi thử phân tải và sự cố. Mô phỏng phiên và bản sao trước khi thiết kế Tickets. Lab cache chung có thể bỏ qua. Đầu ra là sơ đồ, giả định tải và bảng kiểm phục hồi. [Điều kiện từng nhánh](ROADMAP.md#mo-rong).
 
 ### 6.1. Các tuyến luyện xuyên suốt
 
@@ -416,7 +437,7 @@ Các mã `.a`, `.b` dưới đây là cụm nội dung của kế hoạch, khôn
 | S08 | `.a` HTML và form tĩnh → `.b` CSS/layout/bàn phím → `.c` JavaScript dữ liệu/hàm → `.d` DOM/event → `.e` Promise/fetch/trạng thái lỗi. Có giao diện nhìn thấy ngay từ cụm đầu. |
 | S09 | `.a` TypeScript trên ví dụ JS đã biết → `.b` công cụ npm/Angular và component đầu → `.c` template/input/output → `.d` service/DI/router → `.e` Signals và Material trên màn hình đã hoạt động. Không học TypeScript và vòng đời Angular lần đầu cùng bài. |
 | S10/S11 | S10: form → Observable/HTTP → tìm kiếm/cancel → test tích hợp; S11: quyền/trust boundary → login/session → CSRF/logout → quyền tài nguyên/test âm. Chỉ triển khai auth sau khi request thường đã chạy được. |
-| S12 | `.a` module/SOLID qua sửa code → `.b` JVM/reference/shared state → `.c` hai request xung đột và một cách giải → `.d` E2E cho hành trình đã ổn. Các lab executor/khóa/profiling sâu thuộc B, mỗi lab riêng. |
+| S12 | `.a` module/SOLID qua sửa code → `.b` JVM/reference/shared state → `.c` hai request xung đột và một cách giải → `.d` E2E cho hành trình đã ổn. Executor và khóa sâu thuộc B. Profiling ở S18 thuộc D. |
 | S13 | `.a` đọc process/port/log → `.b` image/container/volume → `.c` Compose/proxy/config → `.d` CI và Testcontainers → `.e` backup/restore và runbook. Có thể làm riêng CI build/test trước khi hoàn thành Docker. |
 | S14/S15/S16 | S14 tách MySQL, đo hiệu năng, Redis; S15 tách token, OAuth/OIDC, Keycloak, tích hợp/test; S16 chỉ chọn một lab theo bài toán. Không gom các công cụ thành một buổi setup lớn. |
 
@@ -443,6 +464,7 @@ Bảng này định hướng người soạn đề và độ sâu cần đạt, 
 | S14, tầng B | MySQL: module nhỏ vượt qua bộ test tương đương và ghi khác biệt; hiệu năng: có baseline/phép đo lặp; Redis: dữ liệu cập nhật không bị cache cũ giữ sai ngoài quy tắc TTL/invalidation đã công bố. Thu kết quả riêng từng cụm. |
 | S15, tầng B | Luồng OIDC mẫu hoạt động; token hết hạn/sai issuer/audience hoặc thiếu quyền bị xử lý đúng; tự thêm một quyền và kiểm chứng cả cho phép/từ chối. |
 | S16, tầng C | Lab đã chọn có tình huống lỗi và cách kiểm tra cụ thể, ví dụ nhận message trùng nhưng chỉ tạo một tác dụng nghiệp vụ. Không có tiêu chí “hoàn thành mọi cloud/broker”. |
+| S17–S19, tầng D | Chọn từng cụm. Với giám sát, lần được một lỗi. Với JVM, giải thích bằng số đo. Với thiết kế, nêu giả định, cách kiểm sự cố và giới hạn mô phỏng. |
 
 ### 6.4. Bài chuyển giao sang bối cảnh mới
 
@@ -611,6 +633,12 @@ vnpt-fullstack-2026/
     17-cache-messaging-and-cloud.md
     18-enterprise-and-legacy-bridge.md
     19-ai-assisted-development.md
+    20-observability.md
+    21-jvm-performance.md
+    22-system-design.md
+  walkthroughs/
+    README.md
+    SNN.md
   lessons/
     SNN-LNN.md
   answers/
@@ -620,6 +648,7 @@ vnpt-fullstack-2026/
     SPEC.md
     API_CONTRACT.md
     MILESTONES.md
+    ARCHITECTURE.md
     DECISIONS.md
   _support/
     SOURCES.md
@@ -640,7 +669,7 @@ vnpt-fullstack-2026/
 - `knowledge/` chứa diễn giải kiến thức thật. Một chương dài có thể chia nhiều file khi triển khai để đọc nhẹ hơn.
 - `lessons/` chứa mục tiêu buổi, hoạt động và bài tập, dẫn đến đúng đoạn kiến thức. `answers/` là bài làm gốc; `reviews/` là nhận xét riêng.
 - `CATALOG.md` nối chặng → bài → kiến thức → contract/mốc dự án → điều kiện đánh giá, thay vì chỉ liệt kê link.
-- Mỗi mục catalog ghi tầng A/B/C, đích G/H/T, cụm tiên quyết thực sự, môi trường cần, mốc dự án, bài ôn/chuyển giao, gợi ý và bằng chứng sau nghỉ. Không biến số thứ tự chặng thành phụ thuộc ngầm lên toàn bộ nội dung trước đó.
+- Mỗi mục catalog ghi tầng A/B/C/D, đích G/H/T, cụm tiên quyết thực sự, môi trường cần, mốc dự án, bài ôn/chuyển giao, gợi ý và bằng chứng sau nghỉ. Không biến số thứ tự chặng thành phụ thuộc ngầm lên toàn bộ nội dung trước đó.
 - `SPEC.md` khóa phạm vi nghiệp vụ; `API_CONTRACT.md` chứa payload/quyền/status/lỗi và phiên bản hợp đồng theo mốc; `MILESTONES.md` nối các mốc đó với bài/test. `DECISIONS.md` giải thích lựa chọn, không thay hợp đồng bằng mô tả chung.
 - `SOURCES.md` lưu lý do dùng nguồn, ngày đối chiếu và giới hạn; `STACK_VERSIONS.md` ghi bản đã kiểm tra; `GLOSSARY.md` là từ điển tra nhanh.
 - `PROMPT.md` là quy ước cho mọi AI làm việc với bộ mới. AI ngoài máy phải được cấp nội dung/gói bàn giao thực tế.

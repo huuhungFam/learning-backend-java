@@ -31,7 +31,9 @@ Walkthrough/ví dụ runnable là phần có hỗ trợ. Không dùng nguyên in
 
 G/H: G là phần giải thích cần có, H là lab đọc/làm có hướng dẫn khi đã chọn; không âm thầm nâng thành T. H/T của S14/S15: tách kết quả tích hợp theo mẫu với kết quả biến thể tự làm từng cụm. Lab scope cố định và Tickets scope theo role có thể khác404/409, phải đọc đúng contract của đề.
 
-Nếu thiếu một tiên quyết chặn bài sau, ôn đúng phần và thử biến thể mới. Không lấy UI đẹp bù lỗi quyền/dữ liệu, không bắt lặp lại toàn bộ chặng. Tầng B/C chưa học không chặn mốc A; S12-L06/L07 là B.
+Nếu thiếu một tiên quyết chặn bài sau, ôn đúng phần và thử biến thể mới. Không lấy UI đẹp bù lỗi quyền/dữ liệu, không bắt lặp lại toàn bộ chặng. Tầng B/C/D chưa học không chặn mốc A. S12-L06/L07 và S13-L08 là B. S16-L05 là C tự chọn.
+
+Ở S17–S19 chỉ chấm phần đã chọn theo đích G hoặc H. Tách số đo thật khỏi giả định. Mô hình phiên, độ trễ bản sao và thiết kế trên giấy không chứng minh đã chạy cụm. S19-L07 cần L04 và L05, không cần L06.
 
 Chấm không tự cập nhật STATE/log. Chỉ khi yêu cầu lưu mới nối kết quả và giữ điểm dở dang. Không kết luận trình độ nghề nghiệp hoặc hứa tuyển dụng từ một cổng.
 

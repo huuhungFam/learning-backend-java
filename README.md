@@ -4,6 +4,8 @@ Nhánh `vnpt-fullstack-2026` có một lộ trình độc lập từ nền: Java
 
 **Bắt đầu tại [bộ học mới](vnpt-fullstack-2026/README.md)**, đọc [cách học](vnpt-fullstack-2026/STUDY_GUIDE.md) rồi mở [S00-L01](vnpt-fullstack-2026/lessons/S00-L01.md). Chỉ cần JDK/editor ở buổi đầu; môi trường khác được chuẩn bị khi tới chặng tương ứng.
 
+Xem [Support Desk qua năm bước](vnpt-fullstack-2026/project/ARCHITECTURE.md) để hình dung đích đến. [Các bài nâng cao](vnpt-fullstack-2026/ROADMAP.md#mo-rong) hoàn toàn tự chọn.
+
 ## Cấu trúc nhánh học
 
 ```text

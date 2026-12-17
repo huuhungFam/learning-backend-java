@@ -30,6 +30,17 @@ def main():
         visiting.add(key)
         for upstream in by_id[key]['prerequisites']+by_id[key].get('any_of',[]):visit(upstream)
         visiting.remove(key);visited.add(key)
+    def required_before(key):
+        required=set()
+        pending=[key]
+        while pending:
+            item=pending.pop()
+            if item in required or item not in by_id:
+                continue
+            required.add(item)
+            pending.extend(by_id[item]['prerequisites'])
+        return required
+
     catalog_lines=(root/'CATALOG.md').read_text(encoding='utf-8').splitlines()
     for entry in entries:
         visit(entry['id'])
@@ -53,8 +64,16 @@ def main():
             for path in [entry['answer'],entry['walkthrough'],entry['hint_file'],*entry['contracts']]:
                 if '(../'+path+')' not in lesson:errors.append('Stale lesson link '+key+': '+path)
             following=entry.get('next_suggested')
-            if following and (following not in by_id or '('+following+'.md)' not in lesson):
-                errors.append('Stale next lesson '+key)
+            options=entry.get('next_options',[])
+            if (following and options) or len(options)!=len(set(options)):
+                errors.append('Ambiguous next lesson '+key)
+            for candidate in ([following] if following else options):
+                if candidate not in by_id or candidate==key or '('+candidate+'.md)' not in lesson:
+                    errors.append(f'Stale next lesson {key} -> {candidate}')
+                elif following and entry['tier']=='D':
+                    missing=set(by_id[candidate]['prerequisites'])-required_before(key)
+                    if missing:
+                        errors.append(f'Conditional next lesson {key} -> {candidate} needs {sorted(missing)}')
             answer=(root/entry['answer']).read_text(encoding='utf-8')
             for marker in ('Q1','LAB1','CHECK1','RECALL1'):
                 tag=key+'-'+marker

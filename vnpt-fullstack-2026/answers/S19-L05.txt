@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S19-L05 — Bản sao đọc và độ trễ sao chép
+Submission status: not submitted
+
+S19-L05-Q1:
+
+
+S19-L05-LAB1:
+
+
+S19-L05-CHECK1:
+
+
+S19-L05-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

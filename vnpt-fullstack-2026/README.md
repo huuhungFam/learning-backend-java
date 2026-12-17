@@ -13,21 +13,24 @@ Bạn có thể tự làm theo từng chặng rồi gửi nhiều bài để ch�
 ## Bạn có gì trong bộ này?
 
 - [Kiến thức bắt đầu từ đâu](knowledge/00-start-here.md): cách dùng bài, chương tham khảo và trợ giúp.
-- [Roadmap](ROADMAP.md) và [catalog từng bài](CATALOG.md): 17 chặng, các bài nhỏ, điều kiện tiên quyết và mức đích.
+- [Roadmap](ROADMAP.md) và [catalog từng bài](CATALOG.md): 20 chặng, 135 bài, điều kiện tiên quyết và mức đích.
 - `knowledge/`: diễn giải tiếng Việt, ví dụ, lỗi thường gặp và nguồn ngoài theo chủ đề. Chỉ đọc đoạn bài đang dẫn tới.
-- [17 walkthrough theo chặng](walkthroughs/README.md): file cần tạo, cách chạy, kết quả, giải thích cơ chế và chẩn đoán lỗi. Ví dụ để học có hỗ trợ; đề/RECALL dùng dữ liệu hoặc yêu cầu khác.
+- [Hướng dẫn thực hành cho 20 chặng](walkthroughs/README.md): file cần tạo, cách chạy, kết quả, giải thích cơ chế và chẩn đoán lỗi. Ví dụ để học có hỗ trợ; đề/RECALL dùng dữ liệu hoặc yêu cầu khác.
 - `lessons/` và `answers/`: đề riêng, TXT trống riêng. `reviews/` dùng cho nhận xét, không sửa bài gốc khi chấm.
 - [Dự án mô phỏng](project/SPEC.md), [hợp đồng API](project/API_CONTRACT.md), [mốc sản phẩm](project/MILESTONES.md): xây dần một hệ thống hỗ trợ nhỏ; chưa có lời giải source cho bài tập.
 - [Quy ước mọi AI](PROMPT.md), [trạng thái mới](_support/STATE.md), [cách đánh giá](_support/GRADING_GUIDE.md).
 - [Môi trường](_support/ENVIRONMENT.md), [phiên bản](_support/STACK_VERSIONS.md), [nguồn](_support/SOURCES.md) và [bằng chứng kiểm chứng tài liệu](_support/verification/README.md).
 
-## Ba tầng, một tuyến chính
+## Bốn tầng, một tuyến chính
 
 | Tầng | Bạn học gì? | Khi nào dừng/đi tiếp? |
 | --- | --- | --- |
-| A — S00–S13 | Java, SQL/web, Spring/JPA, frontend, quyền tài nguyên, test và chạy lại | Có bằng chứng tự làm theo cụm, cùng biến thể sau nghỉ. S12-L06/L07 là B, không chặn A. |
-| B — củng cố | MySQL/hiệu năng/Redis ở S14, IAM ở S15, đồng thời/JVM nâng sâu | Chọn cụm để tiếp tục stack; ghi riêng bằng chứng từng cụm. |
-| C — chọn theo hướng | Messaging, cloud, Oracle/legacy, Kubernetes | Học khi có bài toán/nhu cầu rõ; không phải phần nợ để công nhận nền Fullstack. |
+| A — S00–S13 | Java, SQL/web, Spring/JPA, frontend, quyền tài nguyên, test và chạy lại | Có bằng chứng tự làm theo cụm, cùng biến thể sau nghỉ. Dừng ở S13-L07. S12-L06/L07 và S13-L08 là B. |
+| B — củng cố | MySQL/hiệu năng/Redis ở S14, IAM ở S15, khóa, timeout và phát hành cục bộ | Chọn cụm để tiếp tục stack; ghi riêng bằng chứng từng cụm. |
+| C — chọn theo hướng | Messaging và RabbitMQ, cloud, Oracle/legacy, Kubernetes | Học khi có bài toán/nhu cầu rõ; không phải phần nợ để công nhận nền Fullstack. |
+| D — nâng cao tự chọn | Giám sát (S17), JVM (S18), thiết kế hệ thống (S19) | Chọn từng chặng theo nhu cầu. Có thể bỏ qua toàn bộ tầng D. |
+
+[Support Desk qua năm bước](project/ARCHITECTURE.md) · [Chọn bài mở rộng](ROADMAP.md#mo-rong)
 
 G/H/T trong catalog là đích giải thích/thực hành có hướng dẫn/tự làm, chưa phải mức của bạn. Tạo bộ tài liệu không có nghĩa bạn đã được chấm hoặc đạt một chặng.
 
