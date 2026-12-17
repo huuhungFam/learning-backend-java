@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S08-L07 — Fetch và bốn trạng thái UI
+Submission status: not submitted
+
+S08-L07-Q1:
+
+
+S08-L07-LAB1:
+
+
+S08-L07-CHECK1:
+
+
+S08-L07-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

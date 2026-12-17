@@ -1,0 +1,11 @@
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+**/__pycache__/
+_support/verification/*-server.log
+_support/verification/angular-build.log
+_support/verification/angular-test.log
+_support/verification/browser-e2e.log
+_support/verification/postgres-server.log
+_support/verification/runtime-results.json

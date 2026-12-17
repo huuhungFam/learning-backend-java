@@ -1,0 +1,209 @@
+# Catalog bài học
+
+Course `vnpt-fullstack-2026-v1`. Đây là bài đã được soạn, không phải bằng chứng người học đã hoàn thành. Mỗi bài có TXT riêng chưa điền. Tiêu chí cụ thể nằm ngay trong bài; G/H/T là đích, không phải điểm.
+
+Bản nội dung 1.1: mỗi bài có câu hỏi, dữ liệu, ít nhất3 bước, kết quả đối chiếu và biến thể sau nghỉ riêng; [walkthrough](walkthroughs/README.md) giải thích cách làm ví dụ; HINTS có3 mức mỗi bài. Mốc ở bảng là giai đoạn sản phẩm liên quan, không có nghĩa mọi bài notes/booking/reading_entries là bài triển khai Tickets. Đọc phạm vi ngay trong đề và contract được bài dẫn tới.
+
+Tầng A đi S00–S13; sau S12-L05 đi S13-L01, S12-L06/L07 là củng cố B. S08 có thể bắt đầu sau HTTP S05-L01; phần fetch dùng API mẫu hoặc S06. S14/S15 là các cụm B sau điều kiện của chúng; S16 là C. Không cần xong MySQL/Redis để học IAM.
+
+[Roadmap](ROADMAP.md) · [Cách học](STUDY_GUIDE.md) · [Phạm vi dự án](project/SPEC.md) · [Contract](project/API_CONTRACT.md) · [Máy đọc: catalog.json](_support/catalog.json)
+
+## S00 — Làm quen với chương trình
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S00-L01 — Chạy chương trình đầu tiên](lessons/S00-L01.md) | A / T | Bắt đầu | [Đọc](knowledge/01-tools-and-programming.md#program) | Preparation |
+| [S00-L02 — Đường dẫn và thư mục](lessons/S00-L02.md) | A / T | [S00-L01](lessons/S00-L01.md) | [Đọc](knowledge/01-tools-and-programming.md#paths) | Preparation |
+| [S00-L03 — Đọc một lỗi nhỏ](lessons/S00-L03.md) | A / T | [S00-L02](lessons/S00-L02.md) | [Đọc](knowledge/01-tools-and-programming.md#errors) | Preparation |
+| [S00-L04 — Ôn và checkpoint công cụ](lessons/S00-L04.md) | A / T | [S00-L03](lessons/S00-L03.md) | [Đọc](knowledge/01-tools-and-programming.md#git) | Preparation |
+
+## S01 — Java cơ bản
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S01-L01 — Giá trị và kiểu](lessons/S01-L01.md) | A / T | [S00-L04](lessons/S00-L04.md) | [Đọc](knowledge/02-java-basics.md#values) | A |
+| [S01-L02 — Chọn nhánh xử lý](lessons/S01-L02.md) | A / T | [S01-L01](lessons/S01-L01.md) | [Đọc](knowledge/02-java-basics.md#conditions) | A |
+| [S01-L03 — Theo dõi vòng lặp](lessons/S01-L03.md) | A / T | [S01-L02](lessons/S01-L02.md) | [Đọc](knowledge/02-java-basics.md#loops) | A |
+| [S01-L04 — Array và chỉ số](lessons/S01-L04.md) | A / T | [S01-L03](lessons/S01-L03.md) | [Đọc](knowledge/02-java-basics.md#arrays-strings) | A |
+| [S01-L05 — String và quy tắc nhập](lessons/S01-L05.md) | A / T | [S01-L04](lessons/S01-L04.md) | [Đọc](knowledge/02-java-basics.md#arrays-strings) | A |
+| [S01-L06 — Hàm và kết quả trả về](lessons/S01-L06.md) | A / T | [S01-L05](lessons/S01-L05.md) | [Đọc](knowledge/02-java-basics.md#methods) | A |
+| [S01-L07 — Test tự động đầu tiên](lessons/S01-L07.md) | A / T | [S01-L06](lessons/S01-L06.md) | [Đọc](knowledge/02-java-basics.md#mini-test) | A |
+| [S01-L08 — Ôn Java cơ bản](lessons/S01-L08.md) | A / T | [S01-L07](lessons/S01-L07.md) | [Đọc](knowledge/02-java-basics.md#methods) | A |
+
+## S02 — OOP và quy tắc object
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S02-L01 — Class và constructor](lessons/S02-L01.md) | A / T | [S01-L08](lessons/S01-L08.md) | [Đọc](knowledge/03-oop-and-java-apis.md#objects) | A |
+| [S02-L02 — Reference và truyền tham số](lessons/S02-L02.md) | A / T | [S02-L01](lessons/S02-L01.md) | [Đọc](knowledge/03-oop-and-java-apis.md#objects) | A |
+| [S02-L03 — Đóng gói quy tắc](lessons/S02-L03.md) | A / T | [S02-L02](lessons/S02-L02.md) | [Đọc](knowledge/03-oop-and-java-apis.md#objects) | A |
+| [S02-L04 — Trạng thái hữu hạn](lessons/S02-L04.md) | A / T | [S02-L03](lessons/S02-L03.md) | [Đọc](knowledge/03-oop-and-java-apis.md#equality) | A |
+| [S02-L05 — Interface và composition](lessons/S02-L05.md) | A / T | [S02-L04](lessons/S02-L04.md) | [Đọc](knowledge/03-oop-and-java-apis.md#interfaces) | A |
+| [S02-L06 — Kế thừa và thay thế](lessons/S02-L06.md) | A / T | [S02-L05](lessons/S02-L05.md) | [Đọc](knowledge/03-oop-and-java-apis.md#interfaces) | A |
+| [S02-L07 — Equality và record](lessons/S02-L07.md) | A / T | [S02-L06](lessons/S02-L06.md) | [Đọc](knowledge/03-oop-and-java-apis.md#equality) | A |
+| [S02-L08 — Exception và đóng nguồn lực](lessons/S02-L08.md) | A / T | [S02-L07](lessons/S02-L07.md) | [Đọc](knowledge/03-oop-and-java-apis.md#exceptions) | A |
+| [S02-L09 — Ôn OOP](lessons/S02-L09.md) | A / T | [S02-L08](lessons/S02-L08.md) | [Đọc](knowledge/03-oop-and-java-apis.md#objects) | A |
+
+## S03 — Collection, API và DSA
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S03-L01 — Generic và List](lessons/S03-L01.md) | A / T | [S02-L09](lessons/S02-L09.md) | [Đọc](knowledge/03-oop-and-java-apis.md#collections) | A |
+| [S03-L02 — Set và dữ liệu trùng](lessons/S03-L02.md) | A / T | [S03-L01](lessons/S03-L01.md) | [Đọc](knowledge/03-oop-and-java-apis.md#collections) | A |
+| [S03-L03 — Map và tra cứu](lessons/S03-L03.md) | A / T | [S03-L02](lessons/S03-L02.md) | [Đọc](knowledge/03-oop-and-java-apis.md#collections) | A |
+| [S03-L04 — Tìm kiếm và Big O](lessons/S03-L04.md) | A / T | [S03-L03](lessons/S03-L03.md) | [Đọc](knowledge/04-dsa-and-debugging.md#search) | A |
+| [S03-L05 — Sort và thứ tự ổn định](lessons/S03-L05.md) | A / T | [S03-L04](lessons/S03-L04.md) | [Đọc](knowledge/04-dsa-and-debugging.md#ordering) | A |
+| [S03-L06 — Lambda và Stream](lessons/S03-L06.md) | A / T | [S03-L05](lessons/S03-L05.md) | [Đọc](knowledge/03-oop-and-java-apis.md#standard-apis) | A |
+| [S03-L07 — BigDecimal cho số tiền](lessons/S03-L07.md) | A / T | [S03-L06](lessons/S03-L06.md) | [Đọc](knowledge/03-oop-and-java-apis.md#standard-apis) | A |
+| [S03-L08 — Ngày giờ và múi giờ](lessons/S03-L08.md) | A / H | [S03-L07](lessons/S03-L07.md) | [Đọc](knowledge/03-oop-and-java-apis.md#standard-apis) | A |
+| [S03-L09 — File và UTF-8](lessons/S03-L09.md) | A / H | [S03-L08](lessons/S03-L08.md) | [Đọc](knowledge/03-oop-and-java-apis.md#exceptions) | A |
+| [S03-L10 — Ôn collection và chuyển giao](lessons/S03-L10.md) | A / T | [S03-L09](lessons/S03-L09.md) | [Đọc](knowledge/03-oop-and-java-apis.md#collections) | A |
+
+## S04 — SQL và PostgreSQL
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S04-L01 — Table và row](lessons/S04-L01.md) | A / T | [S03-L10](lessons/S03-L10.md) | [Đọc](knowledge/05-sql-and-postgresql.md#tables) | B |
+| [S04-L02 — SELECT và phạm vi thay đổi](lessons/S04-L02.md) | A / T | [S04-L01](lessons/S04-L01.md) | [Đọc](knowledge/05-sql-and-postgresql.md#query-null) | B |
+| [S04-L03 — NULL và logic SQL](lessons/S04-L03.md) | A / T | [S04-L02](lessons/S04-L02.md) | [Đọc](knowledge/05-sql-and-postgresql.md#query-null) | B |
+| [S04-L04 — Constraint và quan hệ](lessons/S04-L04.md) | A / T | [S04-L03](lessons/S04-L03.md) | [Đọc](knowledge/05-sql-and-postgresql.md#constraints) | B |
+| [S04-L05 — JOIN không mất người chưa có phiếu](lessons/S04-L05.md) | A / T | [S04-L04](lessons/S04-L04.md) | [Đọc](knowledge/05-sql-and-postgresql.md#joins) | B |
+| [S04-L06 — GROUP BY và HAVING](lessons/S04-L06.md) | A / T | [S04-L05](lessons/S04-L05.md) | [Đọc](knowledge/05-sql-and-postgresql.md#joins) | B |
+| [S04-L07 — Transaction SQL](lessons/S04-L07.md) | A / T | [S04-L06](lessons/S04-L06.md) | [Đọc](knowledge/05-sql-and-postgresql.md#transactions) | B |
+| [S04-L08 — Index và kế hoạch](lessons/S04-L08.md) | A / T | [S04-L07](lessons/S04-L07.md) | [Đọc](knowledge/05-sql-and-postgresql.md#index) | B |
+| [S04-L09 — Ôn SQL](lessons/S04-L09.md) | A / T | [S04-L08](lessons/S04-L08.md) | [Đọc](knowledge/05-sql-and-postgresql.md#joins) | B |
+
+## S05 — HTTP và JDBC
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S05-L01 — Request và response](lessons/S05-L01.md) | A / T | [S04-L09](lessons/S04-L09.md) | [Đọc](knowledge/06-http-and-jdbc.md#http) | B |
+| [S05-L02 — URL, port và đường đi mạng](lessons/S05-L02.md) | A / T | [S05-L01](lessons/S05-L01.md) | [Đọc](knowledge/06-http-and-jdbc.md#network) | B |
+| [S05-L03 — Origin, cookie và session](lessons/S05-L03.md) | A / T | [S05-L02](lessons/S05-L02.md) | [Đọc](knowledge/06-http-and-jdbc.md#cookies) | B |
+| [S05-L04 — SQL tham số hóa bằng JDBC](lessons/S05-L04.md) | A / T | [S05-L03](lessons/S05-L03.md) | [Đọc](knowledge/06-http-and-jdbc.md#jdbc) | B |
+| [S05-L05 — Transaction JDBC](lessons/S05-L05.md) | A / T | [S05-L04](lessons/S05-L04.md) | [Đọc](knowledge/06-http-and-jdbc.md#jdbc-transaction) | B |
+| [S05-L06 — Ôn hai ranh giới](lessons/S05-L06.md) | A / T | [S05-L05](lessons/S05-L05.md) | [Đọc](knowledge/06-http-and-jdbc.md#http) | B |
+
+## S06 — Spring và REST
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S06-L01 — DI bằng Java thuần](lessons/S06-L01.md) | A / T | [S05-L06](lessons/S05-L06.md) | [Đọc](knowledge/07-spring-and-rest.md#di) | C |
+| [S06-L02 — Boot và dependency](lessons/S06-L02.md) | A / T | [S06-L01](lessons/S06-L01.md) | [Đọc](knowledge/07-spring-and-rest.md#boot) | C |
+| [S06-L03 — Endpoint GET đầu tiên](lessons/S06-L03.md) | A / T | [S06-L02](lessons/S06-L02.md) | [Đọc](knowledge/07-spring-and-rest.md#mvc) | C |
+| [S06-L04 — DTO và validation](lessons/S06-L04.md) | A / T | [S06-L03](lessons/S06-L03.md) | [Đọc](knowledge/07-spring-and-rest.md#validation) | C |
+| [S06-L05 — Lỗi API có hợp đồng](lessons/S06-L05.md) | A / T | [S06-L04](lessons/S06-L04.md) | [Đọc](knowledge/07-spring-and-rest.md#validation) | C |
+| [S06-L06 — Danh sách và phân trang](lessons/S06-L06.md) | A / T | [S06-L05](lessons/S06-L05.md) | [Đọc](knowledge/07-spring-and-rest.md#api) | C |
+| [S06-L07 — Config, log và OpenAPI](lessons/S06-L07.md) | A / T | [S06-L06](lessons/S06-L06.md) | [Đọc](knowledge/07-spring-and-rest.md#boot) | C |
+| [S06-L08 — Ôn REST](lessons/S06-L08.md) | A / T | [S06-L07](lessons/S06-L07.md) | [Đọc](knowledge/07-spring-and-rest.md#api) | C |
+
+## S07 — JPA và transaction
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S07-L01 — Entity và persistence context](lessons/S07-L01.md) | A / T | [S06-L08](lessons/S06-L08.md) | [Đọc](knowledge/08-jpa-and-transactions.md#entity) | C |
+| [S07-L02 — Mapping quan hệ](lessons/S07-L02.md) | A / T | [S07-L01](lessons/S07-L01.md) | [Đọc](knowledge/08-jpa-and-transactions.md#mapping) | C |
+| [S07-L03 — Migration có lịch sử](lessons/S07-L03.md) | A / T | [S07-L02](lessons/S07-L02.md) | [Đọc](knowledge/08-jpa-and-transactions.md#migration) | C |
+| [S07-L04 — Transaction service và rollback](lessons/S07-L04.md) | A / T | [S07-L03](lessons/S07-L03.md) | [Đọc](knowledge/08-jpa-and-transactions.md#transaction) | C |
+| [S07-L05 — Fetch và N+1](lessons/S07-L05.md) | A / T | [S07-L04](lessons/S07-L04.md) | [Đọc](knowledge/08-jpa-and-transactions.md#fetch) | C |
+| [S07-L06 — Version và cập nhật cũ](lessons/S07-L06.md) | A / T | [S07-L05](lessons/S07-L05.md) | [Đọc](knowledge/08-jpa-and-transactions.md#locking) | C |
+| [S07-L07 — Ôn persistence](lessons/S07-L07.md) | A / T | [S07-L06](lessons/S07-L06.md) | [Đọc](knowledge/08-jpa-and-transactions.md#transaction) | C |
+
+## S08 — Web nền tảng
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S08-L01 — HTML và form có nghĩa](lessons/S08-L01.md) | A / T | [S05-L01](lessons/S05-L01.md) | [Đọc](knowledge/09-html-css-javascript.md#html) | D |
+| [S08-L02 — Box model và cascade](lessons/S08-L02.md) | A / T | [S08-L01](lessons/S08-L01.md) | [Đọc](knowledge/09-html-css-javascript.md#css) | D |
+| [S08-L03 — Layout và responsive](lessons/S08-L03.md) | A / T | [S08-L02](lessons/S08-L02.md) | [Đọc](knowledge/09-html-css-javascript.md#css) | D |
+| [S08-L04 — JavaScript dữ liệu và hàm](lessons/S08-L04.md) | A / T | [S08-L03](lessons/S08-L03.md) | [Đọc](knowledge/09-html-css-javascript.md#js-data) | D |
+| [S08-L05 — DOM và event](lessons/S08-L05.md) | A / T | [S08-L04](lessons/S08-L04.md) | [Đọc](knowledge/09-html-css-javascript.md#dom) | D |
+| [S08-L06 — Promise và async](lessons/S08-L06.md) | A / T | [S08-L05](lessons/S08-L05.md) | [Đọc](knowledge/09-html-css-javascript.md#async) | D |
+| [S08-L07 — Fetch và bốn trạng thái UI](lessons/S08-L07.md) | A / T | [S08-L06](lessons/S08-L06.md) | [Đọc](knowledge/09-html-css-javascript.md#async) | D |
+| [S08-L08 — Ôn giao diện không framework](lessons/S08-L08.md) | A / T | [S08-L07](lessons/S08-L07.md) | [Đọc](knowledge/09-html-css-javascript.md#browser-state) | D |
+
+## S09 — TypeScript và Angular nền
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S09-L01 — Kiểu và hợp đồng dữ liệu](lessons/S09-L01.md) | A / T | [S08-L08](lessons/S08-L08.md) | [Đọc](knowledge/10-typescript.md#types) | D |
+| [S09-L02 — Null và narrowing](lessons/S09-L02.md) | A / T | [S09-L01](lessons/S09-L01.md) | [Đọc](knowledge/10-typescript.md#narrowing) | D |
+| [S09-L03 — Generic và module](lessons/S09-L03.md) | A / T | [S09-L02](lessons/S09-L02.md) | [Đọc](knowledge/10-typescript.md#generics) | D |
+| [S09-L04 — Component Angular đầu tiên](lessons/S09-L04.md) | A / T | [S09-L03](lessons/S09-L03.md) | [Đọc](knowledge/11-angular-and-rxjs.md#components) | D |
+| [S09-L05 — Service và chia trách nhiệm](lessons/S09-L05.md) | A / T | [S09-L04](lessons/S09-L04.md) | [Đọc](knowledge/11-angular-and-rxjs.md#services-routing) | D |
+| [S09-L06 — Router và điều hướng](lessons/S09-L06.md) | A / T | [S09-L05](lessons/S09-L05.md) | [Đọc](knowledge/11-angular-and-rxjs.md#services-routing) | D |
+| [S09-L07 — State cục bộ và UI kit](lessons/S09-L07.md) | A / T | [S09-L06](lessons/S09-L06.md) | [Đọc](knowledge/11-angular-and-rxjs.md#signals-http) | D |
+| [S09-L08 — Ôn Angular nền](lessons/S09-L08.md) | A / T | [S09-L07](lessons/S09-L07.md) | [Đọc](knowledge/11-angular-and-rxjs.md#components) | D |
+
+## S10 — Angular tích hợp
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S10-L01 — Reactive Forms](lessons/S10-L01.md) | A / T | [S09-L08](lessons/S09-L08.md), [S06-L08](lessons/S06-L08.md), [S07-L07](lessons/S07-L07.md) | [Đọc](knowledge/11-angular-and-rxjs.md#forms) | D |
+| [S10-L02 — Observable và subscription](lessons/S10-L02.md) | A / T | [S10-L01](lessons/S10-L01.md) | [Đọc](knowledge/11-angular-and-rxjs.md#observables) | D |
+| [S10-L03 — HttpClient và proxy](lessons/S10-L03.md) | A / T | [S10-L02](lessons/S10-L02.md) | [Đọc](knowledge/11-angular-and-rxjs.md#signals-http) | D |
+| [S10-L04 — Tìm kiếm không bị kết quả cũ đè](lessons/S10-L04.md) | A / T | [S10-L03](lessons/S10-L03.md) | [Đọc](knowledge/11-angular-and-rxjs.md#observables) | D |
+| [S10-L05 — Interceptor và HTTP test](lessons/S10-L05.md) | A / T | [S10-L04](lessons/S10-L04.md) | [Đọc](knowledge/11-angular-and-rxjs.md#ui-tests) | D |
+| [S10-L06 — Ôn luồng fullstack](lessons/S10-L06.md) | A / T | [S10-L05](lessons/S10-L05.md) | [Đọc](knowledge/11-angular-and-rxjs.md#signals-http) | D |
+
+## S11 — Security nền tảng
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S11-L01 — Danh tính và quyền](lessons/S11-L01.md) | A / T | [S10-L06](lessons/S10-L06.md) | [Đọc](knowledge/12-security-and-iam.md#fundamentals) | E |
+| [S11-L02 — Mật khẩu và bí mật](lessons/S11-L02.md) | A / T | [S11-L01](lessons/S11-L01.md) | [Đọc](knowledge/12-security-and-iam.md#passwords) | E |
+| [S11-L03 — Session và login](lessons/S11-L03.md) | A / T | [S11-L02](lessons/S11-L02.md) | [Đọc](knowledge/12-security-and-iam.md#session) | E |
+| [S11-L04 — CSRF, XSS và origin](lessons/S11-L04.md) | A / T | [S11-L03](lessons/S11-L03.md) | [Đọc](knowledge/12-security-and-iam.md#web-threats) | E |
+| [S11-L05 — Quyền tài nguyên](lessons/S11-L05.md) | A / T | [S11-L04](lessons/S11-L04.md) | [Đọc](knowledge/12-security-and-iam.md#authorization) | E |
+| [S11-L06 — Ôn bảo mật tích hợp](lessons/S11-L06.md) | A / T | [S11-L05](lessons/S11-L05.md) | [Đọc](knowledge/12-security-and-iam.md#session) | E |
+
+## S12 — Thiết kế và đồng thời
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S12-L01 — Module và refactor có mục tiêu](lessons/S12-L01.md) | A / T | [S11-L06](lessons/S11-L06.md), [S07-L07](lessons/S07-L07.md) | [Đọc](knowledge/13-testing-and-software-design.md#design) | F |
+| [S12-L02 — JVM, thread và shared state](lessons/S12-L02.md) | A / G/H | [S12-L01](lessons/S12-L01.md) | [Đọc](knowledge/14-jvm-and-concurrency.md#memory) | F |
+| [S12-L03 — Race condition](lessons/S12-L03.md) | A / G/H | [S12-L02](lessons/S12-L02.md) | [Đọc](knowledge/14-jvm-and-concurrency.md#race) | F |
+| [S12-L04 — Xung đột DB có bằng chứng](lessons/S12-L04.md) | A / T | [S12-L03](lessons/S12-L03.md) | [Đọc](knowledge/14-jvm-and-concurrency.md#db-conflict) | F |
+| [S12-L05 — Ôn chất lượng hệ thống](lessons/S12-L05.md) | A / T | [S12-L04](lessons/S12-L04.md) | [Đọc](knowledge/13-testing-and-software-design.md#integration) | F |
+| [S12-L06 — Isolation và khóa nâng sâu](lessons/S12-L06.md) | B / G/H | [S12-L05](lessons/S12-L05.md) | [Đọc](knowledge/14-jvm-and-concurrency.md#isolation) | F |
+| [S12-L07 — Task bất đồng bộ và timeout](lessons/S12-L07.md) | B / G/H | [S12-L06](lessons/S12-L06.md) | [Đọc](knowledge/14-jvm-and-concurrency.md#tasks) | F |
+
+## S13 — Đóng gói và vận hành
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S13-L01 — Process, port và log](lessons/S13-L01.md) | A / T | [S12-L05](lessons/S12-L05.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#linux) | G |
+| [S13-L02 — Image, container, volume](lessons/S13-L02.md) | A / T | [S13-L01](lessons/S13-L01.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#containers) | G |
+| [S13-L03 — Compose và proxy](lessons/S13-L03.md) | A / T | [S13-L02](lessons/S13-L02.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#compose-proxy) | G |
+| [S13-L04 — CI và tái lập](lessons/S13-L04.md) | A / T | [S13-L03](lessons/S13-L03.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#ci) | G |
+| [S13-L05 — Testcontainers](lessons/S13-L05.md) | A / T | [S13-L04](lessons/S13-L04.md) | [Đọc](knowledge/13-testing-and-software-design.md#integration) | G |
+| [S13-L06 — Backup, restore và runbook](lessons/S13-L06.md) | A / T | [S13-L05](lessons/S13-L05.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#operations) | G |
+| [S13-L07 — Ôn vận hành nhỏ](lessons/S13-L07.md) | A / T | [S13-L06](lessons/S13-L06.md) | [Đọc](knowledge/15-linux-docker-and-ci.md#operations) | G |
+
+## S14 — Củng cố DB và cache
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S14-L01 — Chuyển module sang MySQL](lessons/S14-L01.md) | B / H/T | [S04-L09](lessons/S04-L09.md), [S07-L07](lessons/S07-L07.md), [S13-L03](lessons/S13-L03.md) | [Đọc](knowledge/16-mysql-and-database-performance.md#mysql) | H |
+| [S14-L02 — Đo hiệu năng DB](lessons/S14-L02.md) | B / H/T | [S14-L01](lessons/S14-L01.md) | [Đọc](knowledge/16-mysql-and-database-performance.md#measurement) | H |
+| [S14-L03 — Redis và invalidation](lessons/S14-L03.md) | B / H/T | [S14-L02](lessons/S14-L02.md) | [Đọc](knowledge/16-mysql-and-database-performance.md#redis) | H |
+| [S14-L04 — Ôn từng cụm tầng B](lessons/S14-L04.md) | B / H/T | [S14-L03](lessons/S14-L03.md) | [Đọc](knowledge/16-mysql-and-database-performance.md#restore) | H |
+
+## S15 — Token và IAM
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S15-L01 — JWT và kiểm token](lessons/S15-L01.md) | B / H/T | [S11-L06](lessons/S11-L06.md), [S10-L06](lessons/S10-L06.md), [S13-L03](lessons/S13-L03.md) | [Đọc](knowledge/12-security-and-iam.md#tokens) | H |
+| [S15-L02 — OAuth2 và OIDC](lessons/S15-L02.md) | B / H/T | [S15-L01](lessons/S15-L01.md) | [Đọc](knowledge/12-security-and-iam.md#tokens) | H |
+| [S15-L03 — Lab Keycloak](lessons/S15-L03.md) | B / H/T | [S15-L02](lessons/S15-L02.md) | [Đọc](knowledge/12-security-and-iam.md#keycloak) | H |
+| [S15-L04 — Ôn IAM](lessons/S15-L04.md) | B / H/T | [S15-L03](lessons/S15-L03.md) | [Đọc](knowledge/12-security-and-iam.md#keycloak) | H |
+
+## S16 — Chuyên đề theo hướng
+
+| Bài | Tầng/đích | Tiên quyết trực tiếp | Kiến thức | Mốc |
+| --- | --- | --- | --- | --- |
+| [S16-L01 — Hàng đợi và xử lý trùng](lessons/S16-L01.md) | C / G/H | [S13-L07](lessons/S13-L07.md) | [Đọc](knowledge/17-cache-messaging-and-cloud.md#messaging) | Specialization |
+| [S16-L02 — Event và ranh giới dịch vụ](lessons/S16-L02.md) | C / G/H | [S16-L01](lessons/S16-L01.md) | [Đọc](knowledge/17-cache-messaging-and-cloud.md#events) | Specialization |
+| [S16-L03 — Cloud, hệ thống cũ hoặc Kubernetes](lessons/S16-L03.md) | C / G/H | [S16-L02](lessons/S16-L02.md) | [Đọc](knowledge/17-cache-messaging-and-cloud.md#cloud) | Specialization |
+| [S16-L04 — Tổng kết hướng mở rộng](lessons/S16-L04.md) | C / G/H | [S16-L03](lessons/S16-L03.md) | [Đọc](knowledge/17-cache-messaging-and-cloud.md#distributed) | Specialization |

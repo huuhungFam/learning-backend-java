@@ -1,8 +1,10 @@
-# Hai project học Spring Boot
+# Học Java Fullstack và các project Spring Boot tham chiếu
 
 ## Lộ trình đang học
 
-Trên nhánh `codex/java-backend-security-iam-cloud-roadmap`, bắt đầu tại **[Java Backend with Security](learning-path/README.md)**: một tuyến Java 21 / Spring Boot / JPA / PostgreSQL, buổi 60–90 phút, tiếng Anh cơ bản có hỗ trợ tiếng Việt, rồi AppSec/IAM và cloud ở giai đoạn sau. Xem [11 chặng](learning-path/ROADMAP.md) và [bài đầu](learning-path/lessons/S01-L01.md).
+Trên nhánh `vnpt-fullstack-2026`, bắt đầu tại **[Java Fullstack hướng VNPT](vnpt-fullstack-2026/README.md)**: học mới từ nền Java, SQL/HTTP, Spring/JPA/PostgreSQL và Angular/TypeScript, rồi Security/IAM và vận hành. Không hạn thời gian, bài có thể chia nhiều buổi. Xem [roadmap](vnpt-fullstack-2026/ROADMAP.md), [catalog](vnpt-fullstack-2026/CATALOG.md) và [S00-L01](vnpt-fullstack-2026/lessons/S00-L01.md). Tạo tài liệu không phải tiến độ học.
+
+[Bộ Java Backend/Security trước đây](learning-path/README.md) được giữ nguyên với PROMPT/STATE riêng; không kế thừa bài làm, điểm hoặc baseline của nó sang bộ Fullstack.
 
 [Bộ 30 ngày cũ](learning-speedrun/month-01/README.md) được giữ làm tài liệu tham khảo và lưu bài làm; không áp lịch cũ vào lộ trình mới. Hai project dưới đây là source/giáo trình tham chiếu.
 
@@ -10,6 +12,8 @@ Repository có hai project độc lập để học nền tảng và đối chi�
 
 ```text
 learning_spring_code+doc/
+  vnpt-fullstack-2026/   Bộ học mới, kiến thức/bài/TXT/contract riêng
+  learning-path/        Bộ Backend/Security trước đây, giữ nguyên
   01-springboot-jpa/
     backend/       Java 21, JPA, Lombok, MapStruct
     frontend/      React/TypeScript tùy chọn

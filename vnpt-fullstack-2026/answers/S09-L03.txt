@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S09-L03 — Generic và module
+Submission status: not submitted
+
+S09-L03-Q1:
+
+
+S09-L03-LAB1:
+
+
+S09-L03-CHECK1:
+
+
+S09-L03-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

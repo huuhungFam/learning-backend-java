@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S08-L08 — Ôn giao diện không framework
+Submission status: not submitted
+
+S08-L08-Q1:
+
+
+S08-L08-LAB1:
+
+
+S08-L08-CHECK1:
+
+
+S08-L08-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

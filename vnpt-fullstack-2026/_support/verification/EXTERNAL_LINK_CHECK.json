@@ -1,0 +1,300 @@
+{
+  "method": "HTTP HEAD with user agent; reachability is not factual verification",
+  "date_local": "2026-12-17",
+  "results": [
+    {
+      "url": "https://angular.dev/best-practices/security",
+      "status": 200,
+      "final": "https://angular.dev/best-practices/security"
+    },
+    {
+      "url": "https://angular.dev/guide/forms/reactive-forms",
+      "status": 200,
+      "final": "https://angular.dev/guide/forms/reactive-forms"
+    },
+    {
+      "url": "https://angular.dev/guide/http/testing",
+      "status": 200,
+      "final": "https://angular.dev/guide/http/testing"
+    },
+    {
+      "url": "https://angular.dev/guide/ngmodules/overview",
+      "status": 200,
+      "final": "https://angular.dev/guide/ngmodules/overview"
+    },
+    {
+      "url": "https://angular.dev/guide/testing",
+      "status": 200,
+      "final": "https://angular.dev/guide/testing"
+    },
+    {
+      "url": "https://angular.dev/overview",
+      "status": 200,
+      "final": "https://angular.dev/overview"
+    },
+    {
+      "url": "https://angular.dev/reference/versions",
+      "status": 200,
+      "final": "https://angular.dev/reference/versions"
+    },
+    {
+      "url": "https://angular.dev/tools/cli/serve",
+      "status": 200,
+      "final": "https://angular.dev/tools/cli/serve"
+    },
+    {
+      "url": "https://chatgpt.com/share/6b22c5d5-0560-83ec-b61d-a68c6b018d17",
+      "status": 200,
+      "final": "https://chatgpt.com/share/6b22c5d5-0560-83ec-b61d-a68c6b018d17"
+    },
+    {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "status": 200,
+      "final": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    },
+    {
+      "url": "https://dev.java/learn/",
+      "status": 200,
+      "final": "https://dev.java/learn/"
+    },
+    {
+      "url": "https://dev.java/learn/api/collections-framework/",
+      "status": 200,
+      "final": "https://dev.java/learn/api/collections-framework/"
+    },
+    {
+      "url": "https://dev.java/learn/getting-started/",
+      "status": 200,
+      "final": "https://dev.java/learn/getting-started/"
+    },
+    {
+      "url": "https://dev.java/learn/language-basics/",
+      "status": 200,
+      "final": "https://dev.java/learn/language-basics/"
+    },
+    {
+      "url": "https://dev.java/learn/oop/",
+      "status": 200,
+      "final": "https://dev.java/learn/oop/"
+    },
+    {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/",
+      "status": 403
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/curriculum/",
+      "status": 200,
+      "final": "https://developer.mozilla.org/en-US/curriculum/"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript",
+      "status": 200,
+      "final": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "status": 200,
+      "final": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "status": 200,
+      "final": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    },
+    {
+      "url": "https://docs.docker.com/desktop/setup/install/windows-install/",
+      "status": 200,
+      "final": "https://docs.docker.com/desktop/setup/install/windows-install/"
+    },
+    {
+      "url": "https://docs.docker.com/get-started/",
+      "status": 200,
+      "final": "https://docs.docker.com/learn/"
+    },
+    {
+      "url": "https://docs.github.com/en/actions",
+      "status": 200,
+      "final": "https://docs.github.com/en/actions"
+    },
+    {
+      "url": "https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html",
+      "status": 200,
+      "final": "https://docs.hibernate.org/orm/current/userguide/html_single/"
+    },
+    {
+      "url": "https://docs.junit.org/current/user-guide/",
+      "status": 200,
+      "final": "https://docs.junit.org/6.1.3/overview.html"
+    },
+    {
+      "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/lnpls/",
+      "status": 200,
+      "final": "https://docs.oracle.com/en/database/oracle/oracle-database/26/lnpls/"
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
+      "status": 200,
+      "final": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/4.2/reference/index.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-boot/reference/index.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/how-to/data-initialization.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-boot/how-to/data-initialization.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/testing/index.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-boot/reference/testing/index.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/system-requirements.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-boot/system-requirements.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-framework/reference/data-access/transaction.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+    },
+    {
+      "url": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html#csrf-integration-javascript-spa",
+      "status": 200,
+      "final": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html#csrf-integration-javascript-spa"
+    },
+    {
+      "url": "https://git-scm.com/book/en/v2",
+      "status": 200,
+      "final": "https://git-scm.com/book/en/v2"
+    },
+    {
+      "url": "https://jakarta.ee/specifications/servlet/",
+      "status": 200,
+      "final": "https://jakarta.ee/specifications/servlet/"
+    },
+    {
+      "url": "https://java.testcontainers.org/supported_docker_environment/",
+      "status": 200,
+      "final": "https://java.testcontainers.org/supported_docker_environment/"
+    },
+    {
+      "url": "https://kafka.apache.org/intro",
+      "status": 200,
+      "final": "https://kafka.apache.org/intro/"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/",
+      "status": 200,
+      "final": "https://kubernetes.io/docs/concepts/"
+    },
+    {
+      "url": "https://mybatis.org/mybatis-3/",
+      "status": 200,
+      "final": "https://mybatis.org/mybatis-3/"
+    },
+    {
+      "url": "https://nginx.org/en/docs/beginners_guide.html",
+      "status": 200,
+      "final": "https://nginx.org/en/docs/beginners_guide.html"
+    },
+    {
+      "url": "https://redis.io/docs/latest/develop/",
+      "status": 200,
+      "final": "https://redis.io/docs/latest/develop/"
+    },
+    {
+      "url": "https://rxjs.dev/guide/operators",
+      "status": 200,
+      "final": "https://rxjs.dev/guide/operators"
+    },
+    {
+      "url": "https://vn.linkedin.com/jobs/view/junior-java-developer-at-cozwork-joint-stock-company-4288735028",
+      "status": "URLError"
+    },
+    {
+      "url": "https://vnpt-technology.vn/vi/recruit_detail/58",
+      "status": 200,
+      "final": "https://vnpt-technology.vn/vi/recruit_detail/58"
+    },
+    {
+      "url": "https://vnptai.io/vi/apply/job10",
+      "status": 500
+    },
+    {
+      "url": "https://www.123job.vn/viec-lam/junior-dev-fullstack-java-kiem-reactjs-thu-nhap-upto-18-trieu-tai-ha-noi-yreJ4VZjqz",
+      "status": 200,
+      "final": "https://www.123job.vn/viec-lam/junior-dev-fullstack-java-kiem-reactjs-thu-nhap-upto-18-trieu-tai-ha-noi-yreJ4VZjqz"
+    },
+    {
+      "url": "https://www.keycloak.org/securing-apps/javascript-adapter",
+      "status": 200,
+      "final": "https://www.keycloak.org/securing-apps/javascript-adapter"
+    },
+    {
+      "url": "https://www.keycloak.org/securing-apps/overview",
+      "status": 200,
+      "final": "https://www.keycloak.org/securing-apps/overview"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/19/explicit-locking.html",
+      "status": 200,
+      "final": "https://www.postgresql.org/docs/19/explicit-locking.html"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/19/transaction-iso.html",
+      "status": 200,
+      "final": "https://www.postgresql.org/docs/19/transaction-iso.html"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/19/tutorial.html",
+      "status": 200,
+      "final": "https://www.postgresql.org/docs/19/tutorial.html"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "status": 200,
+      "final": "https://www.postgresql.org/docs/current/tutorial.html"
+    },
+    {
+      "url": "https://www.rabbitmq.com/tutorials/tutorial-two-java",
+      "status": 200,
+      "final": "https://www.rabbitmq.com/tutorials/tutorial-two-java"
+    },
+    {
+      "url": "https://www.topcv.vn/viec-lam/fresher-java-spring-boot-angular/1080531.html",
+      "status": 403
+    },
+    {
+      "url": "https://www.topcv.vn/viec-lam/java-developer-tu-1-2-nam-kinh-nghiem/1954519.html",
+      "status": 403
+    },
+    {
+      "url": "https://www.topcv.vn/viec-lam/nhan-vien-lap-trinh-java-tai-cau-giay-ha-noi/1258240.html",
+      "status": 403
+    },
+    {
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "status": 200,
+      "final": "https://www.typescriptlang.org/docs/handbook/intro.html"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S00-L04 — Ôn và checkpoint công cụ
+Submission status: not submitted
+
+S00-L04-Q1:
+
+
+S00-L04-LAB1:
+
+
+S00-L04-CHECK1:
+
+
+S00-L04-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

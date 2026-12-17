@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S01-L05 — String và quy tắc nhập
+Submission status: not submitted
+
+S01-L05-Q1:
+
+
+S01-L05-LAB1:
+
+
+S01-L05-CHECK1:
+
+
+S01-L05-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

@@ -1,0 +1,199 @@
+{
+  "course_id": "vnpt-fullstack-2026-v1",
+  "date_local": "2026-12-17",
+  "scope": "author fixtures only; not learner evidence",
+  "runtime": {
+    "cases": [
+      {
+        "name": "GET anonymous through dev proxy",
+        "status": "PASS"
+      },
+      {
+        "name": "mutation without CSRF",
+        "status": "PASS"
+      },
+      {
+        "name": "csrf endpoint",
+        "status": "PASS"
+      },
+      {
+        "name": "wrong password",
+        "status": "PASS"
+      },
+      {
+        "name": "csrf endpoint",
+        "status": "PASS"
+      },
+      {
+        "name": "form login",
+        "status": "PASS"
+      },
+      {
+        "name": "authenticated me",
+        "status": "PASS"
+      },
+      {
+        "name": "csrf endpoint",
+        "status": "PASS"
+      },
+      {
+        "name": "create via proxy, session and fresh CSRF",
+        "status": "PASS"
+      },
+      {
+        "name": "read own note",
+        "status": "PASS"
+      },
+      {
+        "name": "csrf endpoint",
+        "status": "PASS"
+      },
+      {
+        "name": "second user login",
+        "status": "PASS"
+      },
+      {
+        "name": "object ownership denial",
+        "status": "PASS"
+      },
+      {
+        "name": "logout with CSRF",
+        "status": "PASS"
+      },
+      {
+        "name": "GET after logout",
+        "status": "PASS"
+      },
+      {
+        "name": "real browser Angular session/CSRF journey",
+        "status": "PASS"
+      },
+      {
+        "name": "PostgreSQL persisted HTTP and browser notes",
+        "status": "PASS"
+      }
+    ],
+    "tools": {
+      "angular_build": "> Building...\n√ Building...\nInitial chunk files | Names         |  Raw size | Estimated transfer size\nmain-JJOFQQZ3.js    | main          | 126.59 kB |                36.99 kB\nstyles-5INURTSO.css | styles        |   0 bytes |                 0 bytes\n\n                    | Initial total | 126.59 kB |                36.99 kB\n\nApplication bundle generation complete. [2.135 seconds] - 2026-12-16T18:31:36.413Z\n\nOutput location: C:\\CODING\\Hojc\\learning_spring_code+doc\\vnpt-fullstack-2026\\_support\\verification\\author-frontend\\dist\\author-frontend",
+      "angular_tests": "> Building...\n√ Building...\nApplication bundle generation complete. [1.915 seconds] - 2026-12-16T18:31:40.006Z\n\n\n RUN  v5.1.2 C:/CODING/Hojc/learning_spring_code+doc/vnpt-fullstack-2026/_support/verification/author-frontend\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  01:31:40\n   Duration  2.48s (environment 71%, setup 23%, tests 3%, transform 1%, import 1%, worker 1%)",
+      "postgres": "postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)"
+    },
+    "scope": "isolated author fixtures; no learner progress",
+    "browser": {
+      "status": "PASS",
+      "journeys": [
+        "anonymous",
+        "login",
+        "reload",
+        "protected-write",
+        "logout"
+      ],
+      "mutationHeaders": [
+        {
+          "path": "/api/auth/login",
+          "hasXsrf": true
+        },
+        {
+          "path": "/api/notes",
+          "hasXsrf": true
+        },
+        {
+          "path": "/api/auth/logout",
+          "hasXsrf": true
+        }
+      ],
+      "sessionCookieHttpOnly": true
+    },
+    "status": "PASS"
+  },
+  "exact_document_examples": {
+    "status": "PASS",
+    "cases": [
+      {
+        "name": "Exact Hello source compiles/runs",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact basics block 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact basics block 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact positiveTotal method, three cases",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact Counter class compiles",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact UTF-8 file example",
+        "status": "PASS"
+      },
+      {
+        "name": "Record equality explanation",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact DI Java example compiles",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact JavaScript data example",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact TypeScript type/narrowing examples compile",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact RxJS introductory pipeline",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact reading_items SQL",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact LEFT JOIN count example",
+        "status": "PASS"
+      },
+      {
+        "name": "Constraint failure plus rollback leaves no partial row",
+        "status": "PASS"
+      },
+      {
+        "name": "Two real PostgreSQL sessions, one conditional update wins",
+        "status": "PASS"
+      },
+      {
+        "name": "One assignee and exactly one version increment",
+        "status": "PASS"
+      }
+    ]
+  },
+  "frontend_versions": {
+    "@angular/core": "22.3.3",
+    "@angular/cli": "22.3.1",
+    "@angular/build": "22.3.1",
+    "typescript": "6.0.3",
+    "rxjs": "7.8.2",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.0"
+  },
+  "basic_junit_tests": 3,
+  "backend_junit_tests": 3,
+  "frontend_unit_tests": 2,
+  "not_executed": [
+    "full Tickets project",
+    "all learner exercises",
+    "JPA mapping/fetch runtime suite",
+    "MySQL/Redis/Keycloak/broker/Oracle/Kubernetes labs"
+  ],
+  "basic_wrapper_test": "PASS: mvnw.cmd test; Maven user cache isolated for author verification",
+  "published_snapshot_reproduced": true,
+  "bind_scope": "127.0.0.1 for API, frontend and published DB port"
+}

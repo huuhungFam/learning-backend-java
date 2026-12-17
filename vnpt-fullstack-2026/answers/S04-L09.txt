@@ -1,0 +1,21 @@
+Course: vnpt-fullstack-2026-v1
+Lesson: S04-L09 — Ôn SQL
+Submission status: not submitted
+
+S04-L09-Q1:
+
+
+S04-L09-LAB1:
+
+
+S04-L09-CHECK1:
+
+
+S04-L09-RECALL1 (later; leave blank until attempted):
+
+
+Help used (API lookup / concept hint / location or approach supplied / solution shown):
+
+Execution evidence (file, command, versions, input, actual result; or not run):
+
+Still unclear / next unfinished step:

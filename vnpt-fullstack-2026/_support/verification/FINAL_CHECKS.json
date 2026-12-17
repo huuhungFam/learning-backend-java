@@ -1,0 +1,25 @@
+{
+  "course_id": "vnpt-fullstack-2026-v1",
+  "protected_reference_files": 560,
+  "protected_files_changed": [],
+  "verification_source_hashes": 24,
+  "source_hashes": "PASS",
+  "handoff_checks": [
+    {
+      "requested_lesson": "S00-L01",
+      "evidence_lessons": 1,
+      "manifest_hashes": "PASS",
+      "unrelated_answers": "excluded"
+    },
+    {
+      "requested_lesson": "S15-L03",
+      "evidence_lessons": 100,
+      "manifest_hashes": "PASS",
+      "unrelated_answers": "excluded"
+    }
+  ],
+  "learner_answer_templates": "all blank",
+  "learning_state": "not started/not submitted/not assessed",
+  "committed": false,
+  "pushed": false
+}

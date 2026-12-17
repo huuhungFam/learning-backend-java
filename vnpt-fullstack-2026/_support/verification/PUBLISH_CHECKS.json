@@ -1,0 +1,82 @@
+{
+  "course_id": "vnpt-fullstack-2026-v1",
+  "review_date": "2026-12-17",
+  "decision": "ready to begin self-study at S00-L01",
+  "requested_publish_branch": "vnpt-fullstack-2026",
+  "scope": "teaching materials and author examples only",
+  "jpa_flyway_postgresql": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "angular_new_walkthroughs": {
+    "production_build": "PASS",
+    "vitest_tests": 2,
+    "failed": 0,
+    "coverage": [
+      "input/output/computed selection and clear",
+      "router input binding on reused detail component",
+      "resource versus route not-found"
+    ],
+    "replay_test_source": "_support/verification/walkthrough-ui.spec.ts"
+  },
+  "direct_markdown_examples": {
+    "ValuesDemo": "PASS: Guide,2,true",
+    "RxJS switchMap Subject demo": "PASS: AB,Request failed,Recovered; stale A suppressed"
+  },
+  "revision-baseline": {
+    "files": 117,
+    "changed": []
+  },
+  "protected-before": {
+    "files": 560,
+    "changed": []
+  },
+  "current_source_sha256": {
+    "_support/examples/jpa-basics/mvnw": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+    "_support/examples/jpa-basics/mvnw.cmd": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+    "_support/examples/jpa-basics/pom.xml": "8e4880f91285a607946de9d0cf47bf24422df38402de2f0f3112fce113d5a827",
+    "_support/examples/jpa-basics/README.md": "3d91f560e9054604b61e2a658633262712b1765736d69d838aca18544119f706",
+    "_support/examples/jpa-basics/src/test/java/course/examples/jpa/ContainerJdbcTest.java": "0d32497d9566529eb5021622c410cfbf65b0c52be0cce8f7bb2ceb80ac25160e",
+    "_support/examples/jpa-basics/src/test/java/course/examples/jpa/PersistenceTest.java": "ffb608c697fd51d1ccb3079d3655eebaf96b5526483f25bdb15d8b1c286497e1",
+    "_support/examples/jpa-basics/src/main/resources/application.properties": "e5775ace65120c87d9880db50944996d2c1978d60ed9334abb7b0ed2b00a03d3",
+    "_support/examples/jpa-basics/src/main/resources/db/migration/V1__create_entries.sql": "dce2c46460e26b30297c7560cc7d3d4d996834dba3336c5b79e8500e0d105760",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/EntryHistory.java": "0765f72e2909ed9046da67a66c0db7e8b10c1ff704025785899c617d3501b3d3",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/EntryRepository.java": "366430f47ae717d08733b4dfeadd8ad92a1a20ea936e088871e08107e5c0466d",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/EntryService.java": "66d64c5cd844d82cd0f4c875382bafea3baf9acfd56725768fb6571f22a84a9e",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/HistoryRepository.java": "573140237c216fe060b810393f050d3b2953d93b555ca06560eb3be9532dcdef",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/HistoryView.java": "88793fa9a3283adf0c6c792a09122a9f830c198b2e1a2f3f29300cf3604a979c",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/JpaExample.java": "af296a9d5477c94e2c875ee925d742535e3ccd0ebad9d86589db7fc8a7c8124b",
+    "_support/examples/jpa-basics/src/main/java/course/examples/jpa/ReadingEntry.java": "6f7b342eea8bc1d544133e658db8f856c961274c7f6542ed89f19b827af8db6f",
+    "_support/examples/jpa-basics/.mvn/wrapper/maven-wrapper.properties": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931",
+    "walkthroughs/S01.md": "159eedddd4729e5ab73bf47da2468f377a6cdc1a8ba617c0e15eeb4c39e4749d",
+    "walkthroughs/S07.md": "38341d2678d2fe90df101b74fd7d3080461c4030aa9bca7463df9468a8426e8d",
+    "walkthroughs/S09.md": "61ec0f915a62746921cb710ffe598231ad4afcb59cbc54292b16bc00a9749669",
+    "walkthroughs/S10.md": "3ec52166ea868b66838231746b1537f29ea09721f58ff821fa82a539b9be2b64",
+    "_support/verification/walkthrough-ui.spec.ts": "2e10cdf4b983f2aec254973ebe9f7094bf68221f73e8cb000b4e9e1bb62989ab"
+  },
+  "limits": [
+    "No observed complete novice cohort",
+    "Full Tickets is learner work, not implemented for the learner",
+    "No new end-to-end runtime proof for MySQL/Redis/Keycloak/Material/Compose/CI/restore or C specializations"
+  ],
+  "document_consistency": {
+    "lessons": 115,
+    "revised_briefs": 115,
+    "hint_levels": 345,
+    "stages": 17,
+    "markdown_files": 183,
+    "local_links": 1542,
+    "errors": []
+  },
+  "final_handoff": {
+    "requested_lesson": "S15-L03",
+    "evidence_lessons": 100,
+    "archive_files": 338,
+    "checksum_and_crc": "PASS",
+    "unrelated_answers": "excluded",
+    "new_source_and_ui_test": "included"
+  },
+  "author_runtime": "All testcontainers stopped automatically; no author dev server started in this final review."
+}

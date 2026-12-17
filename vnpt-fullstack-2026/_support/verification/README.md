@@ -1,0 +1,55 @@
+# Bằng chứng kiểm chứng của người soạn
+
+Kết luận hiện hành để bắt đầu học/xuất bản: [BEGINNER_READINESS](BEGINNER_READINESS.md), kết quả cuối [PUBLISH_CHECKS](PUBLISH_CHECKS.json). Các bản ghi phía dưới là lịch sử kiểm chứng, không phải bài làm hoặc năng lực của người học.
+
+Để chạy lại2 test Angular mới: thực hiện các file Color/input/output/router trong walkthrough S09 tại workspace lab, copy [walkthrough-ui.spec.ts](walkthrough-ui.spec.ts) vào `src/app/`, chạy `npm.cmd test -- --watch=false`. Các import của spec dùng đúng tên file đã hướng dẫn; đây là test của tác giả, không là bài làm của người học. Mẫu JPA hiện hành có7 test chạy bằng Wrapper trong examples/jpa-basics; báo cáo6 test ở vòng trước là mốc lịch sử.
+
+Ngày 17/12/2026 · Course `vnpt-fullstack-2026-v1`. Đây là fixture reading/notes nhỏ, không phải source lời giải dự án Tickets hoặc bài làm của người học. STATE/SESSION_LOG không nhận tiến độ từ các lần chạy này.
+
+Phần bên dưới ghi snapshot1.0. Bản nội dung1.1 thêm walkthrough,bài cụ thể và mẫu JPA/Flyway/Testcontainers; xem [REVISION_REVIEW](REVISION_REVIEW.md) và [REVISION_CHECKS](REVISION_CHECKS.json). Không thay REPORT/SOURCE_HASHES cũ bằng kết quả mới để giữ lịch sử bằng chứng.
+
+## Đã kiểm tra gì?
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| Project JUnit tối thiểu | 3 test hàm cộng số dương pass; không cần Spring runtime hoặc DB. |
+| Backend mẫu Boot 4.2.0 | Maven verify pass, 3 test JUnit pass, application khởi động với PostgreSQL thật. |
+| Angular 22 | Build production pass, 2 test TestBed/HTTP giả lập pass. |
+| HTTP qua dev proxy | 17 assertion của runner gồm CSRF, login sai/đúng, đọc user, ghi/đọc DB, hai chủ sở hữu, logout/GET sau logout và kiểm hành trình browser. Một số assertion là helper lặp, không phải 17 tính năng độc lập. |
+| Browser thật | Playwright headless Edge: chưa login → login bằng Angular HttpClient → reload vẫn có phiên → ghi note → logout → 401; các mutation có XSRF header, cookie phiên HttpOnly. |
+| Code trong chương | 16 kiểm tra: Java/JS/TS, SQL reading_items, rollback có lỗi constraint và hai kết nối PostgreSQL cập nhật có điều kiện chỉ một bên thắng. |
+
+Chi tiết có cấu trúc: [REPORT.json](REPORT.json). [SOURCE_HASHES.json](SOURCE_HASHES.json) ghi file snapshot backend/frontend. Không lưu raw token/cookie hay dữ liệu thật.
+
+[Rà cuối](FINAL_REVIEW.md) và [kiểm checksum/phạm vi bàn giao](FINAL_CHECKS.json) ghi việc chốt bản tài liệu, không phải đánh giá người học.
+
+## Chưa chứng minh điều gì?
+
+Chưa có full source dự án Tickets, chưa chạy mọi bài của người học, chưa có bộ runtime kiểm mapping/fetch JPA đầy đủ, chưa triển khai MySQL/Redis/Keycloak/broker/Oracle/Kubernetes. Chương tương ứng phân biệt cơ chế/đoạn minh họa với project chạy độc lập; trước khi công bố một cấu hình runtime mới phải kiểm đúng mẫu/phiên bản của nó.
+
+Mẫu backend dùng JDBC và schema.sql để kiểm HTTP/auth/DB trong phạm vi nhỏ, không phải chỉ dẫn thay migration Flyway của dự án JPA. Notes chỉ có owner read, không giả làm toàn bộ role/state machine của SPEC. Test browser trên headless Edge không chứng minh mọi browser hoặc production TLS.
+
+## Vì sao có các lựa chọn cấu hình này?
+
+- JVM mẫu chạy UTC để tránh lỗi tên zone bị DB image từ chối, không đổi timezone máy.
+- Password mẫu được tạo bằng encoder có metadata `{bcrypt}` tương thích cơ chế xác thực đã chọn; không dùng hash thiếu metadata rồi tắt bảo vệ để login được.
+- API entry point/access denied handler trả status trực tiếp để kiểm rõ 401/403; không biến lỗi filter thành redirect HTML khó đọc. Format Problem Details đầy đủ của Tickets là hợp đồng riêng.
+- Lấy CSRF token lại sau login; cookie phiên và CSRF cookie có nhiệm vụ khác nhau. Playwright kiểm header tự thêm bởi Angular, không chỉ cookie jar của Python.
+- Database trong container có nhãn/tên ngẫu nhiên của người soạn, dữ liệu giả và tự dọn đúng container sau test; không tác động database/project tham chiếu.
+
+## Chạy lại snapshot khi đã thống nhất phạm vi
+
+Cần JDK 21, Node/npm tương thích, Docker server, trình duyệt Edge cài sẵn cho kiểm browser và mạng để tải dependency/image lần đầu. Không tự cài trình duyệt hay đổi system setting. Port mẫu 18181/18182/55439 cần trống. Không chạy runner khi các port này thuộc dịch vụ khác.
+
+Từ gốc repo, build backend bằng Wrapper, rồi cài frontend và chạy runner:
+
+```powershell
+Set-Location vnpt-fullstack-2026/_support/verification/smoke-backend
+.\mvnw.cmd verify
+Set-Location ../author-frontend
+npm.cmd ci
+Set-Location ..
+python run_author_checks.py
+```
+
+Runner khởi động process/container riêng, kiểm, dừng đúng tài nguyên của nó và ghi kết quả local; không cập nhật REPORT đã đóng băng hoặc STATE. Đọc code trước khi chạy nếu đang dùng môi trường khác. Kết quả mới không tự thay thế snapshot cũ: ghi ngày, version và chênh lệch.
