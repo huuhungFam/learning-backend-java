@@ -70,8 +70,14 @@ def main():
             for candidate in ([following] if following else options):
                 if candidate not in by_id or candidate==key or '('+candidate+'.md)' not in lesson:
                     errors.append(f'Stale next lesson {key} -> {candidate}')
-                elif following and entry['tier']=='D':
-                    missing=set(by_id[candidate]['prerequisites'])-required_before(key)
+                elif following:
+                    # An unconditional suggestion must work for every route to this lesson.
+                    completed=required_before(key)
+                    target=by_id[candidate]
+                    choices=set(target.get('any_of',[]))
+                    if choices and choices.isdisjoint(completed):
+                        errors.append(f'Conditional next lesson {key} -> {candidate} needs one of {sorted(choices)}')
+                    missing=set(target['prerequisites'])-completed
                     if missing:
                         errors.append(f'Conditional next lesson {key} -> {candidate} needs {sorted(missing)}')
             answer=(root/entry['answer']).read_text(encoding='utf-8')

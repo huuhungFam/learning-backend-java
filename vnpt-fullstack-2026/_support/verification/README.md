@@ -1,5 +1,20 @@
 # Bằng chứng kiểm chứng của người soạn
 
+<a id="chot-hoc"></a>
+## Kiểm tra trước khi học · 17/12/2026
+
+So với `33c2e58`, giữ 135 bài và các điều kiện tiên quyết. Tầng A có 101 bài, kết thúc tại S13-L07. Các lần chạy dưới đây dùng dữ liệu giả và bản sao tạm của người soạn.
+
+| Phần | Đã kiểm |
+| --- | --- |
+| S04–S05 | PostgreSQL 19.0 trả Chi cho truy vấn tìm tác giả chưa có sách. Hạng 1, 2, 3 thành 1, 2, 2 khi lọc. Sau ROLLBACK, cả hai dòng trở về giá trị ban đầu. JDBC với UTC đọc được `Java notes`. |
+| S06 | Kiểm `openapi.yaml` bằng Swagger Parser. Chạy Boot với profile lab trên cổng 18082. Tên hợp lệ trả 201 và Blue, tên trắng trả 400. Hai dòng log khớp phương thức, đường dẫn, mã và có thời gian tính bằng ms. |
+| S09–S10 | Tạo ứng dụng bằng Angular CLI 22.3.1, dùng lockfile mẫu. Build và test giao diện Color đạt 2/2. Thêm Compare, HTTP và interceptor, build và test đạt 4/4. Chạy riêng file HTTP đạt 2/2. |
+| S07 và S13 | Cả 7 test JPA/JDBC gốc đạt. Trong bản sao ContainerJdbcTest, kiểm cổng động và thêm hai test cho SQLSTATE 23505 và dùng lại mã. Cả 4 test của lớp đã sửa đạt. |
+| S15 | Trên Edge với Angular, Keycloak 26.8.3, keycloak-js 26.2.5 và API Boot 4.2.0, cả kiểm phiên và đăng nhập đều dùng `/callback`. Đọc API bằng reader trả 200, visitor trả 403. Cả hai đăng xuất được. |
+
+Tạo realm bằng cấu hình thử nghiệm tương đương. Chưa kiểm từng thao tác trong giao diện quản trị, toàn bộ biến thể token hoặc dự án Tickets hoàn chỉnh. Các mục bên dưới ghi kết quả tại thời điểm kiểm tương ứng.
+
 ## Mở rộng tự chọn · 17/12/2026
 
 Đối chiếu với `1535403`. Giữ nguyên 115 đề, TXT và mục catalog tương ứng, STATE và SESSION_LOG. Thêm 20 bài, tổng cộng 135 bài, 405 gợi ý, 23 chương kiến thức và 20 hướng dẫn theo chặng. Kiểm cấu trúc với `validate_course.py --initial` và kiểm mã băm, phạm vi TXT, tệp cấu hình của gói S19-L07. Đây là kiểm thử của người soạn.

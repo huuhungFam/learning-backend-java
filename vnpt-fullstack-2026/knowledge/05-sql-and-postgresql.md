@@ -51,7 +51,7 @@ INNER JOIN chỉ giữ cặp khớp; LEFT JOIN giữ mọi row bên trái, kể 
 
 GROUP BY gom nhóm trước khi tính tổng/count; HAVING lọc kết quả nhóm. JOIN Ticket với nhiều History làm một Ticket xuất hiện nhiều dòng; COUNT(*) lúc đó không còn là số Ticket. Cần đếm đúng key hoặc tổng hợp đúng cấp trước khi join. Không chữa mọi lỗi bằng DISTINCT mà chưa hiểu cấp dữ liệu.
 
-Subquery/CTE giúp chia truy vấn thành ý nhỏ. Window function giữ row gốc trong khi tính tổng/xếp hạng theo nhóm; học ở phần củng cố sau khi GROUP BY đã rõ.
+Truy vấn con là một truy vấn nằm trong truy vấn khác. Xem [cách tìm tác giả chưa có sách](../walkthroughs/S04.md#part-2). Sau khi hiểu GROUP BY, có thể thử [đếm bằng CTE rồi xếp hạng bằng hàm cửa sổ](../walkthroughs/S04.md#rank).
 
 Ví dụ độc lập trong cùng database lab, dùng table tên khác với dự án:
 

@@ -2687,13 +2687,13 @@
       "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
       "next_suggested": "S07-L07",
       "question": "Why compare a client version as well as use @Version?",
-      "fixture": "Preview lab WorkItem riêng có @Version; clientA/clientB cùng đọc version 0; A đổi title trước. Đây là preview cơ chế, chưa thêm field vào Tickets mốc C.",
+      "fixture": "Dùng WorkItem ở S07-L02 trong lab riêng. Thêm cột phiên bản khởi đầu 0 và ánh xạ `@Version`. A và B cùng đọc phiên bản 0, A đổi tiêu đề trước. Chưa cần controller.",
       "practice_steps": [
-        "Gửi editA với expectedVersion 0, commit.",
-        "EditB vẫn expectedVersion 0 phải bị từ chối, đọc lại title/version.",
-        "Giải thích compare trong Java chưa chặn toàn bộ race; concurrency thật chuyển S12."
+        "Gọi service để A đổi tiêu đề với expectedVersion 0. Chờ commit rồi đọc lại.",
+        "B cũng gửi expectedVersion 0. Ghi lỗi từ service rồi đọc lại tiêu đề và phiên bản trong giao dịch mới.",
+        "Giải thích vì sao chỉ so phiên bản trong Java vẫn có thể bỏ sót hai lần ghi đồng thời. Thử cạnh tranh thật ở S12."
       ],
-      "expected": "Không ghi đè titleA; version tăng khi update thành công; lab có phạm vi đọc cố định nên conflict 409, không áp blanket cho Tickets.",
+      "expected": "A lưu thành công, phiên bản lên 1. B bị từ chối, tiêu đề của A và phiên bản 1 vẫn giữ nguyên. Lỗi service và dữ liệu đọc lại là đủ. Nếu có API với phạm vi đọc cố định, đối chiếu thêm HTTP 409.",
       "hints": [
         "@Version và expectedVersion giải quyết hai thời điểm khác nhau.",
         "Kiểm client version không thay optimistic check lúc DB ghi.",
@@ -3454,7 +3454,7 @@
       "review_guide": "_support/GRADING_GUIDE.md",
       "hint_file": "_support/HINTS.md#s09-l08",
       "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
-      "next_suggested": "S10-L01",
+      "next_suggested": null,
       "question": "How do parent, child, router and service share the work?",
       "fixture": "Fixture ReadingItem(id, title, done) gồm (1, Java, false), (2, SQL, true), (3, Web, false); service cung cấp cùng nguồn data, list/detail routes như S09-L06. Child nhận item và phát selected; local state cho selection.",
       "practice_steps": [
@@ -3469,7 +3469,10 @@
         "Không để component con sửa âm thầm object được truyền."
       ],
       "walkthrough": "walkthroughs/S09.md#part-3",
-      "brief_revision": "1.1"
+      "brief_revision": "1.1",
+      "next_options": [
+        "S10-L01"
+      ]
     },
     {
       "id": "S10-L01",
@@ -3693,11 +3696,11 @@
       "question": "What does an HTTP mock prove about the server?",
       "fixture": "Test service GET /api/tickets?page=0&size=2 và lỗi 500; interceptor minh họa thêm X-Lab-Client cho relative /api/, không chứa credential.",
       "practice_steps": [
-        "Cấu hình provideHttpClient trước provideHttpClientTesting trong TestBed.",
-        "expectOne theo path/params/method, flush Page và lỗi.",
-        "Kiểm URL ngoài không có custom header, http.verify sau test."
+        "Đăng ký interceptor bằng `provideHttpClient(withInterceptors([...]))` trước `provideHttpClientTesting()` trong TestBed.",
+        "Dùng `expectOne` kiểm GET, URL kèm tham số và header `X-Lab-Client`. Viết hai trường hợp riêng cho Page thành công và lỗi 500.",
+        "Gọi thử một URL ngoài qua HTTP giả lập, kiểm không có header trên. Kết thúc mỗi test bằng `http.verify()`."
       ],
-      "expected": "Đúng mapping request/response và UI error; không request dư; test này không chứng minh DB/auth/backend thật.",
+      "expected": "Đúng phương thức, URL, tham số và phạm vi gửi header. Client nhận đúng dữ liệu hoặc lỗi 500. Không còn request dư. Test này chưa kiểm giao diện, DB hay phân quyền thật.",
       "hints": [
         "Mock HTTP kiểm client contract.",
         "Interceptor cần giới hạn URL mục tiêu.",
@@ -4567,7 +4570,7 @@
       "task": "Run an existing database check with an isolated Testcontainers PostgreSQL instance.",
       "criteria": "Cần Docker thật, test không skipped; lifecycle/dọn dẹp rõ; không chạm database học tay.",
       "hint": "Testcontainers chọn mapped port động.",
-      "recall": "Thêm UNIQUE code: test insert trùng phải lỗi 23505 rồi test khác vẫn insert cùng code thành công sau reset; đây là biến thể mới, không chỉ chạy lại hai lần.",
+      "recall": "Dùng khóa chính hiện có. Viết một test chèn cùng mã hai lần, kiểm lần hai báo SQLSTATE 23505. Viết test khác chèn được cùng mã sau khi đặt lại dữ liệu. Hai test phải chạy độc lập.",
       "milestone": "G",
       "contract_version": "lab-s13-l05-1.1",
       "contracts": [],
@@ -4576,13 +4579,13 @@
       "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
       "next_suggested": "S13-L06",
       "question": "Which JDBC URL belongs to the disposable test database?",
-      "fixture": "Testcontainers PostgreSQL ví dụ hoàn chỉnh trong walkthrough S13; test tạo bảng tc_notes và insert/read bằng JDBC, không dùng DB học tay.",
+      "fixture": "Mở bản sao jpa-basics. Lớp ContainerJdbcTest đã tạo bảng tc_notes với code là khóa chính. Mỗi test bắt đầu với bảng trống trong PostgreSQL tạm.",
       "practice_steps": [
-        "Thêm dependency theo BOM/import đúng dòng Testcontainers mẫu.",
-        "Chạy test với Docker thật, assert generated JDBC URL và query output, không bật disabledWithoutDocker để xanh giả.",
-        "Chạy lại lớp test và kiểm dữ liệu không lọt giữa các test bằng fixture reset rõ."
+        "Tìm hai dependency Testcontainers trong pom.xml và so với import của lớp test. Giữ nguyên các thư viện đã có.",
+        "Chạy hai test gốc với Docker. Trong bản sao, thêm kiểm tra cổng của JDBC URL khớp cổng mà container cấp.",
+        "Chạy lại cả lớp. Đối chiếu test ghi rồi đọc một dòng với test đếm bảng trống. Giải thích vai trò của `@BeforeEach`."
       ],
-      "expected": "Test không skipped; host/mapped port lấy từ container; dữ liệu 1 row trong scope test; cleanup do extension, không hardcode DB dev.",
+      "expected": "Cả hai test đều chạy và đạt. Cổng trong JDBC URL khớp cổng được cấp. Test ghi đọc thấy đúng một dòng, test kia thấy bảng trống.",
       "hints": [
         "Testcontainers chọn mapped port động.",
         "JUnit extension quản lý start/stop; @BeforeEach quản lý data test.",
@@ -4801,7 +4804,7 @@
       "review_guide": "_support/GRADING_GUIDE.md",
       "hint_file": "_support/HINTS.md#s14-l02",
       "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
-      "next_suggested": "S14-L03",
+      "next_suggested": null,
       "question": "What must stay fixed in a performance comparison?",
       "fixture": "Tạo lại `plan_items` với 10.000 dòng của S04-L08 trong schema mới. Ban đầu chưa tạo index trên code. Tra CODE-9000 phải được ID 9000. Đo cùng một truy vấn trước và sau khi thêm index, mỗi lượt làm nóng 5 lần rồi ghi 20 lần chạy tuần tự.",
       "practice_steps": [
@@ -4816,7 +4819,11 @@
         "Giữ số row/filter/client/điều kiện cache nhất quán hoặc ghi rõ khác biệt."
       ],
       "walkthrough": "walkthroughs/S14.md#part-2",
-      "brief_revision": "1.1"
+      "brief_revision": "1.1",
+      "next_options": [
+        "S14-L04",
+        "S14-L03"
+      ]
     },
     {
       "id": "S14-L03",
@@ -4890,7 +4897,7 @@
       "review_guide": "_support/GRADING_GUIDE.md",
       "hint_file": "_support/HINTS.md#s14-l04",
       "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
-      "next_suggested": "S15-L01",
+      "next_suggested": null,
       "question": "What evidence belongs to each selected B lab?",
       "fixture": "Chọn một hay nhiều MySQL/performance/Redis; mỗi cụm có case/evidence/limitation riêng, không bắt đủ 3 để tiến IAM.",
       "practice_steps": [
@@ -4910,6 +4917,9 @@
         "S14-L01",
         "S14-L02",
         "S14-L03"
+      ],
+      "next_options": [
+        "S15-L01"
       ]
     },
     {
@@ -5077,7 +5087,7 @@
       "review_guide": "_support/GRADING_GUIDE.md",
       "hint_file": "_support/HINTS.md#s15-l04",
       "recall_timing": "A later session after leaving the worked solution; no fixed waiting days.",
-      "next_suggested": "S16-L01",
+      "next_suggested": null,
       "question": "When does a changed role affect an already-issued token?",
       "fixture": "OIDC lab realm role notes.read; thu hồi role ở IdP sau khi đã phát JWT, token lifetime ngắn giả; không token thật ra log.",
       "practice_steps": [
@@ -5092,7 +5102,10 @@
         "Xác định policy online introspection hay offline verify trước kỳ vọng thu hồi tức thì."
       ],
       "walkthrough": "walkthroughs/S15.md#part-6",
-      "brief_revision": "1.1"
+      "brief_revision": "1.1",
+      "next_options": [
+        "S16-L01"
+      ]
     },
     {
       "id": "S16-L01",

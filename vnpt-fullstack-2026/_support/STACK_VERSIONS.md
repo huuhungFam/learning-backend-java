@@ -24,7 +24,7 @@ Angular Material theo dòng Angular 22 khi tới bài UI kit; chưa được ki�
 
 Mẫu [jpa-basics](examples/jpa-basics/README.md) giữ Boot4.2.0/Java21/PostgreSQL19.0; Flyway12.11.0 và Testcontainers2.0.5 do BOM quản lý, dùng artifact/package theo dòng2.x. Sáu test JPA/JDBC container đã chạy không skipped; chi tiết trong [báo cáo1.1](verification/REVISION_REVIEW.md).
 
-Walkthrough tầng B chọn MySQL8.4, Redis8 (ghi patch/digest thực trước lab), Keycloak server26.8.3 theo Docker guide và keycloak-js26.2.5 đã kiểm registry. Adapter/server có nhịp phát hành riêng. Kết quả mẫu Redis dùng riêng cho S19-L06. Material22 và lab Compose/OIDC chưa được kế thừa kết quả runtime từ fixture1.0. Pin patch/digest sau kiểm lab nếu muốn tái lập lâu dài.
+Tầng B dùng MySQL 8.4 và Redis 8. Ghi bản vá hoặc mã image thực tế khi làm lab. Kết quả Redis ở S19-L06 chỉ áp dụng cho bài đó. Đã [kiểm đăng nhập trên trình duyệt](verification/README.md#chot-hoc) với Keycloak Server 26.8.3 và keycloak-js 26.2.5 trong lab riêng. Hai thành phần có lịch phát hành riêng.
 
 Các đoạn minh họa cơ chế không phụ thuộc mọi số patch trên. Với bài cấu hình/import, dùng đúng snapshot đã kiểm hoặc kiểm lại mẫu trước khi đổi dòng. Không tự nâng major trong lúc người học làm dở; cập nhật có mốc, lý do và kiểm chứng riêng.
 

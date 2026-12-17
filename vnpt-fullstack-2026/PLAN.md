@@ -504,7 +504,7 @@ Phạm vi bản nền được giới hạn trước khi viết `SPEC.md`:
 
 Khách hàng và nhân viên trong các ví dụ SQL ban đầu được biểu diễn bằng Account/vai trò ở bản tích hợp; chưa cần thêm hệ thống hồ sơ khách hàng/nhân sự. Trước S11, danh tính chỉ giả lập phía server và được ghi rõ chưa có xác thực/phân quyền thật. Quy tắc một người nhận được giải thích sớm; kiểm chứng hai request đồng thời ở S12.
 
-Ngoài bản đầu: đăng ký công khai, quên mật khẩu/MFA, bình luận/chat, upload file, email/SMS thật, SLA, thanh toán, đa tổ chức/tenant, tìm kiếm Elasticsearch, dashboard phức tạp, xóa phiếu và toàn bộ tích hợp ngoài. Các phần này chỉ được thêm bằng yêu cầu thay đổi riêng có mục tiêu học. Thao tác DELETE vẫn học trong lab SQL/API nhỏ, không buộc dự án phải xóa lịch sử nghiệp vụ.
+Ngoài bản đầu: đăng ký công khai, quên mật khẩu/MFA, bình luận/chat, upload file, email/SMS thật, SLA, thanh toán, đa tổ chức/tenant, tìm kiếm Elasticsearch, dashboard phức tạp, xóa phiếu và toàn bộ tích hợp ngoài. Các phần này chỉ được thêm bằng yêu cầu thay đổi riêng có mục tiêu học. Thao tác DELETE được thực hành [trên bảng SQL tạm](walkthroughs/S04.md#mutations) và [minh họa bằng HTTP](knowledge/06-http-and-jdbc.md#http).
 
 | Mốc sản phẩm | Phạm vi tăng thêm | Ví dụ bằng chứng |
 | --- | --- | --- |

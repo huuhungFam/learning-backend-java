@@ -18,6 +18,8 @@ Content-Type: application/json
 
 201 báo đã tạo, 400 báo input không hợp lệ theo hợp đồng, 401 cần xác thực, 403 bị từ chối, 404 không có tài nguyên trong phạm vi công bố, 409 xung đột với trạng thái hiện tại. Chỉ status chưa đủ để kết luận lỗi đến từ lớp nào; xem body/header và log liên quan.
 
+Ví dụ trên giấy, giả sử quy ước `DELETE /api/reading-items/1` trả 204 khi xóa thành công, 404 khi sách đã vắng mặt. Gửi hai lần liên tiếp cho một sách đang có. Hai mã trả về khác nhau nhưng sau mỗi lần, sách 1 đều không còn. Đó là tính idempotent. Bạn đã [thử xóa một dòng bằng SQL](../walkthroughs/S04.md#mutations). Dự án Tickets không có API xóa phiếu.
+
 <a id="network"></a>
 ## Lần theo một địa chỉ
 
