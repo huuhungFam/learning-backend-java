@@ -7,6 +7,7 @@ Thumbs.db
 
 # Dữ liệu làm việc cục bộ của Codex
 .codex/
+.codex-tmp/
 
 # Backend build output
 target/

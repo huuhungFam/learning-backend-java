@@ -8,6 +8,8 @@
 
 **Cập nhật nội dung 1.1:** sau tự đánh giá đã mở rộng20 chương, thêm17 walkthrough và viết lại115 đề có fixture/steps/expected/recall riêng, 345 mức gợi ý. Đã làm rõ PATCH/null/no-op/Page/history, scope404/409 và mức H ngày giờ/file. [Bảng đối chiếu sửa đổi](_support/verification/REVISION_REVIEW.md) ghi từng điểm và bằng chứng mới. Bản1.0 đủ khung nhưng còn thiếu hướng dẫn cho người mới; không dùng nhãn đã chốt để suy ra khả năng tự học xuyên suốt đã được kiểm nghiệm.
 
+Đợt dọn nhánh sau xuất bản: chỉ giữ bộ học mới và hai project tham chiếu; [biên bản](_support/verification/BRANCH_CLEANUP.md) ghi snapshot lưu trữ và kiểm toàn vẹn.
+
 ## 1. Yêu cầu đã chốt và phạm vi của bản kế hoạch
 
 | Nội dung | Quyết định thiết kế |
@@ -643,7 +645,7 @@ vnpt-fullstack-2026/
 - `SOURCES.md` lưu lý do dùng nguồn, ngày đối chiếu và giới hạn; `STACK_VERSIONS.md` ghi bản đã kiểm tra; `GLOSSARY.md` là từ điển tra nhanh.
 - `PROMPT.md` là quy ước cho mọi AI làm việc với bộ mới. AI ngoài máy phải được cấp nội dung/gói bàn giao thực tế.
 - `STATE.md` khởi tạo chưa có bằng chứng học; không sao chép trạng thái bộ cũ hoặc ghi hoàn thành vì tài liệu đã được tạo.
-- Khi triển khai bộ học chính thức, cập nhật điểm dẫn root README/AGENTS và skill phù hợp để mở đúng bộ mới trên nhánh này, giữ liên kết tới bộ cũ. Bản 1.0 đã cập nhật các điểm dẫn mặc định trên nhánh này; bộ cũ giữ nguyên.
+- Khi triển khai bộ học chính thức, cập nhật điểm dẫn root README/AGENTS và skill phù hợp để mở đúng bộ mới trên nhánh này, giữ liên kết lưu trữ tới snapshot nhánh gốc. Bản 1.0 đã cập nhật các điểm dẫn mặc định trên nhánh này; bộ cũ giữ nguyên ở nhánh gốc.
 - Source tương lai có vị trí riêng được chốt trước; không tái sử dụng project tham chiếu hoặc sửa cấu hình dùng chung theo suy đoán.
 
 ## 10. Công việc triển khai và phạm vi đã thực hiện
@@ -675,7 +677,7 @@ Việc xác nhận bản kế hoạch để soạn tài liệu không tự bao g
 - Mỗi công nghệ có lý do chọn, điều kiện học và mức độ cần đạt; không gán mọi lựa chọn cho “VNPT yêu cầu”.
 - Phiên bản và hướng dẫn không mâu thuẫn; ví dụ đã chạy được đánh dấu cùng môi trường, ví dụ mới chỉ review được ghi đúng.
 - Mốc chuyển chặng có bằng chứng độc lập sau nghỉ, không lấy thời gian ngồi học hoặc số file đã mở để suy ra năng lực.
-- Bộ cũ và bài làm cũ được giữ nguyên. Bộ mới không dùng điểm hoặc checkpoint của bộ cũ.
+- Bộ cũ và bài làm cũ được giữ nguyên ở nhánh gốc, không còn trong cây file nhánh học mới. Bộ mới không dùng điểm hoặc checkpoint của bộ cũ.
 - Nội dung cao hơn nền Fullstack được phân tầng rõ; học viên có thể nghỉ và tiếp tục mà không bị ép theo lịch.
 - Mỗi cụm có môi trường chuẩn bị trước; test DB sớm không phụ thuộc kiến thức Docker chưa học. Sự cố công cụ không tự biến thành lỗi kiến thức của người học.
 - Phạm vi dự án không phát sinh ngầm; contract có mẫu success/error/page/quyền/xung đột, và frontend/backend dùng cùng phiên bản hợp đồng.

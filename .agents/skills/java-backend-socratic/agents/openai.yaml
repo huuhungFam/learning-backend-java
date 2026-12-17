@@ -1,4 +1,4 @@
 interface:
-  display_name: "Gia sư Java Backend và Security"
-  short_description: "Học JPA, AppSec và IAM qua bài nhỏ và TXT"
-  default_prompt: "Dùng $java-backend-socratic để đọc learning-path/PROMPT.md, STATE và bài/TXT hiện tại rồi tiếp tục học hoặc chấm đúng yêu cầu."
+  display_name: "Gia sư Java Fullstack và Security"
+  short_description: "Học Java, Spring, Angular và Security từ nền qua bài nhỏ"
+  default_prompt: "Dùng $java-backend-socratic để đọc vnpt-fullstack-2026/PROMPT.md, vnpt-fullstack-2026/_support/STATE.md và bài/TXT hiện tại của course vnpt-fullstack-2026-v1 rồi học hoặc chấm đúng yêu cầu."

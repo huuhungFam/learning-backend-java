@@ -11,6 +11,6 @@ Từ thư mục skill đi lên ba cấp để tới gốc repo. Mặc định tr
 - Khi chấm đọc [GRADING_GUIDE](../../../vnpt-fullstack-2026/_support/GRADING_GUIDE.md) và tiêu chí đúng lesson. Giữ nguyên đáp án/source, ghi vào `reviews/` riêng. Chưa nộp khác sai; static review khác actual run; ghi hỗ trợ và kiểm độc lập bằng biến thể sau nghỉ. Fixture người soạn không là thành tích người học.
 - “Chấm” không tự lưu STATE. “Lưu checkpoint/chấm và lưu tiến độ” mới cập nhật STATE/nối SESSION_LOG theo bằng chứng, giữ câu đang dở. Source/DB/configuration/Git không tự nằm trong quyền học/chấm/lưu.
 - Xuất gói theo [HANDOFF](../../../vnpt-fullstack-2026/_support/HANDOFF.md) bằng [export_handoff.py](../../../vnpt-fullstack-2026/_support/tools/export_handoff.py) khi có Python; AI ngoài repo cần nội dung thật. Gói cũ cần tạo lại sau sửa bài. Nói rõ file/output thiếu, không giả vờ đọc chat hoặc chạy source.
-- Nếu người học yêu cầu rõ bộ Java Backend/Security trước đây, dùng [PROMPT learning-path](../../../learning-path/PROMPT.md), STATE/catalog và guide của bộ đó; không dùng ID/tiêu chí/tiến độ bộ Fullstack để chấm.
-- Nếu người học yêu cầu rõ bộ 30 ngày cũ, dùng [PROMPT cũ](../../../learning-speedrun/month-01/PROMPT.md), [STATE cũ](../../../learning-speedrun/month-01/_support/STATE.md) và đúng ngày của bộ đó; không trộn tiêu chí/tiến độ hai bộ.
 - Giải thích đơn lẻ, sửa môi trường, quản lý tài liệu hoặc chỉ bàn thì đáp đúng yêu cầu, không mở quiz. Không suy diễn mức nghề nghiệp từ lời tự báo, lịch học hoặc một CRUD.
+
+Nhánh này chỉ có course Fullstack mới. Các bộ trước được lưu tại [nhánh gốc](../../../README.md#lưu-trữ-nhánh-gốc); khi được yêu cầu tra cứu phải đọc nội dung snapshot thật, không dùng đường dẫn local đã bỏ hoặc nhập tiến độ cũ vào course mới.

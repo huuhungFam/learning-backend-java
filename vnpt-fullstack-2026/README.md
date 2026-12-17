@@ -37,7 +37,7 @@ G/H/T trong catalog là đích giải thích/thực hành có hướng dẫn/t�
 
 ## Phạm vi và tình trạng kiểm chứng
 
-Nội dung, bài và tiến độ của bộ này được viết mới, không kế thừa bài làm/điểm của `learning-path/` hoặc bộ 30 ngày. Hai bộ cũ và các project tham chiếu vẫn giữ nguyên. Các bài SQL/code được thực hành ở vùng riêng đã thống nhất khi đến buổi; không chạy vào DB/source cũ.
+Nội dung, bài và tiến độ của bộ này được viết mới, không kế thừa bài làm/điểm của `learning-path/` hoặc bộ 30 ngày. Hai project tham chiếu giữ nguyên trên nhánh này. Các bộ học cũ nằm ở [nhánh gốc trên GitHub](https://github.com/huuhungFam/learning-backend-java/tree/607e68abaf95a905c0823989bdcafa085be98909), đã bỏ khỏi cây file nhánh mới. Các bài SQL/code được thực hành ở vùng riêng đã thống nhất khi đến buổi; không chạy vào DB/source cũ.
 
 Chương có đoạn code đầy đủ và đoạn minh họa cần project/ngữ cảnh; chúng được ghi rõ. Kiểm chứng mẫu của người soạn không phải lời khẳng định toàn bộ bài tập hoặc mọi lab mở rộng đã chạy. Xem báo cáo riêng để biết chính xác phạm vi đã chạy và phần chưa chạy.
 

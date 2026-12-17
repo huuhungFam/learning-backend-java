@@ -1,65 +1,35 @@
-# Học Java Fullstack và các project Spring Boot tham chiếu
+# Lộ trình Java Fullstack mới — VNPT 2026
 
-## Lộ trình đang học
+Nhánh `vnpt-fullstack-2026` có một lộ trình độc lập từ nền: Java21 → SQL/PostgreSQL và HTTP/JDBC → Spring Boot/JPA → web/TypeScript/Angular → Security, test và vận hành nhỏ. Học nhẹ nhàng, không hạn thời gian.
 
-Trên nhánh `vnpt-fullstack-2026`, bắt đầu tại **[Java Fullstack hướng VNPT](vnpt-fullstack-2026/README.md)**: học mới từ nền Java, SQL/HTTP, Spring/JPA/PostgreSQL và Angular/TypeScript, rồi Security/IAM và vận hành. Không hạn thời gian, bài có thể chia nhiều buổi. Xem [roadmap](vnpt-fullstack-2026/ROADMAP.md), [catalog](vnpt-fullstack-2026/CATALOG.md) và [S00-L01](vnpt-fullstack-2026/lessons/S00-L01.md). Tạo tài liệu không phải tiến độ học.
+**Bắt đầu tại [bộ học mới](vnpt-fullstack-2026/README.md)**, đọc [cách học](vnpt-fullstack-2026/STUDY_GUIDE.md) rồi mở [S00-L01](vnpt-fullstack-2026/lessons/S00-L01.md). Chỉ cần JDK/editor ở buổi đầu; môi trường khác được chuẩn bị khi tới chặng tương ứng.
 
-[Bộ Java Backend/Security trước đây](learning-path/README.md) được giữ nguyên với PROMPT/STATE riêng; không kế thừa bài làm, điểm hoặc baseline của nó sang bộ Fullstack.
-
-[Bộ 30 ngày cũ](learning-speedrun/month-01/README.md) được giữ làm tài liệu tham khảo và lưu bài làm; không áp lịch cũ vào lộ trình mới. Hai project dưới đây là source/giáo trình tham chiếu.
-
-Repository có hai project độc lập để học nền tảng và đối chiếu cách triển khai database.
+## Cấu trúc nhánh học
 
 ```text
-learning_spring_code+doc/
-  vnpt-fullstack-2026/   Bộ học mới, kiến thức/bài/TXT/contract riêng
-  learning-path/        Bộ Backend/Security trước đây, giữ nguyên
-  01-springboot-jpa/
-    backend/       Java 21, JPA, Lombok, MapStruct
-    frontend/      React/TypeScript tùy chọn
-    documents/     Toàn bộ giáo trình và ghi chú đã có
-    README.md
-  02-springboot-mybatis/
-    backend/       Java 17, MyBatis, SQL XML, Java viết tường minh
-    documents/     Lộ trình riêng, STS, SourceTree, bài tập
-    README.md
-  .github/         CI chạy cả hai backend
-  .gitignore
-  README.md
+vnpt-fullstack-2026/    Kiến thức, walkthrough, đề, TXT, review và tiến độ mới
+01-springboot-jpa/     Source tham chiếu JPA, giữ nguyên
+02-springboot-mybatis/ Source tham chiếu MyBatis, giữ nguyên
+.agents/               Skill hướng dẫn AI cho đúng course
+.github/               CI của hai project tham chiếu
+AGENTS.md              Quy ước làm việc trong repository
 ```
 
-## Chọn project để học
+## Hai project tham chiếu
 
-| Project | Nội dung đã có | Điểm bắt đầu |
-|---|---|---|
-| [01-springboot-jpa](01-springboot-jpa/README.md) | Project quản lý đơn hàng và giáo trình hiện tại, gồm auth/security, order, frontend tùy chọn | [Giáo trình JPA](01-springboot-jpa/documents/00_READ_ME_FIRST.md) |
-| [02-springboot-mybatis](02-springboot-mybatis/README.md) | Backend bán hàng Java 17/MyBatis, comment tiếng Việt, sách 24 chương, test H2/PostgreSQL; không Lombok/MapStruct | [Giáo trình MyBatis](02-springboot-mybatis/documents/00_READ_ME_FIRST.md) |
+| Project | Dùng khi cần tra cứu |
+| --- | --- |
+| [01-springboot-jpa](01-springboot-jpa/README.md) | Java21/JPA, ví dụ triển khai backend và tài liệu của project. |
+| [02-springboot-mybatis](02-springboot-mybatis/README.md) | Java17/MyBatis để đối chiếu cách viết SQL; không là prerequisite của lộ trình mới. |
 
-Thư mục thứ hai mô phỏng các lựa chọn công nghệ bạn được chia sẻ. Phiên bản Spring Boot, database và quy trình cụ thể của công ty vẫn cần thông tin thực tế; đây không phải bản sao dự án nội bộ của họ. Java 17 là phiên bản JDK, khác với phiên bản Spring Boot.
+Đề học, bài làm, review và checkpoint đều thuộc `vnpt-fullstack-2026/`. Không tự sửa source/DB của hai project để làm bài; tạo lab riêng theo hướng dẫn. Cách chạy hai project được giữ trong README của từng project.
 
-Project MyBatis đã có Category, Product, Customer, Auth/Role/Permission, Order/Detail và Report. Source có comment tiếng Việt chi tiết, đi cùng sách và kịch bản thực hành. Payment, refund/return/invoice, tax/discount và vận hành production đầy đủ nằm ngoài phạm vi hiện tại.
+## Lưu trữ nhánh gốc
 
-## Chạy và test từ thư mục gốc
+Các bộ học cũ đã được bỏ khỏi cây file của nhánh học mới. Toàn bộ dữ liệu và bài làm cũ vẫn ở nhánh gốc `codex/java-backend-security-iam-cloud-roadmap`, snapshot `607e68a`:
 
-Project JPA dùng JDK 21:
+- [Bộ Java Backend/Security](https://github.com/huuhungFam/learning-backend-java/tree/607e68abaf95a905c0823989bdcafa085be98909/learning-path)
+- [Bộ 30 ngày MyBatis](https://github.com/huuhungFam/learning-backend-java/tree/607e68abaf95a905c0823989bdcafa085be98909/learning-speedrun/month-01)
+- [Vùng practice trước đây](https://github.com/huuhungFam/learning-backend-java/tree/607e68abaf95a905c0823989bdcafa085be98909/practice)
 
-```powershell
-cd 01-springboot-jpa/backend
-.\mvnw.cmd clean verify
-```
-
-Mở terminal khác, dùng JDK 17 cho MyBatis:
-
-```powershell
-cd 02-springboot-mybatis/backend
-.\mvnw.cmd clean verify
-```
-
-Mỗi backend có Maven Wrapper riêng. Test dùng H2 nên không cần bật Docker; hướng dẫn chạy PostgreSQL và API nằm trong README của từng project.
-
-| Cấu hình local | JPA | MyBatis |
-|---|---|---|
-| API | `8080` | `8081` |
-| PostgreSQL trên máy host | `5432` | `5433` |
-
-`.git/`, `.github/`, `.gitignore` và cấu hình công cụ Codex ở gốc được dùng chung. SourceTree mở repository tại thư mục gốc này; STS có thể import từng `backend/pom.xml` làm Maven project riêng.
+Liên kết lưu trữ dành cho tra lại lịch sử. Bộ mới dùng course ID `vnpt-fullstack-2026-v1`, không phụ thuộc nội dung, điểm hoặc tiến độ của các bộ đó. Xem [biên bản dọn nhánh](vnpt-fullstack-2026/_support/verification/BRANCH_CLEANUP.md).

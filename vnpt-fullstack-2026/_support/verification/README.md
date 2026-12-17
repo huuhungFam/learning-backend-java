@@ -1,5 +1,7 @@
 # Bằng chứng kiểm chứng của người soạn
 
+Trạng thái cây thư mục hiện hành: [biên bản dọn nhánh](BRANCH_CLEANUP.md). Các báo cáo bảo toàn560 file trước đây ghi thời điểm trước dọn; hai project vẫn nguyên trên nhánh mới, bộ cũ giữ nguyên ở nhánh gốc.
+
 Kết luận hiện hành để bắt đầu học/xuất bản: [BEGINNER_READINESS](BEGINNER_READINESS.md), kết quả cuối [PUBLISH_CHECKS](PUBLISH_CHECKS.json). Các bản ghi phía dưới là lịch sử kiểm chứng, không phải bài làm hoặc năng lực của người học.
 
 Để chạy lại2 test Angular mới: thực hiện các file Color/input/output/router trong walkthrough S09 tại workspace lab, copy [walkthrough-ui.spec.ts](walkthrough-ui.spec.ts) vào `src/app/`, chạy `npm.cmd test -- --watch=false`. Các import của spec dùng đúng tên file đã hướng dẫn; đây là test của tác giả, không là bài làm của người học. Mẫu JPA hiện hành có7 test chạy bằng Wrapper trong examples/jpa-basics; báo cáo6 test ở vòng trước là mốc lịch sử.

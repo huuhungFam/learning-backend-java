@@ -1,0 +1,38 @@
+{
+  "branch": "vnpt-fullstack-2026",
+  "before_commit": "7d79890755e6d90f29e4aae0cc6eb1d2821f80cb",
+  "archive_branch": "codex/java-backend-security-iam-cloud-roadmap",
+  "archive_commit": "607e68abaf95a905c0823989bdcafa085be98909",
+  "removed_tracked_files": 341,
+  "old_course_trees_retained_on_archive_commit": {
+    "learning-path": "9fcbbc3d0a0d41bc9571a324e9e8053c324b21a4",
+    "learning-speedrun": "b628e61815429aac7896d349cd899004586b7fe2",
+    "practice": "c40fba0ae34f9554609a67f3c8872bf9c17dfa0a"
+  },
+  "unchanged_trees": {
+    "01-springboot-jpa": "39b1b360dee5a22f5ee48d7e95758c6f1f3d094a",
+    "02-springboot-mybatis": "046fbd9fba2df39c8f07f1c8030ab2474892bfbf",
+    "vnpt-fullstack-2026/lessons": "b34e197d295d7cffe4aabd72447be639a7f5c377",
+    "vnpt-fullstack-2026/answers": "575850d692267270e3a10b536afa15f5deb60aec",
+    "vnpt-fullstack-2026/walkthroughs": "19916cc429d1bad97ec4fad59c533f451570ae36",
+    "vnpt-fullstack-2026/_support/examples": "99dba3512a319213075c19d8fe67e657cf9cd2b7"
+  },
+  "unchanged_learner_files": 117,
+  "skill_metadata": "new course paths only",
+  "local_leftovers_archive": "C:\\Users\\PhamHuuHwng\\.codex\\archives\\vnpt-fullstack-cleanup-20261217",
+  "old_local_directories": "absent",
+  "course_validation": {
+    "lessons": 115,
+    "revised_briefs": 115,
+    "hint_levels": 345,
+    "stages": 17,
+    "markdown_files": 184,
+    "local_links": 1538,
+    "errors": []
+  },
+  "handoff": {
+    "checksum_and_crc": "PASS",
+    "old_courses": "absent",
+    "evidence_lessons": 100
+  }
+}
